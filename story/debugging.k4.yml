@@ -1,0 +1,1033 @@
+kamishibai: "4.0"
+controls:
+  keymaps:
+    production:
+      Space: navigation.nextAction
+bubbleStyles:
+  lesson:
+    maxWidth: 320
+    textLocale: ja
+    distance: 0
+    tailLength: 8
+assets:
+  PuraIdle:
+    kind: costume
+    target: Pura
+    file: assets/pura.png
+  MokoIdle:
+    kind: costume
+    target: Moko
+    file: assets/moko.png
+  Unit1:
+    kind: costume
+    file: assets/Unit1.svg
+    target: Unit1
+  Unit2:
+    kind: costume
+    file: assets/Unit2.svg
+    target: Unit2
+  Unit3:
+    kind: costume
+    file: assets/Unit3.svg
+    target: Unit3
+  Unit4:
+    kind: costume
+    file: assets/Unit4.svg
+    target: Unit4
+  Unit5:
+    kind: costume
+    file: assets/Unit5.svg
+    target: Unit5
+  Unit6:
+    kind: costume
+    file: assets/Unit6.svg
+    target: Unit6
+  AnswerA:
+    kind: costume
+    file: assets/AnswerA.svg
+    target: AnswerA
+  AnswerB:
+    kind: costume
+    file: assets/AnswerB.svg
+    target: AnswerB
+  NextUnit:
+    kind: costume
+    file: assets/NextUnit.svg
+    target: NextUnit
+  Menu:
+    kind: costume
+    file: assets/Menu.svg
+    target: Menu
+  debuggingMenu:
+    kind: backdrop
+    file: assets/debuggingMenu.svg
+  debuggingButton1:
+    kind: costume
+    file: assets/debuggingButton1.svg
+    target: Unit1
+  debuggingButton2:
+    kind: costume
+    file: assets/debuggingButton2.svg
+    target: Unit2
+  debuggingButton3:
+    kind: costume
+    file: assets/debuggingButton3.svg
+    target: Unit3
+  debuggingButton4:
+    kind: costume
+    file: assets/debuggingButton4.svg
+    target: Unit4
+  debuggingButton5:
+    kind: costume
+    file: assets/debuggingButton5.svg
+    target: Unit5
+  debuggingButton6:
+    kind: costume
+    file: assets/debuggingButton6.svg
+    target: Unit6
+  Board_debugging_reproduce:
+    kind: backdrop
+    file: assets/Board_debugging_reproduce.svg
+  Quiz_debugging_reproduce:
+    kind: backdrop
+    file: assets/Quiz_debugging_reproduce.svg
+  Recap_debugging_reproduce:
+    kind: backdrop
+    file: assets/Recap_debugging_reproduce.svg
+  Board_debugging_find:
+    kind: backdrop
+    file: assets/Board_debugging_find.svg
+  Quiz_debugging_find:
+    kind: backdrop
+    file: assets/Quiz_debugging_find.svg
+  Recap_debugging_find:
+    kind: backdrop
+    file: assets/Recap_debugging_find.svg
+  Board_debugging_pause:
+    kind: backdrop
+    file: assets/Board_debugging_pause.svg
+  Quiz_debugging_pause:
+    kind: backdrop
+    file: assets/Quiz_debugging_pause.svg
+  Recap_debugging_pause:
+    kind: backdrop
+    file: assets/Recap_debugging_pause.svg
+  Board_debugging_repair:
+    kind: backdrop
+    file: assets/Board_debugging_repair.svg
+  Quiz_debugging_repair:
+    kind: backdrop
+    file: assets/Quiz_debugging_repair.svg
+  Recap_debugging_repair:
+    kind: backdrop
+    file: assets/Recap_debugging_repair.svg
+  Board_debugging_regression:
+    kind: backdrop
+    file: assets/Board_debugging_regression.svg
+  Quiz_debugging_regression:
+    kind: backdrop
+    file: assets/Quiz_debugging_regression.svg
+  Recap_debugging_regression:
+    kind: backdrop
+    file: assets/Recap_debugging_regression.svg
+  Board_debugging_handoff:
+    kind: backdrop
+    file: assets/Board_debugging_handoff.svg
+  Quiz_debugging_handoff:
+    kind: backdrop
+    file: assets/Quiz_debugging_handoff.svg
+  Recap_debugging_handoff:
+    kind: backdrop
+    file: assets/Recap_debugging_handoff.svg
+actors:
+  Pura: PuraIdle
+  Moko: MokoIdle
+  Unit1: Unit1
+  Unit2: Unit2
+  Unit3: Unit3
+  Unit4: Unit4
+  Unit5: Unit5
+  Unit6: Unit6
+  AnswerA: AnswerA
+  AnswerB: AnswerB
+  NextUnit: NextUnit
+  Menu: Menu
+cover:
+  backdrop: debuggingMenu
+scenes:
+  menu:
+    - stage: debuggingMenu
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.hide: {}
+    - Moko.hide: {}
+    - Unit1.show:
+        skin: debuggingButton1
+        x: -112
+        y: 55
+        scale: 100
+    - Unit2.show:
+        skin: debuggingButton2
+        x: 112
+        y: 55
+        scale: 100
+    - Unit3.show:
+        skin: debuggingButton3
+        x: -112
+        y: -12
+        scale: 100
+    - Unit4.show:
+        skin: debuggingButton4
+        x: 112
+        y: -12
+        scale: 100
+    - Unit5.show:
+        skin: debuggingButton5
+        x: -112
+        y: -79
+        scale: 100
+    - Unit6.show:
+        skin: debuggingButton6
+        x: 112
+        y: -79
+        scale: 100
+    - broadcastMessageAndWait: choice:debugging_menu
+    - goto: menu
+  reproduce_intro:
+    - stage: Board_debugging_reproduce
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - Moko.say:
+        text: 星一つで2点！ サービス精神の旺盛なバグだ。
+        seconds: 4.9
+        styles:
+          - lesson
+    - Pura.say:
+        text: まず何を期待したかと、実際に何が起きたかを言おう。Dキーは得点を0にして星を1個取ったことを再現する。
+        seconds: 9.6
+        styles:
+          - lesson
+    - Pura.say:
+        text: 同じ入力で何度も2点になるなら、他の人にも再現してもらえる。作品をいきなり書き換えず、調べる状態を残しておこう。
+        seconds: 10.4
+        styles:
+          - lesson
+    - goto: reproduce_quiz
+  reproduce_quiz:
+    - stage: Quiz_debugging_reproduce
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - AnswerA.show:
+        skin: AnswerA
+        x: -112
+        y: -57
+        scale: 100
+    - AnswerB.show:
+        skin: AnswerB
+        x: 112
+        y: -57
+        scale: 100
+    - broadcastMessageAndWait: choice:debugging_reproduce_quiz
+    - goto: reproduce_quiz
+  reproduce_retry:
+    - stage: Quiz_debugging_reproduce
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - Pura.say:
+        text: プラの説明を思い出して、もう一度選んでみよう。
+        seconds: 5.1
+        styles:
+          - lesson
+    - goto: reproduce_quiz
+  reproduce_yes:
+    - stage: Recap_debugging_reproduce
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - Pura.say:
+        text: キー、初期値、期待値と実際の値がそろうと、原因を調べる出発点が決まる。
+        seconds: 7
+        styles:
+          - lesson
+    - Menu.show:
+        skin: Menu
+        x: 112
+        y: -57
+        scale: 100
+    - NextUnit.show:
+        skin: NextUnit
+        x: -112
+        y: -57
+        scale: 100
+    - broadcastMessageAndWait: choice:debugging_reproduce_yes
+    - goto: menu
+  find_intro:
+    - stage: Board_debugging_find
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - Moko.say:
+        text: 得点のブロックが多いから、全部に「容疑者」と書こう。
+        seconds: 5.6
+        styles:
+          - lesson
+    - Pura.say:
+        text: 今回は得点が多くなるので、まず「得点を変える」処理から探す。値を表示するだけの処理は別の役割だよ。
+        seconds: 9.3
+        styles:
+          - lesson
+    - Pura.say:
+        text: 検索結果から「採点係A」と「採点係B」を開く。二人とも同じ「星を取った」を受け取り、得点に1を足す。ここで原因の候補が見えた。
+        seconds: 11.6
+        styles:
+          - lesson
+    - broadcastMessageAndWait: lesson:debugging_find
+    - goto: find_quiz
+  find_quiz:
+    - stage: Quiz_debugging_find
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - AnswerA.show:
+        skin: AnswerA
+        x: -112
+        y: -57
+        scale: 100
+    - AnswerB.show:
+        skin: AnswerB
+        x: 112
+        y: -57
+        scale: 100
+    - broadcastMessageAndWait: choice:debugging_find_quiz
+    - goto: find_quiz
+  find_retry:
+    - stage: Quiz_debugging_find
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - Pura.say:
+        text: プラの説明を思い出して、もう一度選んでみよう。
+        seconds: 5.1
+        styles:
+          - lesson
+    - goto: find_quiz
+  find_yes:
+    - stage: Recap_debugging_find
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - Pura.say:
+        text: 値の読み取りと書き換えを区別すれば、見るべきスクリプトを絞れる。
+        seconds: 6.6
+        styles:
+          - lesson
+    - Menu.show:
+        skin: Menu
+        x: 112
+        y: -57
+        scale: 100
+    - NextUnit.show:
+        skin: NextUnit
+        x: -112
+        y: -57
+        scale: 100
+    - broadcastMessageAndWait: choice:debugging_find_yes
+    - goto: menu
+  pause_intro:
+    - stage: Board_debugging_pause
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - Moko.say:
+        text: プラ、虫眼鏡を持ったらブロックが自白した？
+        seconds: 4.8
+        styles:
+          - lesson
+    - Pura.say:
+        text: ブロックが動く直前に止めて見よう。デバッガーを有効にし、採点するコマンドの右クリックからブレークポイントを置く。
+        seconds: 10.4
+        styles:
+          - lesson
+    - Pura.say:
+        text: Dを押し、止まったらスレッドと得点を読む。再開して、もう一方の採点処理も実行されるか確かめる。順番を決めつける必要はないよ。
+        seconds: 11.4
+        styles:
+          - lesson
+    - goto: pause_quiz
+  pause_quiz:
+    - stage: Quiz_debugging_pause
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - AnswerA.show:
+        skin: AnswerA
+        x: -112
+        y: -57
+        scale: 100
+    - AnswerB.show:
+        skin: AnswerB
+        x: 112
+        y: -57
+        scale: 100
+    - broadcastMessageAndWait: choice:debugging_pause_quiz
+    - goto: pause_quiz
+  pause_retry:
+    - stage: Quiz_debugging_pause
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - Pura.say:
+        text: プラの説明を思い出して、もう一度選んでみよう。
+        seconds: 5.1
+        styles:
+          - lesson
+    - goto: pause_quiz
+  pause_yes:
+    - stage: Recap_debugging_pause
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - Pura.say:
+        text: 原因の候補を、実行されたブロックと値の変化で確かめてから直そう。
+        seconds: 6.6
+        styles:
+          - lesson
+    - Menu.show:
+        skin: Menu
+        x: 112
+        y: -57
+        scale: 100
+    - NextUnit.show:
+        skin: NextUnit
+        x: -112
+        y: -57
+        scale: 100
+    - broadcastMessageAndWait: choice:debugging_pause_yes
+    - goto: menu
+  repair_intro:
+    - stage: Board_debugging_repair
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - Moko.say:
+        text: AもBも変えて、ついでに得点の色も変えたよ。
+        seconds: 4.9
+        styles:
+          - lesson
+    - Pura.say:
+        text: 原因を確かめる間は、片方の加点だけを取り除こう。練習ではBの加点を0にすれば、差が一つになる。
+        seconds: 9
+        styles:
+          - lesson
+    - Pura.say:
+        text: Dで同じ手順をもう一度行う。1点なら候補が正しかったと分かる。本番の作品なら、採点を受け持つスクリプトを一つに整理しておく。
+        seconds: 11.4
+        styles:
+          - lesson
+    - goto: repair_quiz
+  repair_quiz:
+    - stage: Quiz_debugging_repair
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - AnswerA.show:
+        skin: AnswerA
+        x: -112
+        y: -57
+        scale: 100
+    - AnswerB.show:
+        skin: AnswerB
+        x: 112
+        y: -57
+        scale: 100
+    - broadcastMessageAndWait: choice:debugging_repair_quiz
+    - goto: repair_quiz
+  repair_retry:
+    - stage: Quiz_debugging_repair
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - Pura.say:
+        text: プラの説明を思い出して、もう一度選んでみよう。
+        seconds: 5.1
+        styles:
+          - lesson
+    - goto: repair_quiz
+  repair_yes:
+    - stage: Recap_debugging_repair
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - Pura.say:
+        text: 一か所だけ変えれば、結果の違いをその変更と結びつけられる。
+        seconds: 6.1
+        styles:
+          - lesson
+    - Menu.show:
+        skin: Menu
+        x: 112
+        y: -57
+        scale: 100
+    - NextUnit.show:
+        skin: NextUnit
+        x: -112
+        y: -57
+        scale: 100
+    - broadcastMessageAndWait: choice:debugging_repair_yes
+    - goto: menu
+  regression_intro:
+    - stage: Board_debugging_regression
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - Moko.say:
+        text: 今日直ったから、明日も直っていることにしよう。
+        seconds: 5.1
+        styles:
+          - lesson
+    - Pura.say:
+        text: 作品はあとから変わるよ。Tキーの確認スクリプトは得点0から星を一つ取り、「得点が1か」を調べる。
+        seconds: 9.1
+        styles:
+          - lesson
+    - Pura.say:
+        text: 配布する練習SB3は故障入りなので先にTが失敗する。Bを0にすると成功する。この差が出ると、確認がバグを見つけられると分かるよ。
+        seconds: 11.7
+        styles:
+          - lesson
+    - goto: regression_quiz
+  regression_quiz:
+    - stage: Quiz_debugging_regression
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - AnswerA.show:
+        skin: AnswerA
+        x: -112
+        y: -57
+        scale: 100
+    - AnswerB.show:
+        skin: AnswerB
+        x: 112
+        y: -57
+        scale: 100
+    - broadcastMessageAndWait: choice:debugging_regression_quiz
+    - goto: regression_quiz
+  regression_retry:
+    - stage: Quiz_debugging_regression
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - Pura.say:
+        text: プラの説明を思い出して、もう一度選んでみよう。
+        seconds: 5.1
+        styles:
+          - lesson
+    - goto: regression_quiz
+  regression_yes:
+    - stage: Recap_debugging_regression
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - Pura.say:
+        text: 再現手順と期待値を確認に残せば、あとで同じ不具合を見つけやすい。
+        seconds: 6.6
+        styles:
+          - lesson
+    - Menu.show:
+        skin: Menu
+        x: 112
+        y: -57
+        scale: 100
+    - NextUnit.show:
+        skin: NextUnit
+        x: -112
+        y: -57
+        scale: 100
+    - broadcastMessageAndWait: choice:debugging_regression_yes
+    - goto: menu
+  handoff_intro:
+    - stage: Board_debugging_handoff
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - Moko.say:
+        text: メモには「朝から頑張った」と書きます。
+        seconds: 4.5
+        styles:
+          - lesson
+    - Pura.say:
+        text: 読む人が確かめられる内容にしよう。星を1個取るたびに2回実行された加点を1回に直した。Dで1点、Tで成功を確認した。
+        seconds: 10.8
+        styles:
+          - lesson
+    - Pura.say:
+        text: さらに、別の星を取る場面やリセット後の動きも必要に応じて試そう。拡張のテスト機能を使うなら、専用実行で同じ約束を書ける。
+        seconds: 11.1
+        styles:
+          - lesson
+    - goto: handoff_quiz
+  handoff_quiz:
+    - stage: Quiz_debugging_handoff
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - AnswerA.show:
+        skin: AnswerA
+        x: -112
+        y: -57
+        scale: 100
+    - AnswerB.show:
+        skin: AnswerB
+        x: 112
+        y: -57
+        scale: 100
+    - broadcastMessageAndWait: choice:debugging_handoff_quiz
+    - goto: handoff_quiz
+  handoff_retry:
+    - stage: Quiz_debugging_handoff
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - Pura.say:
+        text: プラの説明を思い出して、もう一度選んでみよう。
+        seconds: 5.1
+        styles:
+          - lesson
+    - goto: handoff_quiz
+  handoff_yes:
+    - stage: Recap_debugging_handoff
+    - Unit1.hide: {}
+    - Unit2.hide: {}
+    - Unit3.hide: {}
+    - Unit4.hide: {}
+    - Unit5.hide: {}
+    - Unit6.hide: {}
+    - AnswerA.hide: {}
+    - AnswerB.hide: {}
+    - NextUnit.hide: {}
+    - Menu.hide: {}
+    - Pura.show:
+        skin: PuraIdle
+        x: -135
+        y: -110
+        scale: 9.5
+    - Moko.show:
+        skin: MokoIdle
+        x: 135
+        y: -110
+        scale: 9.5
+    - Pura.say:
+        text: 何を試したかが分かると、次の人も同じ確認を再現できる。
+        seconds: 5.8
+        styles:
+          - lesson
+    - Menu.show:
+        skin: Menu
+        x: 112
+        y: -57
+        scale: 100
+    - broadcastMessageAndWait: choice:debugging_handoff_yes
+    - goto: menu

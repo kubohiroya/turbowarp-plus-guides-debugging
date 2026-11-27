@@ -1,0 +1,84 @@
+{
+  "ok": true,
+  "headless": true,
+  "editorRevision": "2a2791fb675ceae88dcfb485909814f3aa20ad83",
+  "artifact": {
+    "filename": "debugging-4.0.sb3",
+    "bytes": 5244361,
+    "sha256": "269973747289c56b0db41eb7f900bccda1727efe5aefd228106ddcf5d52ce4ca"
+  },
+  "checks": [
+    {
+      "practice": [
+        "D: 2 → 1; T: failure → pass after changing B to zero in Blockly"
+      ]
+    },
+    {
+      "unit": "reproduce",
+      "route": "next unit and green-flag reset"
+    },
+    {
+      "unit": "reproduce",
+      "paths": [
+        "selected",
+        "retry",
+        "correct",
+        "next unit"
+      ]
+    },
+    {
+      "unit": "find",
+      "guide": "click"
+    },
+    {
+      "unit": "find",
+      "guide": "X skip"
+    },
+    {
+      "unit": "find",
+      "paths": [
+        "selected",
+        "retry",
+        "correct",
+        "menu"
+      ]
+    },
+    {
+      "unit": "pause",
+      "paths": [
+        "selected",
+        "retry",
+        "correct",
+        "menu"
+      ]
+    },
+    {
+      "unit": "repair",
+      "paths": [
+        "selected",
+        "retry",
+        "correct",
+        "menu"
+      ]
+    },
+    {
+      "unit": "regression",
+      "paths": [
+        "selected",
+        "retry",
+        "correct",
+        "menu"
+      ]
+    },
+    {
+      "unit": "handoff",
+      "paths": [
+        "selected",
+        "retry",
+        "correct",
+        "menu"
+      ]
+    }
+  ],
+  "errors": []
+}

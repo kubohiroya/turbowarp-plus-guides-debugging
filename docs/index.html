@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>プラとモコのデバッグ・テスト講座</title>
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body><main>
+  <header>
+    <p class="series">TurboWarp Plus Guides</p>
+    <h1>プラとモコのデバッグ・テスト講座</h1>
+    <p>「星あつめ」で一つの不具合を追い、観察から再発を防ぐテストまで実践します。</p>
+  </header>
+  <nav aria-label="単元">
+    <h2>単元</h2>
+    <ol>
+      <li><a href="#reproduce">同じ手順で再現する</a></li>
+      <li><a href="#find">得点を書き換える場所</a></li>
+      <li><a href="#pause">止めて通り道を見る</a></li>
+      <li><a href="#repair">一か所だけ直す</a></li>
+      <li><a href="#regression">テストで約束を残す</a></li>
+      <li><a href="#handoff">直した理由を書き残す</a></li>
+    </ol>
+  </nav>
+  <section class="unit" id="reproduce">
+    <h2>1. 同じ手順で再現する</h2>
+    <p>まず何を期待したかと、実際に何が起きたかを言おう。Dキーは得点を0にして星を1個取ったことを再現する。</p>
+    <p>同じ入力で何度も2点になるなら、他の人にも再現してもらえる。作品をいきなり書き換えず、調べる状態を残しておこう。</p>
+    <p><strong>練習</strong> ステージをクリックしてDを1回押し、ステージのグローバル変数「得点」を読む。</p>
+    <details><summary>確認する</summary><p>キー、初期値、期待値と実際の値がそろうと、原因を調べる出発点が決まる。</p></details>
+  </section>
+  <section class="unit" id="find">
+    <h2>2. 得点を書き換える場所</h2>
+    <p>今回は得点が多くなるので、まず「得点を変える」処理から探す。値を表示するだけの処理は別の役割だよ。</p>
+    <p>検索結果から「採点係A」と「採点係B」を開く。二人とも同じ「星を取った」を受け取り、得点に1を足す。ここで原因の候補が見えた。</p>
+    <p><strong>練習</strong> Guideの指す検索欄を開き、「得点」を検索する。二つの採点役を見つける。</p>
+    <details><summary>確認する</summary><p>値の読み取りと書き換えを区別すれば、見るべきスクリプトを絞れる。</p></details>
+  </section>
+  <section class="unit" id="pause">
+    <h2>3. 止めて通り道を見る</h2>
+    <p>ブロックが動く直前に止めて見よう。デバッガーを有効にし、採点するコマンドの右クリックからブレークポイントを置く。</p>
+    <p>Dを押し、止まったらスレッドと得点を読む。再開して、もう一方の採点処理も実行されるか確かめる。順番を決めつける必要はないよ。</p>
+    <p><strong>練習</strong> 練習コピーで採点のブロックにブレークポイントを置く。Dで停止と再開を試す。</p>
+    <details><summary>確認する</summary><p>原因の候補を、実行されたブロックと値の変化で確かめてから直そう。</p></details>
+  </section>
+  <section class="unit" id="repair">
+    <h2>4. 一か所だけ直す</h2>
+    <p>原因を確かめる間は、片方の加点だけを取り除こう。練習ではBの加点を0にすれば、差が一つになる。</p>
+    <p>Dで同じ手順をもう一度行う。1点なら候補が正しかったと分かる。本番の作品なら、採点を受け持つスクリプトを一つに整理しておく。</p>
+    <p><strong>練習</strong> 「採点係B」の「得点を1ずつ変える」を0にし、Dを押して得点が1か確認する。</p>
+    <details><summary>確認する</summary><p>一か所だけ変えれば、結果の違いをその変更と結びつけられる。</p></details>
+  </section>
+  <section class="unit" id="regression">
+    <h2>5. テストで約束を残す</h2>
+    <p>作品はあとから変わるよ。Tキーの確認スクリプトは得点0から星を一つ取り、「得点が1か」を調べる。</p>
+    <p>配布する練習SB3は故障入りなので先にTが失敗する。Bを0にすると成功する。この差が出ると、確認がバグを見つけられると分かるよ。</p>
+    <p><strong>練習</strong> 修正前と後でTを押し、グローバル変数「確認結果」の文字を比べる。</p>
+    <details><summary>確認する</summary><p>再現手順と期待値を確認に残せば、あとで同じ不具合を見つけやすい。</p></details>
+  </section>
+  <section class="unit" id="handoff">
+    <h2>6. 直した理由を書き残す</h2>
+    <p>読む人が確かめられる内容にしよう。星を1個取るたびに2回実行された加点を1回に直した。Dで1点、Tで成功を確認した。</p>
+    <p>さらに、別の星を取る場面やリセット後の動きも必要に応じて試そう。拡張のテスト機能を使うなら、専用実行で同じ約束を書ける。</p>
+    <p><strong>練習</strong> 「原因」「変更」「確認した操作と結果」を各1行で書く。</p>
+    <details><summary>確認する</summary><p>何を試したかが分かると、次の人も同じ確認を再現できる。</p></details>
+  </section>
+  <section>
+    <h2>プラとモコと練習する</h2>
+    <p><a class="download" download href="work/debugging-4.0.sb3">紙芝居をダウンロード</a></p>
+    <ol>
+      <li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja">TurboWarp Plus Editor</a> で SB3 を開き、拡張が表示されたら内容を確認して有効にします。</li>
+      <li>ステージが閉じている場合は、実行画面の表示メニューから「引出しで表示」を選びます。 緑の旗を押し、ステージに並ぶ6単元から一つを選びます。Space でセリフを送り、クイズに答えます。Guide は、ステージの余白をクリックして X を押すと省略できます。</li>
+      <li>ステージをクリックしてから D で得点を再現し、T で確認テストを実行します。変数「得点」「確認結果」を見てください。</li>
+    </ol>
+    <figure><img src="images/menu.png" width="640" height="480" alt="プラとモコのデバッグ・テスト講座の6単元のメニュー"><figcaption>紙芝居の単元メニュー</figcaption></figure>
+    <details>
+      <summary>紙芝居の場面を見る</summary>
+      <figure><img src="images/reproduce.png" width="640" height="480" alt="同じ手順で再現するの場面"><figcaption>同じ手順で再現する</figcaption></figure>
+      <figure><img src="images/repair.png" width="640" height="480" alt="一か所だけ直すの場面"><figcaption>一か所だけ直す</figcaption></figure>
+    </details>
+  </section>
+</main></body>
+</html>
