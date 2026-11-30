@@ -1,0 +1,20 @@
+{
+  "headless": true,
+  "editorRevision": "dc09164e1633a7fe6bd8badafd9bfc91a707ce57",
+  "artifact": {
+    "filename": "debugging-4.0.sb3",
+    "bytes": 2480805,
+    "sha256": "638b6e6edcc0359f7733819c6e747425cd7042ac3ed69a70046aa9b6fc9a059b"
+  },
+  "stageVisuals": 6,
+  "observedDialogueCostumes": [
+    "MokoSurprise",
+    "PuraSurprise",
+    "PuraExplain",
+    "MokoExplain"
+  ],
+  "checks": [
+    "diagram, read pacing, expression switches",
+    "wrong-answer retry, both celebrations, return to menu"
+  ]
+}

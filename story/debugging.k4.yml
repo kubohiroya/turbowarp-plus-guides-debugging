@@ -7,11 +7,43 @@ assets:
   PuraIdle:
     kind: costume
     target: Pura
-    file: assets/pura.png
+    name: PuraIdle
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  PuraThink:
+    kind: costume
+    target: Pura
+    name: PuraThink
+  PuraSurprise:
+    kind: costume
+    target: Pura
+    name: PuraSurprise
+  PuraCelebrate:
+    kind: costume
+    target: Pura
+    name: PuraCelebrate
   MokoIdle:
     kind: costume
     target: Moko
-    file: assets/moko.png
+    name: MokoIdle
+  MokoExplain:
+    kind: costume
+    target: Moko
+    name: MokoExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoSurprise:
+    kind: costume
+    target: Moko
+    name: MokoSurprise
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
   Unit1:
     kind: costume
     file: assets/Unit1.svg
@@ -83,6 +115,9 @@ assets:
     kind: costume
     file: assets/debuggingButton6.svg
     target: Unit6
+  Figure_debugging_reproduce:
+    kind: backdrop
+    file: assets/Figure_debugging_reproduce.svg
   Board_debugging_reproduce:
     kind: backdrop
     file: assets/Board_debugging_reproduce.svg
@@ -92,6 +127,9 @@ assets:
   Recap_debugging_reproduce:
     kind: backdrop
     file: assets/Recap_debugging_reproduce.svg
+  Figure_debugging_find:
+    kind: backdrop
+    file: assets/Figure_debugging_find.svg
   Board_debugging_find:
     kind: backdrop
     file: assets/Board_debugging_find.svg
@@ -101,6 +139,9 @@ assets:
   Recap_debugging_find:
     kind: backdrop
     file: assets/Recap_debugging_find.svg
+  Figure_debugging_pause:
+    kind: backdrop
+    file: assets/Figure_debugging_pause.svg
   Board_debugging_pause:
     kind: backdrop
     file: assets/Board_debugging_pause.svg
@@ -110,6 +151,9 @@ assets:
   Recap_debugging_pause:
     kind: backdrop
     file: assets/Recap_debugging_pause.svg
+  Figure_debugging_repair:
+    kind: backdrop
+    file: assets/Figure_debugging_repair.svg
   Board_debugging_repair:
     kind: backdrop
     file: assets/Board_debugging_repair.svg
@@ -119,6 +163,9 @@ assets:
   Recap_debugging_repair:
     kind: backdrop
     file: assets/Recap_debugging_repair.svg
+  Figure_debugging_regression:
+    kind: backdrop
+    file: assets/Figure_debugging_regression.svg
   Board_debugging_regression:
     kind: backdrop
     file: assets/Board_debugging_regression.svg
@@ -128,6 +175,9 @@ assets:
   Recap_debugging_regression:
     kind: backdrop
     file: assets/Recap_debugging_regression.svg
+  Figure_debugging_handoff:
+    kind: backdrop
+    file: assets/Figure_debugging_handoff.svg
   Board_debugging_handoff:
     kind: backdrop
     file: assets/Board_debugging_handoff.svg
@@ -202,7 +252,7 @@ scenes:
     - broadcastMessageAndWait: choice:debugging_menu
     - goto: menu
   reproduce_intro:
-    - stage: Board_debugging_reproduce
+    - stage: Figure_debugging_reproduce
     - Unit1.hide: {}
     - Unit2.hide: {}
     - Unit3.hide: {}
@@ -224,26 +274,54 @@ scenes:
     - broadcastMessageAndWait: reading:0
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
+    - stage: Board_debugging_reproduce
     - Pura.show:
         skin: PuraIdle
         x: -135
         y: -110
-        scale: 9.5
+        scale: 30
     - Moko.show:
         skin: MokoIdle
         x: 135
         y: -110
-        scale: 9.5
+        scale: 30
     - AdvanceCue.show:
         skin: AdvanceCue
         x: 220
         y: -151
         scale: 100
+    - Pura.show:
+        skin: PuraSurprise
+        x: -135
+        y: -110
+        scale: 30
+    - Moko.show:
+        skin: MokoSurprise
+        x: 135
+        y: -110
+        scale: 30
     - broadcastMessageAndWait: reading:1
     - broadcastMessageAndWait: reading:clear
+    - Pura.show:
+        skin: PuraExplain
+        x: -135
+        y: -110
+        scale: 30
     - broadcastMessageAndWait: reading:2
     - broadcastMessageAndWait: reading:clear
+    - Pura.show:
+        skin: PuraExplain
+        x: -135
+        y: -110
+        scale: 30
     - broadcastMessageAndWait: reading:3
+    - broadcastMessageAndWait: reading:clear
+    - Moko.show:
+        skin: MokoExplain
+        x: 135
+        y: -110
+        scale: 30
+    - broadcastMessageAndWait: reading:4
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
     - goto: reproduce_quiz
@@ -289,17 +367,17 @@ scenes:
     - AdvanceCue.hide: {}
     - Pura.hide: {}
     - Moko.hide: {}
-    - Pura.show:
-        skin: PuraIdle
-        x: -135
-        y: -110
-        scale: 9.5
     - AdvanceCue.show:
         skin: AdvanceCue
         x: 220
         y: -151
         scale: 100
-    - broadcastMessageAndWait: reading:4
+    - Pura.show:
+        skin: PuraThink
+        x: -135
+        y: -110
+        scale: 30
+    - broadcastMessageAndWait: reading:5
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
     - goto: reproduce_quiz
@@ -326,17 +404,22 @@ scenes:
     - broadcastMessageAndWait: reading:0
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
-    - Pura.show:
-        skin: PuraIdle
-        x: -135
+    - Moko.show:
+        skin: MokoCelebrate
+        x: 135
         y: -110
-        scale: 9.5
+        scale: 30
     - AdvanceCue.show:
         skin: AdvanceCue
         x: 220
         y: -151
         scale: 100
-    - broadcastMessageAndWait: reading:5
+    - Pura.show:
+        skin: PuraCelebrate
+        x: -135
+        y: -110
+        scale: 30
+    - broadcastMessageAndWait: reading:6
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
     - Pura.hide: {}
@@ -354,7 +437,7 @@ scenes:
     - broadcastMessageAndWait: choice:debugging_reproduce_yes
     - goto: menu
   find_intro:
-    - stage: Board_debugging_find
+    - stage: Figure_debugging_find
     - Unit1.hide: {}
     - Unit2.hide: {}
     - Unit3.hide: {}
@@ -376,26 +459,42 @@ scenes:
     - broadcastMessageAndWait: reading:0
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
+    - stage: Board_debugging_find
     - Pura.show:
         skin: PuraIdle
         x: -135
         y: -110
-        scale: 9.5
+        scale: 30
     - Moko.show:
         skin: MokoIdle
         x: 135
         y: -110
-        scale: 9.5
+        scale: 30
     - AdvanceCue.show:
         skin: AdvanceCue
         x: 220
         y: -151
         scale: 100
-    - broadcastMessageAndWait: reading:6
-    - broadcastMessageAndWait: reading:clear
+    - Moko.show:
+        skin: MokoThink
+        x: 135
+        y: -110
+        scale: 30
     - broadcastMessageAndWait: reading:7
     - broadcastMessageAndWait: reading:clear
+    - Pura.show:
+        skin: PuraExplain
+        x: -135
+        y: -110
+        scale: 30
     - broadcastMessageAndWait: reading:8
+    - broadcastMessageAndWait: reading:clear
+    - Pura.show:
+        skin: PuraExplain
+        x: -135
+        y: -110
+        scale: 30
+    - broadcastMessageAndWait: reading:9
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
     - broadcastMessageAndWait: lesson:debugging_find
@@ -442,17 +541,17 @@ scenes:
     - AdvanceCue.hide: {}
     - Pura.hide: {}
     - Moko.hide: {}
-    - Pura.show:
-        skin: PuraIdle
-        x: -135
-        y: -110
-        scale: 9.5
     - AdvanceCue.show:
         skin: AdvanceCue
         x: 220
         y: -151
         scale: 100
-    - broadcastMessageAndWait: reading:4
+    - Pura.show:
+        skin: PuraThink
+        x: -135
+        y: -110
+        scale: 30
+    - broadcastMessageAndWait: reading:5
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
     - goto: find_quiz
@@ -479,17 +578,22 @@ scenes:
     - broadcastMessageAndWait: reading:0
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
-    - Pura.show:
-        skin: PuraIdle
-        x: -135
+    - Moko.show:
+        skin: MokoCelebrate
+        x: 135
         y: -110
-        scale: 9.5
+        scale: 30
     - AdvanceCue.show:
         skin: AdvanceCue
         x: 220
         y: -151
         scale: 100
-    - broadcastMessageAndWait: reading:9
+    - Pura.show:
+        skin: PuraCelebrate
+        x: -135
+        y: -110
+        scale: 30
+    - broadcastMessageAndWait: reading:10
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
     - Pura.hide: {}
@@ -507,7 +611,7 @@ scenes:
     - broadcastMessageAndWait: choice:debugging_find_yes
     - goto: menu
   pause_intro:
-    - stage: Board_debugging_pause
+    - stage: Figure_debugging_pause
     - Unit1.hide: {}
     - Unit2.hide: {}
     - Unit3.hide: {}
@@ -529,26 +633,42 @@ scenes:
     - broadcastMessageAndWait: reading:0
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
+    - stage: Board_debugging_pause
     - Pura.show:
         skin: PuraIdle
         x: -135
         y: -110
-        scale: 9.5
+        scale: 30
     - Moko.show:
         skin: MokoIdle
         x: 135
         y: -110
-        scale: 9.5
+        scale: 30
     - AdvanceCue.show:
         skin: AdvanceCue
         x: 220
         y: -151
         scale: 100
-    - broadcastMessageAndWait: reading:10
-    - broadcastMessageAndWait: reading:clear
+    - Moko.show:
+        skin: MokoThink
+        x: 135
+        y: -110
+        scale: 30
     - broadcastMessageAndWait: reading:11
     - broadcastMessageAndWait: reading:clear
+    - Pura.show:
+        skin: PuraExplain
+        x: -135
+        y: -110
+        scale: 30
     - broadcastMessageAndWait: reading:12
+    - broadcastMessageAndWait: reading:clear
+    - Pura.show:
+        skin: PuraExplain
+        x: -135
+        y: -110
+        scale: 30
+    - broadcastMessageAndWait: reading:13
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
     - goto: pause_quiz
@@ -594,17 +714,17 @@ scenes:
     - AdvanceCue.hide: {}
     - Pura.hide: {}
     - Moko.hide: {}
-    - Pura.show:
-        skin: PuraIdle
-        x: -135
-        y: -110
-        scale: 9.5
     - AdvanceCue.show:
         skin: AdvanceCue
         x: 220
         y: -151
         scale: 100
-    - broadcastMessageAndWait: reading:4
+    - Pura.show:
+        skin: PuraThink
+        x: -135
+        y: -110
+        scale: 30
+    - broadcastMessageAndWait: reading:5
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
     - goto: pause_quiz
@@ -631,17 +751,22 @@ scenes:
     - broadcastMessageAndWait: reading:0
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
-    - Pura.show:
-        skin: PuraIdle
-        x: -135
+    - Moko.show:
+        skin: MokoCelebrate
+        x: 135
         y: -110
-        scale: 9.5
+        scale: 30
     - AdvanceCue.show:
         skin: AdvanceCue
         x: 220
         y: -151
         scale: 100
-    - broadcastMessageAndWait: reading:13
+    - Pura.show:
+        skin: PuraCelebrate
+        x: -135
+        y: -110
+        scale: 30
+    - broadcastMessageAndWait: reading:14
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
     - Pura.hide: {}
@@ -659,7 +784,7 @@ scenes:
     - broadcastMessageAndWait: choice:debugging_pause_yes
     - goto: menu
   repair_intro:
-    - stage: Board_debugging_repair
+    - stage: Figure_debugging_repair
     - Unit1.hide: {}
     - Unit2.hide: {}
     - Unit3.hide: {}
@@ -681,26 +806,42 @@ scenes:
     - broadcastMessageAndWait: reading:0
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
+    - stage: Board_debugging_repair
     - Pura.show:
         skin: PuraIdle
         x: -135
         y: -110
-        scale: 9.5
+        scale: 30
     - Moko.show:
         skin: MokoIdle
         x: 135
         y: -110
-        scale: 9.5
+        scale: 30
     - AdvanceCue.show:
         skin: AdvanceCue
         x: 220
         y: -151
         scale: 100
-    - broadcastMessageAndWait: reading:14
-    - broadcastMessageAndWait: reading:clear
+    - Moko.show:
+        skin: MokoThink
+        x: 135
+        y: -110
+        scale: 30
     - broadcastMessageAndWait: reading:15
     - broadcastMessageAndWait: reading:clear
+    - Pura.show:
+        skin: PuraExplain
+        x: -135
+        y: -110
+        scale: 30
     - broadcastMessageAndWait: reading:16
+    - broadcastMessageAndWait: reading:clear
+    - Pura.show:
+        skin: PuraExplain
+        x: -135
+        y: -110
+        scale: 30
+    - broadcastMessageAndWait: reading:17
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
     - goto: repair_quiz
@@ -746,17 +887,17 @@ scenes:
     - AdvanceCue.hide: {}
     - Pura.hide: {}
     - Moko.hide: {}
-    - Pura.show:
-        skin: PuraIdle
-        x: -135
-        y: -110
-        scale: 9.5
     - AdvanceCue.show:
         skin: AdvanceCue
         x: 220
         y: -151
         scale: 100
-    - broadcastMessageAndWait: reading:4
+    - Pura.show:
+        skin: PuraThink
+        x: -135
+        y: -110
+        scale: 30
+    - broadcastMessageAndWait: reading:5
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
     - goto: repair_quiz
@@ -783,17 +924,22 @@ scenes:
     - broadcastMessageAndWait: reading:0
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
-    - Pura.show:
-        skin: PuraIdle
-        x: -135
+    - Moko.show:
+        skin: MokoCelebrate
+        x: 135
         y: -110
-        scale: 9.5
+        scale: 30
     - AdvanceCue.show:
         skin: AdvanceCue
         x: 220
         y: -151
         scale: 100
-    - broadcastMessageAndWait: reading:17
+    - Pura.show:
+        skin: PuraCelebrate
+        x: -135
+        y: -110
+        scale: 30
+    - broadcastMessageAndWait: reading:18
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
     - Pura.hide: {}
@@ -811,7 +957,7 @@ scenes:
     - broadcastMessageAndWait: choice:debugging_repair_yes
     - goto: menu
   regression_intro:
-    - stage: Board_debugging_regression
+    - stage: Figure_debugging_regression
     - Unit1.hide: {}
     - Unit2.hide: {}
     - Unit3.hide: {}
@@ -833,26 +979,42 @@ scenes:
     - broadcastMessageAndWait: reading:0
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
+    - stage: Board_debugging_regression
     - Pura.show:
         skin: PuraIdle
         x: -135
         y: -110
-        scale: 9.5
+        scale: 30
     - Moko.show:
         skin: MokoIdle
         x: 135
         y: -110
-        scale: 9.5
+        scale: 30
     - AdvanceCue.show:
         skin: AdvanceCue
         x: 220
         y: -151
         scale: 100
-    - broadcastMessageAndWait: reading:18
-    - broadcastMessageAndWait: reading:clear
+    - Moko.show:
+        skin: MokoThink
+        x: 135
+        y: -110
+        scale: 30
     - broadcastMessageAndWait: reading:19
     - broadcastMessageAndWait: reading:clear
+    - Pura.show:
+        skin: PuraExplain
+        x: -135
+        y: -110
+        scale: 30
     - broadcastMessageAndWait: reading:20
+    - broadcastMessageAndWait: reading:clear
+    - Pura.show:
+        skin: PuraExplain
+        x: -135
+        y: -110
+        scale: 30
+    - broadcastMessageAndWait: reading:21
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
     - goto: regression_quiz
@@ -898,17 +1060,17 @@ scenes:
     - AdvanceCue.hide: {}
     - Pura.hide: {}
     - Moko.hide: {}
-    - Pura.show:
-        skin: PuraIdle
-        x: -135
-        y: -110
-        scale: 9.5
     - AdvanceCue.show:
         skin: AdvanceCue
         x: 220
         y: -151
         scale: 100
-    - broadcastMessageAndWait: reading:4
+    - Pura.show:
+        skin: PuraThink
+        x: -135
+        y: -110
+        scale: 30
+    - broadcastMessageAndWait: reading:5
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
     - goto: regression_quiz
@@ -935,17 +1097,22 @@ scenes:
     - broadcastMessageAndWait: reading:0
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
-    - Pura.show:
-        skin: PuraIdle
-        x: -135
+    - Moko.show:
+        skin: MokoCelebrate
+        x: 135
         y: -110
-        scale: 9.5
+        scale: 30
     - AdvanceCue.show:
         skin: AdvanceCue
         x: 220
         y: -151
         scale: 100
-    - broadcastMessageAndWait: reading:21
+    - Pura.show:
+        skin: PuraCelebrate
+        x: -135
+        y: -110
+        scale: 30
+    - broadcastMessageAndWait: reading:22
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
     - Pura.hide: {}
@@ -963,7 +1130,7 @@ scenes:
     - broadcastMessageAndWait: choice:debugging_regression_yes
     - goto: menu
   handoff_intro:
-    - stage: Board_debugging_handoff
+    - stage: Figure_debugging_handoff
     - Unit1.hide: {}
     - Unit2.hide: {}
     - Unit3.hide: {}
@@ -985,26 +1152,42 @@ scenes:
     - broadcastMessageAndWait: reading:0
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
+    - stage: Board_debugging_handoff
     - Pura.show:
         skin: PuraIdle
         x: -135
         y: -110
-        scale: 9.5
+        scale: 30
     - Moko.show:
         skin: MokoIdle
         x: 135
         y: -110
-        scale: 9.5
+        scale: 30
     - AdvanceCue.show:
         skin: AdvanceCue
         x: 220
         y: -151
         scale: 100
-    - broadcastMessageAndWait: reading:22
-    - broadcastMessageAndWait: reading:clear
+    - Moko.show:
+        skin: MokoThink
+        x: 135
+        y: -110
+        scale: 30
     - broadcastMessageAndWait: reading:23
     - broadcastMessageAndWait: reading:clear
+    - Pura.show:
+        skin: PuraExplain
+        x: -135
+        y: -110
+        scale: 30
     - broadcastMessageAndWait: reading:24
+    - broadcastMessageAndWait: reading:clear
+    - Pura.show:
+        skin: PuraExplain
+        x: -135
+        y: -110
+        scale: 30
+    - broadcastMessageAndWait: reading:25
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
     - goto: handoff_quiz
@@ -1050,17 +1233,17 @@ scenes:
     - AdvanceCue.hide: {}
     - Pura.hide: {}
     - Moko.hide: {}
-    - Pura.show:
-        skin: PuraIdle
-        x: -135
-        y: -110
-        scale: 9.5
     - AdvanceCue.show:
         skin: AdvanceCue
         x: 220
         y: -151
         scale: 100
-    - broadcastMessageAndWait: reading:4
+    - Pura.show:
+        skin: PuraThink
+        x: -135
+        y: -110
+        scale: 30
+    - broadcastMessageAndWait: reading:5
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
     - goto: handoff_quiz
@@ -1087,17 +1270,22 @@ scenes:
     - broadcastMessageAndWait: reading:0
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
-    - Pura.show:
-        skin: PuraIdle
-        x: -135
+    - Moko.show:
+        skin: MokoCelebrate
+        x: 135
         y: -110
-        scale: 9.5
+        scale: 30
     - AdvanceCue.show:
         skin: AdvanceCue
         x: 220
         y: -151
         scale: 100
-    - broadcastMessageAndWait: reading:25
+    - Pura.show:
+        skin: PuraCelebrate
+        x: -135
+        y: -110
+        scale: 30
+    - broadcastMessageAndWait: reading:26
     - broadcastMessageAndWait: reading:clear
     - AdvanceCue.hide: {}
     - Pura.hide: {}

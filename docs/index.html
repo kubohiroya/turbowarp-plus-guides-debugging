@@ -25,6 +25,7 @@
   </nav>
   <section class="unit" id="reproduce">
     <h2>1. 同じ手順で再現する</h2>
+<figure><img src="images/lesson/reproduce.svg" width="480" height="360" loading="lazy" alt="操作・D キーを 1 回押す。再現・得点が 0 になり、星を 1 個取得。観察・期待 1 点／実際 2 点。"><figcaption>一つの入力から調べる</figcaption></figure>
     <p>まず何を期待したかと、実際に何が起きたかを言おう。Dキーは得点を0にして星を1個取ったことを再現する。</p>
     <p>同じ入力で何度も2点になるなら、他の人にも再現してもらえる。作品をいきなり書き換えず、調べる状態を残しておこう。</p>
     <p><strong>練習</strong> ステージをクリックしてDを1回押し、ステージのグローバル変数「得点」を読む。</p>
@@ -32,6 +33,7 @@
   </section>
   <section class="unit" id="find">
     <h2>2. 得点を書き換える場所</h2>
+<figure><img src="images/lesson/find.svg" width="480" height="360" loading="lazy" alt="作品検索・「得点」で探す。読む処理・表示に使う。書き換える処理・得点を増やす。"><figcaption>検索結果の区別</figcaption></figure>
     <p>今回は得点が多くなるので、まず「得点を変える」処理から探す。値を表示するだけの処理は別の役割だよ。</p>
     <p>検索結果から「採点係A」と「採点係B」を開く。二人とも同じ「星を取った」を受け取り、得点に1を足す。ここで原因の候補が見えた。</p>
     <p><strong>練習</strong> Guideの指す検索欄を開き、「得点」を検索する。二つの採点役を見つける。</p>
@@ -39,6 +41,7 @@
   </section>
   <section class="unit" id="pause">
     <h2>3. 止めて通り道を見る</h2>
+<figure><img src="images/lesson/pause.svg" width="480" height="360" loading="lazy" alt="D キー・星を 1 個取った状態を再現。一つ目の加点・得点が 0 → 1。二つ目の加点・得点が 1 → 2。"><figcaption>通過した処理を追う</figcaption></figure>
     <p>ブロックが動く直前に止めて見よう。デバッガーを有効にし、採点するコマンドの右クリックからブレークポイントを置く。</p>
     <p>Dを押し、止まったらスレッドと得点を読む。再開して、もう一方の採点処理も実行されるか確かめる。順番を決めつける必要はないよ。</p>
     <p><strong>練習</strong> 練習コピーで採点のブロックにブレークポイントを置く。Dで停止と再開を試す。</p>
@@ -46,6 +49,7 @@
   </section>
   <section class="unit" id="repair">
     <h2>4. 一か所だけ直す</h2>
+<figure><img src="images/lesson/repair.svg" width="480" height="360" loading="lazy" alt="変更前・+1 と +1。修正・採点係 B の値を 1 → 0。同じ操作で確認・D キーで +1。"><figcaption>変更する箇所を一つに</figcaption></figure>
     <p>原因を確かめる間は、片方の加点だけを取り除こう。練習ではBの加点を0にすれば、差が一つになる。</p>
     <p>Dで同じ手順をもう一度行う。1点なら候補が正しかったと分かる。本番の作品なら、採点を受け持つスクリプトを一つに整理しておく。</p>
     <p><strong>練習</strong> 「採点係B」の「得点を1ずつ変える」を0にし、Dを押して得点が1か確認する。</p>
@@ -53,6 +57,7 @@
   </section>
   <section class="unit" id="regression">
     <h2>5. テストで約束を残す</h2>
+<figure><img src="images/lesson/regression.svg" width="480" height="360" loading="lazy" alt="準備・得点 = 0。操作・加点処理を 1 回。期待・得点 = 1 なら T で成功を表示。"><figcaption>テストの三つの部分</figcaption></figure>
     <p>作品はあとから変わるよ。Tキーの確認スクリプトは得点0から星を一つ取り、「得点が1か」を調べる。</p>
     <p>配布する練習SB3は故障入りなので先にTが失敗する。Bを0にすると成功する。この差が出ると、確認がバグを見つけられると分かるよ。</p>
     <p><strong>練習</strong> 修正前と後でTを押し、グローバル変数「確認結果」の文字を比べる。</p>
@@ -60,6 +65,7 @@
   </section>
   <section class="unit" id="handoff">
     <h2>6. 直した理由を書き残す</h2>
+<figure><img src="images/lesson/handoff.svg" width="480" height="360" loading="lazy" alt="再現・D キーで星 1 個の取得を再現。修正・二重になった加点を整理。確認・D で 1 点、T で成功を表示。"><figcaption>調査記録の書き方</figcaption></figure>
     <p>読む人が確かめられる内容にしよう。星を1個取るたびに2回実行された加点を1回に直した。Dで1点、Tで成功を確認した。</p>
     <p>さらに、別の星を取る場面やリセット後の動きも必要に応じて試そう。拡張のテスト機能を使うなら、専用実行で同じ約束を書ける。</p>
     <p><strong>練習</strong> 「原因」「変更」「確認した操作と結果」を各1行で書く。</p>
