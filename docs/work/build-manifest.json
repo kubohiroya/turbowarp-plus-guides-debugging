@@ -23,13 +23,13 @@
   },
   "artifact": {
     "filename": "debugging-4.0.sb3",
-    "bytes": 5217669,
-    "sha256": "9d01c629afef89e175c35c35c16c62ecb01d0afb89f8657fb257e638ad7eb60b"
+    "bytes": 2480805,
+    "sha256": "638b6e6edcc0359f7733819c6e747425cd7042ac3ed69a70046aa9b6fc9a059b"
   },
   "units": [
     {
       "unit": "reproduce",
-      "dialogueSeconds": 32
+      "dialogueSeconds": 41
     },
     {
       "unit": "find",
