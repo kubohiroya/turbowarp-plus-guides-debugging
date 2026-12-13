@@ -1,0 +1,133 @@
+# この単元の正本。会話・場面・操作の順序をここで編集します。
+# ▼が点滅したらステージをクリック／Space。実操作の待機は操作そのもので完了します。
+
+kamishibai: "4.0"
+variables:
+  title: デバッグ・テスト：直した理由を書き残す
+  summary: 修正した場所、確認した条件、残っている確認を分けて、次の人へ渡せます。
+  motivation_title: 動機
+  feature_title: 機能
+  practice_title: 使い方
+  more_title: 補足
+scenes:
+  motivation:
+    # 1 動機
+    - stage: motivationBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Moko.say:
+        stableId: want
+        text: 「直った」とだけ伝えると、相手がどこを確認すればよいか分からなかった。
+        waitFor: advance
+    - Pura.say:
+        stableId: clarify
+        text: 相手が同じ操作で結果を再確認できる記録にしたいのかな？
+        waitFor: advance
+    - Moko.say:
+        stableId: answer
+        text: そう。変更箇所とD・Tの結果、まだ試していない条件を伝えたい。
+        waitFor: advance
+    - goto: feature
+  feature:
+    # 2 機能
+    - stage: featureBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Pura.say:
+        stableId: capability
+        text: 修正した場所、確認した条件、残っている確認を分けて、次の人へ渡せます。
+        waitFor: advance
+    - Moko.say:
+        stableId: feature-0
+        text: メモには「朝から頑張った」と書きます。
+        waitFor: advance
+    - Pura.say:
+        stableId: feature-1
+        text: 読む人が確かめられる内容にしよう。「二つの受信処理による加点を一つにした。DとTで結果を確認する」のように、変更と確認を分けて書くよ。
+        waitFor: advance
+    - Pura.say:
+        stableId: feature-2
+        text: さらに、別の星を取る場面やリセット後の動きも必要に応じて試そう。拡張のテスト機能を使うなら、専用実行で同じ約束を書ける。
+        waitFor: advance
+    - Moko.say:
+        stableId: how
+        text: 「直した理由を書き残す」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        waitFor: advance
+    - goto: practice
+  practice:
+    # 3 使い方
+    - stage: practiceBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Pura.say:
+        stableId: prepare
+        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。
+        waitFor: advance
+    - Pura.say:
+        stableId: practice-0
+        text: 故障入りのBの1を0へ直し、Dで1点、Tで成功になることをこの単元でも確かめよう。
+        waitFor: advance
+    - Moko.say:
+        stableId: practice-1
+        text: 「同じメッセージで二つの処理が各1点を足していた。Bの加点を止めた」と変更の理由を書くね。
+        waitFor: advance
+    - Pura.say:
+        stableId: practice-2
+        text: 確認欄には、初期値0・一回の取得・期待1・Dの結果1・Tの結果成功を記載しよう。
+        waitFor: advance
+    - Moko.say:
+        stableId: practice-3
+        text: 連続取得や他の得点ルールをまだ試していないなら、未確認として残すね。Gitを使う場合は差分とこの記録を一緒にレビューする。
+        waitFor: advance
+    - goto: more
+  more:
+    # 4 補足
+    - stage: moreBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Pura.say:
+        stableId: question
+        text: |-
+          この場面で試すなら、どちら？
+          A：とりあえず直ったと書く
+          B：Dで1点、Tで成功と書く
+          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+        waitFor: advance
+    - Pura.say:
+        stableId: explanation
+        text: B。何を試したかが分かると、次の人も同じ確認を再現できる。
+        waitFor: advance
+    - Pura.say:
+        stableId: caution-0
+        text: 実行していない確認を成功したと書かない。教材の会話を読み終えたことと、課題の達成を区別する。
+        waitFor: advance
+    - Moko.say:
+        stableId: caution-1
+        text: AIに修正を相談した場合も、対象ファイル・期待値・差分・再実行した結果を自分で確認してから引き継ぐ。
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        stableId: takeaway
+        text: |-
+          操作した場所と結果を自分で確かめるね。
+          何を試したかが分かると、次の人も同じ確認を再現できる。
+        waitFor: advance
+assets:
+  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+  motivationBoard: { kind: backdrop, name: motivation }
+  featureBoard: { kind: backdrop, name: feature }
+  practiceBoard: { kind: backdrop, name: practice }
+  moreBoard: { kind: backdrop, name: more }
+actors: { Pura: PuraExplain, Moko: MokoThink }
+cover: { backdrop: motivationBoard }
+controls:
+  keymaps:
+    production:
+      Space: null
+      ArrowLeft: null
+      ArrowRight: null
+      ArrowUp: null
+      ArrowDown: null

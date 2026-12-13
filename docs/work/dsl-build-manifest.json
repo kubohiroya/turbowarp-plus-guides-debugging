@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "course": "debugging",
+  "app": {
+    "version": "4.0.91",
+    "baseSha256": "0e0237feaecf7c189caf09612adac63b962ba47a7e936807804de203d3374f8b",
+    "runtimeSha256": "58b3edd66c207cfa7d17bd2c295d8b4daedad485bacedcedba41cb9723b73e0a",
+    "requiredCapability": "direct-story-start-v1"
+  },
+  "artifacts": [
+    {
+      "filename": "debugging-reproduce-4.0.sb3",
+      "bytes": 1844904,
+      "sha256": "94f45dfbdd7ea33e1b2d707449cc83df40e0960e6052de520f8f5f540c2036d2",
+      "source": "story/lessons/debugging-reproduce.k4.yml",
+      "sourceSha256": "a79bbcc45c87bd86ea848ab96d7854808f6ce3cf7b56174900ac3bbd2e94420c",
+      "sections": 4,
+      "speeches": 19,
+      "targets": [
+        "Stage",
+        "講座：同じ手順で再現する",
+        "Pura",
+        "Moko"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "debugging-find-4.0.sb3",
+      "bytes": 1845167,
+      "sha256": "541aec4bc9d3bdea66bb398ada29f2111e38f3ec155ae2185f7230d726f2a612",
+      "source": "story/lessons/debugging-find.k4.yml",
+      "sourceSha256": "83649477a1beae20858b5422fe4043d3d8a4733ac6ab5e940e190c13b9cd29f1",
+      "sections": 4,
+      "speeches": 18,
+      "targets": [
+        "Stage",
+        "講座：得点を書き換える場所",
+        "Pura",
+        "Moko"
+      ],
+      "operationWaits": 1
+    },
+    {
+      "filename": "debugging-pause-4.0.sb3",
+      "bytes": 1844842,
+      "sha256": "67931b1a58251d178695385b9d13557e36eb4c02f7a191b9e073ada79e0e225c",
+      "source": "story/lessons/debugging-pause.k4.yml",
+      "sourceSha256": "a49ae59e9b109209883ea50f7b79aefc0e9b52b8661a017999e908ebf0204fbc",
+      "sections": 4,
+      "speeches": 18,
+      "targets": [
+        "Stage",
+        "講座：止めて通り道を見る",
+        "Pura",
+        "Moko"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "debugging-repair-4.0.sb3",
+      "bytes": 1844456,
+      "sha256": "db8087d1cee62a6c607a44e7e43d61cab39bf6770a6b1d924d03fd5dc4fba981",
+      "source": "story/lessons/debugging-repair.k4.yml",
+      "sourceSha256": "a39a9ec94c18971d865350aebf13468ac350409eef1b7d3b0bac7c3ac7d4d1fa",
+      "sections": 4,
+      "speeches": 18,
+      "targets": [
+        "Stage",
+        "講座：一か所だけ直す",
+        "Pura",
+        "Moko"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "debugging-regression-4.0.sb3",
+      "bytes": 1844537,
+      "sha256": "df32b0c2a7175059c0efb625c6d8d9ddfb313961cc329670a111bcd5ca190b80",
+      "source": "story/lessons/debugging-regression.k4.yml",
+      "sourceSha256": "7fae2e0cc22cf7182d6e7e263e355669394321d2b9eb871a139d4904b3047b29",
+      "sections": 4,
+      "speeches": 18,
+      "targets": [
+        "Stage",
+        "講座：テストで約束を残す",
+        "Pura",
+        "Moko"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "debugging-handoff-4.0.sb3",
+      "bytes": 1844747,
+      "sha256": "92104eec0de33a2b1a25474e3c15f3465dfe8017c68b11418500ef3f5bf01043",
+      "source": "story/lessons/debugging-handoff.k4.yml",
+      "sourceSha256": "859c256a74b2288bbb10931e58e0f974817b015e4abdbd1105f616c3636bd27b",
+      "sections": 4,
+      "speeches": 18,
+      "targets": [
+        "Stage",
+        "講座：直した理由を書き残す",
+        "Pura",
+        "Moko"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "debugging-4.0.sb3",
+      "bytes": 1882044,
+      "sha256": "f3df43217af4134fae285e7e8d2f3ec6d433a83e360b30cf170bcce1fdcd518c",
+      "source": "story/debugging.k4.yml",
+      "sourceSha256": "212837dc7c57cd5b350588d88f45e318304dd32b72125db6bf62e244b3ef0916",
+      "sections": 24,
+      "speeches": 109,
+      "targets": [
+        "Stage",
+        "講座：同じ手順で再現する",
+        "講座：得点を書き換える場所",
+        "講座：止めて通り道を見る",
+        "講座：一か所だけ直す",
+        "講座：テストで約束を残す",
+        "講座：直した理由を書き残す",
+        "Pura",
+        "Moko"
+      ],
+      "operationWaits": 1
+    }
+  ]
+}

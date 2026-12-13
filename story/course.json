@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "debugging",
+  "title": "プラとモコのデバッグ・テスト講座",
+  "summary": "「星を一つ取ると2点になる」不具合を、再現・調査・修正・再確認の順で扱います。",
+  "legacyName": "debugging",
+  "extraSources": [],
+  "lessons": [
+    {
+      "id": "debugging-reproduce",
+      "unit": "reproduce",
+      "file": "reproduce.json",
+      "source": "lessons/debugging-reproduce.k4.yml",
+      "presentation": "lessons/debugging-reproduce.presentation.json"
+    },
+    {
+      "id": "debugging-find",
+      "unit": "find",
+      "file": "find.json",
+      "source": "lessons/debugging-find.k4.yml",
+      "presentation": "lessons/debugging-find.presentation.json"
+    },
+    {
+      "id": "debugging-pause",
+      "unit": "pause",
+      "file": "pause.json",
+      "source": "lessons/debugging-pause.k4.yml",
+      "presentation": "lessons/debugging-pause.presentation.json"
+    },
+    {
+      "id": "debugging-repair",
+      "unit": "repair",
+      "file": "repair.json",
+      "source": "lessons/debugging-repair.k4.yml",
+      "presentation": "lessons/debugging-repair.presentation.json"
+    },
+    {
+      "id": "debugging-regression",
+      "unit": "regression",
+      "file": "regression.json",
+      "source": "lessons/debugging-regression.k4.yml",
+      "presentation": "lessons/debugging-regression.presentation.json"
+    },
+    {
+      "id": "debugging-handoff",
+      "unit": "handoff",
+      "file": "handoff.json",
+      "source": "lessons/debugging-handoff.k4.yml",
+      "presentation": "lessons/debugging-handoff.presentation.json"
+    }
+  ]
+}
