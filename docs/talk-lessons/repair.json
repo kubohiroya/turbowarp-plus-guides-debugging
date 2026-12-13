@@ -1,0 +1,360 @@
+{
+  "version": 1,
+  "id": "debugging-repair",
+  "title": "デバッグ・テスト：一か所だけ直す",
+  "summary": "原因の候補を一か所だけ変え、同じ再現手順で結果が変わるか確かめられます。",
+  "sprite": "assets/repair.sprite3",
+  "isolateBroadcasts": true,
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.png",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.png",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "片方の加点を止めると1点になるか、小さな変更で確かめたい。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.png",
+            "alt": "やりたいことを考えるモコ"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "変えるのは採点係Bの加点だけで、初期化や採点係Aはそのままにするのかな？",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "うん。Bの1を0へ変えた前後を比べたい。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "原因の候補を一か所だけ変え、同じ再現手順で結果が変わるか確かめられます。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-0",
+          "actor": "moko",
+          "text": "AもBも変えて、ついでに得点の色も変えたよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-1",
+          "actor": "pura",
+          "text": "原因を確かめる間は、片方の加点だけを取り除こう。練習ではBの加点を0にすれば、差が一つになる。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-2",
+          "actor": "pura",
+          "text": "Dで同じ手順をもう一度行う。1点なら候補が正しかったと分かる。本番の作品なら、採点を受け持つスクリプトを一つに整理しておく。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "「一か所だけ直す」を自分でも試したいな。どこを操作して、何を確かめればいいの？",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "使い方",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "編集中の作品を保存してから「とびだすガイド」をオンにし、追加・選択された講座用スプライトを確認しよう。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。",
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "この単元の詳しい操作と確認事項",
+              "url": "../index.html#talk-repair"
+            },
+            {
+              "label": "機能ガイド：検索",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/search/#project-search"
+            },
+            {
+              "label": "機能ガイド：ブレークポイント",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/blocks/"
+            },
+            {
+              "label": "機能ガイド：テスト",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/testing/#workflow"
+            }
+          ]
+        },
+        {
+          "id": "practice-0",
+          "actor": "pura",
+          "text": "右下の採点係Bにある「得点を1ずつ変える」の1だけを0へ変更しよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-1",
+          "actor": "moko",
+          "text": "右上の採点係AとDの初期化は変えず、Dのかたまりをクリックするね。得点が1になるか確認する。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-2",
+          "actor": "pura",
+          "text": "もう一度Dを実行し、毎回1になることを確かめよう。Tも実行すると「確認結果」は成功になる。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-3",
+          "actor": "moko",
+          "text": "本番の作品へ直すときは、二つの処理に別の役割がないかを読んでから、加点の担当を一つに整理するね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "補足",
+      "steps": [
+        {
+          "id": "question",
+          "actor": "pura",
+          "text": "この場面で試すなら、どちら？\nA：両方の加点を一度に消す\nB：片方の加点だけを調整する\n自分の答えを考えてから「次」で説明を読もう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "explanation",
+          "actor": "pura",
+          "text": "B。一か所だけ変えれば、結果の違いをその変更と結びつけられる。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution-0",
+          "actor": "pura",
+          "text": "Bを0にするのは原因を絞る練習。関連する演出や通知まで無条件に削除しない。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution-1",
+          "actor": "moko",
+          "text": "この単元は故障入りの初期コードから始まる。前の単元の編集を引き継いだと決めつけず、最初の値を確認する。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "takeaway",
+          "actor": "moko",
+          "text": "操作した場所と結果を自分で確かめるね。\n一か所だけ変えれば、結果の違いをその変更と結びつけられる。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.png",
+            "alt": "確認するポイントを整理したモコ"
+          },
+          "links": [
+            {
+              "label": "この単元の詳しい操作と確認事項",
+              "url": "../index.html#talk-repair"
+            },
+            {
+              "label": "機能ガイド：検索",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/search/#project-search"
+            },
+            {
+              "label": "機能ガイド：ブレークポイント",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/blocks/"
+            },
+            {
+              "label": "機能ガイド：テスト",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/testing/#workflow"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

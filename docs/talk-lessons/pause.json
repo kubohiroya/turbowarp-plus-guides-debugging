@@ -1,0 +1,360 @@
+{
+  "version": 1,
+  "id": "debugging-pause",
+  "title": "デバッグ・テスト：止めて通り道を見る",
+  "summary": "実行された処理と変数の変化を、止める場所を決めて観察できます。",
+  "sprite": "assets/pause.sprite3",
+  "isolateBroadcasts": true,
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.png",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.png",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "二つの加点が本当に両方動いたか、想像だけで決めたくない。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.png",
+            "alt": "やりたいことを考えるモコ"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "止める場所を決めて、得点が0から1、さらに2へ変わる通り道を見たいのかな？",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "そう。動いたブロックと値を対応させて記録したい。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "実行された処理と変数の変化を、止める場所を決めて観察できます。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-0",
+          "actor": "moko",
+          "text": "プラ、虫眼鏡を持ったらブロックが自白した？",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-1",
+          "actor": "pura",
+          "text": "ブロックが動く直前に止めて見よう。デバッガーを有効にし、採点するコマンドの右クリックからブレークポイントを置く。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-2",
+          "actor": "pura",
+          "text": "Dを押し、止まったらスレッドと得点を読む。再開して、もう一方の採点処理も実行されるか確かめる。順番を決めつける必要はないよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "「止めて通り道を見る」を自分でも試したいな。どこを操作して、何を確かめればいいの？",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "使い方",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "編集中の作品を保存してから「とびだすガイド」をオンにし、追加・選択された講座用スプライトを確認しよう。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。",
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "この単元の詳しい操作と確認事項",
+              "url": "../index.html#talk-pause"
+            },
+            {
+              "label": "機能ガイド：検索",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/search/#project-search"
+            },
+            {
+              "label": "機能ガイド：ブレークポイント",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/blocks/"
+            },
+            {
+              "label": "機能ガイド：テスト",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/testing/#workflow"
+            }
+          ]
+        },
+        {
+          "id": "practice-0",
+          "actor": "pura",
+          "text": "Dで2点になることを確認してから、デバッガーを開き、講座用スプライトの加点処理を表示しよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-1",
+          "actor": "moko",
+          "text": "デバッガーが有効な環境では、加点するコマンドブロックのメニューで「ブレークポイントを設定」を選ぶね。Dを実行すると、そのブロックの直前で一時停止するので得点を読む。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-2",
+          "actor": "pura",
+          "text": "停止機能を使えない場合は、採点係Bの加点の前に一時的な「1秒待つ」を置き、得点が1から2へ変わる様子を観察しよう。調査後は待ち時間を外し、設定したブレークポイントも同じメニューから解除する。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-3",
+          "actor": "moko",
+          "text": "どちらの順で加点されても最終値が2になるか、受信処理A・Bと値を対応させて書くね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "補足",
+      "steps": [
+        {
+          "id": "question",
+          "actor": "pura",
+          "text": "この場面で試すなら、どちら？\nA：採点処理の前で止める\nB：ステージの見た目だけを比べる\n自分の答えを考えてから「次」で説明を読もう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "explanation",
+          "actor": "pura",
+          "text": "A。原因の候補を、実行されたブロックと値の変化で確かめてから直そう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution-0",
+          "actor": "pura",
+          "text": "並行処理では実行順が固定とは限らない。「Aがいつも先」と決めつけず、どの処理が何を変更したかを見る。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution-1",
+          "actor": "moko",
+          "text": "一時的な待ちや停止は調査用で、不具合の修正そのものではない。元の条件に戻してから再確認する。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "takeaway",
+          "actor": "moko",
+          "text": "操作した場所と結果を自分で確かめるね。\n原因の候補を、実行されたブロックと値の変化で確かめてから直そう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.png",
+            "alt": "確認するポイントを整理したモコ"
+          },
+          "links": [
+            {
+              "label": "この単元の詳しい操作と確認事項",
+              "url": "../index.html#talk-pause"
+            },
+            {
+              "label": "機能ガイド：検索",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/search/#project-search"
+            },
+            {
+              "label": "機能ガイド：ブレークポイント",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/blocks/"
+            },
+            {
+              "label": "機能ガイド：テスト",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/testing/#workflow"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

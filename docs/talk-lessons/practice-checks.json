@@ -1,0 +1,56 @@
+[
+  {
+    "id": "debugging-reproduce",
+    "fixture": "assets/reproduce.sprite3",
+    "key": "d",
+    "variables": {
+      "得点": 2,
+      "確認結果": "未実行"
+    }
+  },
+  {
+    "id": "debugging-find",
+    "fixture": "assets/find.sprite3",
+    "key": "d",
+    "variables": {
+      "得点": 2,
+      "確認結果": "未実行"
+    }
+  },
+  {
+    "id": "debugging-pause",
+    "fixture": "assets/pause.sprite3",
+    "key": "d",
+    "variables": {
+      "得点": 2,
+      "確認結果": "未実行"
+    }
+  },
+  {
+    "id": "debugging-repair",
+    "fixture": "assets/repair.sprite3",
+    "key": "d",
+    "variables": {
+      "得点": 2,
+      "確認結果": "未実行"
+    }
+  },
+  {
+    "id": "debugging-regression",
+    "fixture": "assets/regression.sprite3",
+    "key": "d",
+    "variables": {
+      "得点": 2,
+      "確認結果": "未実行"
+    }
+  },
+  {
+    "id": "debugging-handoff",
+    "fixture": "assets/handoff.sprite3",
+    "key": "d",
+    "variables": {
+      "得点": 2,
+      "確認結果": "未実行"
+    }
+  }
+]
