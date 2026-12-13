@@ -1,0 +1,14 @@
+// SPDX-License-Identifier: MPL-2.0
+import {SpriteBuilder, equals, when} from '../../scripts/talk-sprite-builder.ts';
+export function createPractice(unit: string, title: string) {
+    const b = new SpriteBuilder('debugging-' + unit, title);
+    b.variable('得点'); b.variable('確認結果', '未実行');
+    const hit = b.message('星を取った');
+    b.stack([b.key('d'), b.set('得点', 0), b.send(hit, true), b.say(b.read('得点'))]);
+    b.stack([b.receive(hit), b.change('得点', 1)], 420, 40);
+    b.stack([b.receive(hit), b.change('得点', 1)], 420, 250);
+    b.stack([b.key('t'), b.set('得点', 0), b.send(hit, true), when(equals(b.read('得点'), 1),
+        [b.set('確認結果', '成功')], [b.set('確認結果', '失敗')])], 30, 300);
+    b.note('故障入りの練習です。右上の受信スクリプトが採点係A、右下が採点係Bです。Dでは2点、Tでは失敗。Bの加点だけ1→0にするとDは1点、Tは成功になります。');
+    return {target: b.target, check: {key: 'd', variables: {'得点': 2, '確認結果': '未実行'}}};
+}

@@ -1,0 +1,271 @@
+{
+  "id": "debugging",
+  "name": "デバッグ・テスト",
+  "intro": "「星を一つ取ると2点になる」不具合を、再現・調査・修正・再確認の順で扱います。",
+  "units": {
+    "reproduce": {
+      "summary": "期待した結果と実際の結果を分け、毎回同じ初期状態から不具合を再現できます。",
+      "want": "星を一個取っただけなのに得点が2になった。確実に再現したい。",
+      "clarify": "本来の得点は1で、同じ操作をやり直しても2になるかを調べたいのかな？",
+      "answer": "そう。最初の得点をそろえて、操作と結果を残したい。",
+      "steps": [
+        {
+          "text": "Dのかたまりをクリックし、変数「得点」を確認しよう。0に初期化してから「星を取った」を送るので、結果は2になる。",
+          "target": "code.workspace"
+        },
+        {
+          "text": "同じDのかたまりをもう一度クリックするね。前の2を引き継がず、また0から2になるかを見る。",
+          "target": "code.workspace"
+        },
+        {
+          "text": "「得点0から星を一つ取る、期待1、実際2」と、入力・期待・観測を一行ずつ書こう。",
+          "target": "code.workspace"
+        },
+        {
+          "text": "作品全体からのキーワード検索で「得点」を探し、どこが得点を書いているかを次の単元で調べるね。",
+          "target": "code.workspace"
+        }
+      ],
+      "cautions": [
+        "再現のための初期化と、本来直す処理を区別しよう。得点を毎回0にするだけでは二重加点の原因は直らない。",
+        "画面表示が遅れているだけか、変数そのものが2なのかを区別するため、選択したスプライトの変数も確認する。"
+      ],
+      "preparation": "編集中の作品を保存してから「とびだすガイド」をオンにし、追加・選択された講座用スプライトを確認しよう。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。",
+      "links": [
+        {
+          "label": "機能ガイド：検索",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/search/#project-search"
+        },
+        {
+          "label": "機能ガイド：ブレークポイント",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/blocks/"
+        },
+        {
+          "label": "機能ガイド：テスト",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/testing/#workflow"
+        }
+      ]
+    },
+    "find": {
+      "summary": "得点を読む処理と書き換える処理を区別し、同じメッセージから始まる加点を探せます。",
+      "want": "得点が2になる原因を、表示しているブロックだけ見て探していた。",
+      "clarify": "必要なのは得点を表示する場所より、得点を書き換える場所を探すことかな？",
+      "answer": "うん。誰が何回足しているのかを知りたい。",
+      "steps": [
+        {
+          "text": "エディタ上部の検索欄に「得点」を入力し、講座用スプライトにある使用箇所を探そう。",
+          "target": "project.search"
+        },
+        {
+          "text": "検索結果から「得点を1ずつ変える」を開くね。右上の受信スクリプトが採点係A、右下が採点係Bだよ。",
+          "target": "code.workspace"
+        },
+        {
+          "text": "二つの帽子にあるメッセージ名を見比べよう。同じ「星を取った（講座…）」から、それぞれ1点を加えている。",
+          "target": "code.workspace"
+        },
+        {
+          "text": "「得点を0にする」初期化と、「得点と言う」読み取りは役割が違うね。二重加点の候補を、二つの変更ブロックに絞ろう。",
+          "target": "code.workspace"
+        }
+      ],
+      "cautions": [
+        "検索結果の数だけでは実行回数は分からない。帽子の条件と前後の流れを読む。",
+        "この会話版では採点係A・Bは一つのスプライト内の二つの処理。別スプライトを探す必要はない。"
+      ],
+      "featureReplacements": {
+        "2": "検索結果から講座用スプライトの右上と右下の受信処理を開こう。採点係A・Bの両方が同じ「星を取った」を受け取り、得点に1を足す。"
+      },
+      "preparation": "編集中の作品を保存してから「とびだすガイド」をオンにし、追加・選択された講座用スプライトを確認しよう。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。",
+      "links": [
+        {
+          "label": "機能ガイド：検索",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/search/#project-search"
+        },
+        {
+          "label": "機能ガイド：ブレークポイント",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/blocks/"
+        },
+        {
+          "label": "機能ガイド：テスト",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/testing/#workflow"
+        }
+      ]
+    },
+    "pause": {
+      "summary": "実行された処理と変数の変化を、止める場所を決めて観察できます。",
+      "want": "二つの加点が本当に両方動いたか、想像だけで決めたくない。",
+      "clarify": "止める場所を決めて、得点が0から1、さらに2へ変わる通り道を見たいのかな？",
+      "answer": "そう。動いたブロックと値を対応させて記録したい。",
+      "steps": [
+        {
+          "text": "Dで2点になることを確認してから、デバッガーを開き、講座用スプライトの加点処理を表示しよう。",
+          "target": "code.workspace"
+        },
+        {
+          "text": "デバッガーが有効な環境では、加点するコマンドブロックのメニューで「ブレークポイントを設定」を選ぶね。Dを実行すると、そのブロックの直前で一時停止するので得点を読む。",
+          "target": "code.workspace"
+        },
+        {
+          "text": "停止機能を使えない場合は、採点係Bの加点の前に一時的な「1秒待つ」を置き、得点が1から2へ変わる様子を観察しよう。調査後は待ち時間を外し、設定したブレークポイントも同じメニューから解除する。",
+          "target": "code.workspace"
+        },
+        {
+          "text": "どちらの順で加点されても最終値が2になるか、受信処理A・Bと値を対応させて書くね。",
+          "target": "code.workspace"
+        }
+      ],
+      "cautions": [
+        "並行処理では実行順が固定とは限らない。「Aがいつも先」と決めつけず、どの処理が何を変更したかを見る。",
+        "一時的な待ちや停止は調査用で、不具合の修正そのものではない。元の条件に戻してから再確認する。"
+      ],
+      "preparation": "編集中の作品を保存してから「とびだすガイド」をオンにし、追加・選択された講座用スプライトを確認しよう。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。",
+      "links": [
+        {
+          "label": "機能ガイド：検索",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/search/#project-search"
+        },
+        {
+          "label": "機能ガイド：ブレークポイント",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/blocks/"
+        },
+        {
+          "label": "機能ガイド：テスト",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/testing/#workflow"
+        }
+      ]
+    },
+    "repair": {
+      "summary": "原因の候補を一か所だけ変え、同じ再現手順で結果が変わるか確かめられます。",
+      "want": "片方の加点を止めると1点になるか、小さな変更で確かめたい。",
+      "clarify": "変えるのは採点係Bの加点だけで、初期化や採点係Aはそのままにするのかな？",
+      "answer": "うん。Bの1を0へ変えた前後を比べたい。",
+      "steps": [
+        {
+          "text": "右下の採点係Bにある「得点を1ずつ変える」の1だけを0へ変更しよう。",
+          "target": "code.workspace"
+        },
+        {
+          "text": "右上の採点係AとDの初期化は変えず、Dのかたまりをクリックするね。得点が1になるか確認する。",
+          "target": "code.workspace"
+        },
+        {
+          "text": "もう一度Dを実行し、毎回1になることを確かめよう。Tも実行すると「確認結果」は成功になる。",
+          "target": "code.workspace"
+        },
+        {
+          "text": "本番の作品へ直すときは、二つの処理に別の役割がないかを読んでから、加点の担当を一つに整理するね。",
+          "target": "code.workspace"
+        }
+      ],
+      "cautions": [
+        "Bを0にするのは原因を絞る練習。関連する演出や通知まで無条件に削除しない。",
+        "この単元は故障入りの初期コードから始まる。前の単元の編集を引き継いだと決めつけず、最初の値を確認する。"
+      ],
+      "preparation": "編集中の作品を保存してから「とびだすガイド」をオンにし、追加・選択された講座用スプライトを確認しよう。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。",
+      "links": [
+        {
+          "label": "機能ガイド：検索",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/search/#project-search"
+        },
+        {
+          "label": "機能ガイド：ブレークポイント",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/blocks/"
+        },
+        {
+          "label": "機能ガイド：テスト",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/testing/#workflow"
+        }
+      ]
+    },
+    "regression": {
+      "summary": "修正前は失敗し、修正後は成功する確認を残して、同じ不具合の再発を検出できます。",
+      "want": "直した後も、また二重に点が入ったら気づけるようにしたい。",
+      "clarify": "得点0から星を一つ取ったときに1になる、という約束を確認コードにしたいのかな？",
+      "answer": "そう。故障している版で失敗することも先に確かめたい。",
+      "steps": [
+        {
+          "text": "まだBが1の状態でTのかたまりをクリックしよう。「確認結果」は失敗になる。",
+          "target": "code.workspace"
+        },
+        {
+          "text": "Tは得点を0にしてからメッセージの受信完了を待ち、得点が1かを調べているね。確認の中身も読む。",
+          "target": "code.workspace"
+        },
+        {
+          "text": "Bの加点を1から0へ変更して、同じTを再実行しよう。今度は成功になることを確かめる。",
+          "target": "code.workspace"
+        },
+        {
+          "text": "得点の表示だけでなく、確認コードが失敗と成功を区別できたことを記録するね。二回取る場合など、別の約束は別の確認を追加しよう。",
+          "target": "code.workspace"
+        }
+      ],
+      "cautions": [
+        "Tは「一回取ると1点」の一件だけを確認する。全ルールの正しさを保証するわけではない。",
+        "期待値を現在の得点から自動で作ると、同じ誤りを見逃す。仕様から先に1と決める。"
+      ],
+      "preparation": "編集中の作品を保存してから「とびだすガイド」をオンにし、追加・選択された講座用スプライトを確認しよう。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。",
+      "links": [
+        {
+          "label": "機能ガイド：検索",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/search/#project-search"
+        },
+        {
+          "label": "機能ガイド：ブレークポイント",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/blocks/"
+        },
+        {
+          "label": "機能ガイド：テスト",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/testing/#workflow"
+        }
+      ]
+    },
+    "handoff": {
+      "summary": "修正した場所、確認した条件、残っている確認を分けて、次の人へ渡せます。",
+      "want": "「直った」とだけ伝えると、相手がどこを確認すればよいか分からなかった。",
+      "clarify": "相手が同じ操作で結果を再確認できる記録にしたいのかな？",
+      "answer": "そう。変更箇所とD・Tの結果、まだ試していない条件を伝えたい。",
+      "steps": [
+        {
+          "text": "故障入りのBの1を0へ直し、Dで1点、Tで成功になることをこの単元でも確かめよう。",
+          "target": "code.workspace"
+        },
+        {
+          "text": "「同じメッセージで二つの処理が各1点を足していた。Bの加点を止めた」と変更の理由を書くね。",
+          "target": "code.workspace"
+        },
+        {
+          "text": "確認欄には、初期値0・一回の取得・期待1・Dの結果1・Tの結果成功を記載しよう。",
+          "target": "code.workspace"
+        },
+        {
+          "text": "連続取得や他の得点ルールをまだ試していないなら、未確認として残すね。Gitを使う場合は差分とこの記録を一緒にレビューする。",
+          "target": "code.workspace"
+        }
+      ],
+      "cautions": [
+        "実行していない確認を成功したと書かない。教材の会話を読み終えたことと、課題の達成を区別する。",
+        "AIに修正を相談した場合も、対象ファイル・期待値・差分・再実行した結果を自分で確認してから引き継ぐ。"
+      ],
+      "featureReplacements": {
+        "1": "読む人が確かめられる内容にしよう。「二つの受信処理による加点を一つにした。DとTで結果を確認する」のように、変更と確認を分けて書くよ。"
+      },
+      "preparation": "編集中の作品を保存してから「とびだすガイド」をオンにし、追加・選択された講座用スプライトを確認しよう。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。",
+      "links": [
+        {
+          "label": "機能ガイド：検索",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/search/#project-search"
+        },
+        {
+          "label": "機能ガイド：ブレークポイント",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/blocks/"
+        },
+        {
+          "label": "機能ガイド：テスト",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/testing/#workflow"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-13",
+  "issue": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/issues/5#issuecomment-7661821655",
+  "course": "debugging",
+  "base": "821f84741fc899f175d9722457361701153ae587",
+  "branch": "feat/guide/structured-lessons",
+  "guideBase": "a8f7142424fd8d1ed70645f6a53278f482a22551",
+  "guideHostSHA256": "713bfb8ab245c76c92db31f6bdf3c58c196e60adea2053462b20d0449e8947c1",
+  "editorBase": "32cd7e555616198e3995e9c2055a1e13848a876d",
+  "scratchGui": "ee8b44bfc8a40aa9afd62e459c6801216d7d01eb",
+  "scratchVm": "bf7040f667a15bd93b0149085311bd1655a9af1a",
+  "static": {
+    "course": "debugging",
+    "lessons": 6,
+    "sections": 24,
+    "steps": 109,
+    "references": 48,
+    "blocks": 102,
+    "status": "passed"
+  },
+  "nativeUnits": [
+    {
+      "id": "debugging-reproduce",
+      "status": "passed",
+      "observed": {
+        "得点": 2,
+        "確認結果": "未実行",
+        "星を取った（講座 b21d4b88）": "星を取った（講座 b21d4b88）"
+      }
+    },
+    {
+      "id": "debugging-find",
+      "status": "passed",
+      "observed": {
+        "得点": 2,
+        "確認結果": "未実行",
+        "星を取った（講座 c6d0167d）": "星を取った（講座 c6d0167d）"
+      }
+    },
+    {
+      "id": "debugging-pause",
+      "status": "passed",
+      "observed": {
+        "得点": 2,
+        "確認結果": "未実行",
+        "星を取った（講座 e997adf0）": "星を取った（講座 e997adf0）"
+      }
+    },
+    {
+      "id": "debugging-repair",
+      "status": "passed",
+      "observed": {
+        "得点": 2,
+        "確認結果": "未実行",
+        "星を取った（講座 fce9b8ed）": "星を取った（講座 fce9b8ed）"
+      }
+    },
+    {
+      "id": "debugging-regression",
+      "status": "passed",
+      "observed": {
+        "得点": 2,
+        "確認結果": "未実行",
+        "星を取った（講座 eeb4c86e）": "星を取った（講座 eeb4c86e）"
+      },
+      "repair": "real Blockly edit: B +1 to +0 changes failure into success"
+    },
+    {
+      "id": "debugging-handoff",
+      "status": "passed",
+      "observed": {
+        "得点": 2,
+        "確認結果": "未実行",
+        "星を取った（講座 4f964da3）": "星を取った（講座 4f964da3）"
+      }
+    }
+  ],
+  "generatedManifestSHA256": "93925ce700088c56e78c72e0aa3266e1ef2c32dddc1c30573db43d076891f77d",
+  "scope": "共通画面、実VMへの追加・選択、実ピクセル、使い方セクションの案内先、練習コードの値、停止と再オン、既存作品の保持をヘッドレスで確認。GitHub認証・push・別の人によるプレイテストなど外部操作の完了は主張しない。",
+  "publication": "未実施"
+}
