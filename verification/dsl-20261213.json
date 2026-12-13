@@ -1,0 +1,152 @@
+{
+  "date": "2026-12-13",
+  "course": "debugging",
+  "baseCommit": "21e3a0643b63ac9719966503ce99f92fccbd66d3",
+  "branch": "codex/guide/all-tutorial-dsl",
+  "issue": "kubohiroya/turbowarp-plus-guides-intro#5",
+  "lessons": 6,
+  "sections": 24,
+  "speeches": 109,
+  "references": 48,
+  "wordingChanges": 13,
+  "contentParity": "All original speech IDs, actors, order, stamps, links and placement retained; only documented wording adapted to native playback.",
+  "practiceSprites": "Original practice target JSON and every asset matched the pre-migration git contents.",
+  "staticChecks": {
+    "talk": "passed",
+    "dslTests": 6,
+    "gitDiffCheck": "passed"
+  },
+  "headless": {
+    "editorCommit": "88477f07cbf7d0799e987595a18998cbaf904126",
+    "guiCommit": "ee8b44bfc8a40aa9afd62e459c6801216d7d01eb",
+    "artifacts": [
+      {
+        "course": "debugging",
+        "artifact": "debugging-find-4.0.sb3",
+        "source": "story/lessons/debugging-find.k4.yml",
+        "sha256": "541aec4bc9d3bdea66bb398ada29f2111e38f3ec155ae2185f7230d726f2a612",
+        "fullFlow": false,
+        "checks": [
+          "editable source on open",
+          "direct story start",
+          "default continue indicator",
+          "stable actor pair"
+        ]
+      },
+      {
+        "course": "debugging",
+        "artifact": "debugging-repair-4.0.sb3",
+        "source": "story/lessons/debugging-repair.k4.yml",
+        "sha256": "db8087d1cee62a6c607a44e7e43d61cab39bf6770a6b1d924d03fd5dc4fba981",
+        "fullFlow": false,
+        "checks": [
+          "editable source on open",
+          "direct story start",
+          "default continue indicator",
+          "stable actor pair"
+        ]
+      },
+      {
+        "course": "debugging",
+        "artifact": "debugging-handoff-4.0.sb3",
+        "source": "story/lessons/debugging-handoff.k4.yml",
+        "sha256": "92104eec0de33a2b1a25474e3c15f3465dfe8017c68b11418500ef3f5bf01043",
+        "fullFlow": false,
+        "checks": [
+          "editable source on open",
+          "direct story start",
+          "default continue indicator",
+          "stable actor pair"
+        ]
+      },
+      {
+        "course": "debugging",
+        "artifact": "debugging-reproduce-4.0.sb3",
+        "source": "story/lessons/debugging-reproduce.k4.yml",
+        "sha256": "94f45dfbdd7ea33e1b2d707449cc83df40e0960e6052de520f8f5f540c2036d2",
+        "fullFlow": true,
+        "checks": [
+          "editable source on open",
+          "direct story start",
+          "default continue indicator",
+          "stable actor pair"
+        ]
+      },
+      {
+        "course": "debugging",
+        "artifact": "debugging-pause-4.0.sb3",
+        "source": "story/lessons/debugging-pause.k4.yml",
+        "sha256": "67931b1a58251d178695385b9d13557e36eb4c02f7a191b9e073ada79e0e225c",
+        "fullFlow": false,
+        "checks": [
+          "editable source on open",
+          "direct story start",
+          "default continue indicator",
+          "stable actor pair"
+        ]
+      },
+      {
+        "course": "debugging",
+        "artifact": "debugging-regression-4.0.sb3",
+        "source": "story/lessons/debugging-regression.k4.yml",
+        "sha256": "df32b0c2a7175059c0efb625c6d8d9ddfb313961cc329670a111bcd5ca190b80",
+        "fullFlow": false,
+        "checks": [
+          "editable source on open",
+          "direct story start",
+          "default continue indicator",
+          "stable actor pair"
+        ]
+      },
+      {
+        "course": "debugging",
+        "artifact": "debugging-4.0.sb3",
+        "source": "story/debugging.k4.yml",
+        "sha256": "f3df43217af4134fae285e7e8d2f3ec6d433a83e360b30cf170bcce1fdcd518c",
+        "fullFlow": false,
+        "checks": [
+          "editable source on open",
+          "direct story start",
+          "default continue indicator",
+          "stable actor pair"
+        ]
+      }
+    ],
+    "errors": [],
+    "scope": "Every unit and combined course: editable source, direct start, default triangle, stable pair. Full dialogue playback for the first unit of each course and keyword search.",
+    "documentEditor": {
+      "version": "0.4.1",
+      "shasum": "3e7a81de8421cdfb6018bd808b71dbe0dbf9602a",
+      "integrity": "sha512-jmBlO5OY6YfiqOySCmQk97k8nBN2qgHYGLfyfteSu+eW4tgiCTzCDeI6+73RKW3ZDTggWL2RP6AwxsvijfTngw==",
+      "runtimeFilesMatchLocalPreview": true,
+      "provenance": {
+        "url": "https://registry.npmjs.org/-/npm/v1/attestations/@kubohiroya%2fturbowarp-document-editor@0.4.1",
+        "provenance": {
+          "predicateType": "https://slsa.dev/provenance/v1"
+        }
+      }
+    },
+    "previewSnapshot": "1797150744198-c0657051"
+  },
+  "runtime": {
+    "version": "4.0.91",
+    "baseSha256": "0e0237feaecf7c189caf09612adac63b962ba47a7e936807804de203d3374f8b",
+    "runtimeSha256": "58b3edd66c207cfa7d17bd2c295d8b4daedad485bacedcedba41cb9723b73e0a",
+    "requiredCapability": "direct-story-start-v1"
+  },
+  "publication": "Built from the published App package and official SB3; every archive matches the headless-tested bytes. PR and Pages publication are tracked in GitHub.",
+  "publishedArtifactParity": {
+    "appRelease": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.91",
+    "appCommit": "4be764e233247b71897928ad0dd59a82592902b2",
+    "allCourseArchivesMatchBrowserTestedBytes": true,
+    "sha256": {
+      "debugging-reproduce-4.0.sb3": "94f45dfbdd7ea33e1b2d707449cc83df40e0960e6052de520f8f5f540c2036d2",
+      "debugging-find-4.0.sb3": "541aec4bc9d3bdea66bb398ada29f2111e38f3ec155ae2185f7230d726f2a612",
+      "debugging-pause-4.0.sb3": "67931b1a58251d178695385b9d13557e36eb4c02f7a191b9e073ada79e0e225c",
+      "debugging-repair-4.0.sb3": "db8087d1cee62a6c607a44e7e43d61cab39bf6770a6b1d924d03fd5dc4fba981",
+      "debugging-regression-4.0.sb3": "df32b0c2a7175059c0efb625c6d8d9ddfb313961cc329670a111bcd5ca190b80",
+      "debugging-handoff-4.0.sb3": "92104eec0de33a2b1a25474e3c15f3465dfe8017c68b11418500ef3f5bf01043",
+      "debugging-4.0.sb3": "f3df43217af4134fae285e7e8d2f3ec6d433a83e360b30cf170bcce1fdcd518c"
+    }
+  }
+}

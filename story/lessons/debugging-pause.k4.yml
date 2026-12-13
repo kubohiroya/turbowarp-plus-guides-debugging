@@ -1,0 +1,133 @@
+# この単元の正本。会話・場面・操作の順序をここで編集します。
+# ▼が点滅したらステージをクリック／Space。実操作の待機は操作そのもので完了します。
+
+kamishibai: "4.0"
+variables:
+  title: デバッグ・テスト：止めて通り道を見る
+  summary: 実行された処理と変数の変化を、止める場所を決めて観察できます。
+  motivation_title: 動機
+  feature_title: 機能
+  practice_title: 使い方
+  more_title: 補足
+scenes:
+  motivation:
+    # 1 動機
+    - stage: motivationBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Moko.say:
+        stableId: want
+        text: 二つの加点が本当に両方動いたか、想像だけで決めたくない。
+        waitFor: advance
+    - Pura.say:
+        stableId: clarify
+        text: 止める場所を決めて、得点が0から1、さらに2へ変わる通り道を見たいのかな？
+        waitFor: advance
+    - Moko.say:
+        stableId: answer
+        text: そう。動いたブロックと値を対応させて記録したい。
+        waitFor: advance
+    - goto: feature
+  feature:
+    # 2 機能
+    - stage: featureBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Pura.say:
+        stableId: capability
+        text: 実行された処理と変数の変化を、止める場所を決めて観察できます。
+        waitFor: advance
+    - Moko.say:
+        stableId: feature-0
+        text: プラ、虫眼鏡を持ったらブロックが自白した？
+        waitFor: advance
+    - Pura.say:
+        stableId: feature-1
+        text: ブロックが動く直前に止めて見よう。デバッガーを有効にし、採点するコマンドの右クリックからブレークポイントを置く。
+        waitFor: advance
+    - Pura.say:
+        stableId: feature-2
+        text: Dを押し、止まったらスレッドと得点を読む。再開して、もう一方の採点処理も実行されるか確かめる。順番を決めつける必要はないよ。
+        waitFor: advance
+    - Moko.say:
+        stableId: how
+        text: 「止めて通り道を見る」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        waitFor: advance
+    - goto: practice
+  practice:
+    # 3 使い方
+    - stage: practiceBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Pura.say:
+        stableId: prepare
+        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。
+        waitFor: advance
+    - Pura.say:
+        stableId: practice-0
+        text: Dで2点になることを確認してから、デバッガーを開き、講座用スプライトの加点処理を表示しよう。
+        waitFor: advance
+    - Moko.say:
+        stableId: practice-1
+        text: デバッガーが有効な環境では、加点するコマンドブロックのメニューで「ブレークポイントを設定」を選ぶね。Dを実行すると、そのブロックの直前で一時停止するので得点を読む。
+        waitFor: advance
+    - Pura.say:
+        stableId: practice-2
+        text: 停止機能を使えない場合は、採点係Bの加点の前に一時的な「1秒待つ」を置き、得点が1から2へ変わる様子を観察しよう。調査後は待ち時間を外し、設定したブレークポイントも同じメニューから解除する。
+        waitFor: advance
+    - Moko.say:
+        stableId: practice-3
+        text: どちらの順で加点されても最終値が2になるか、受信処理A・Bと値を対応させて書くね。
+        waitFor: advance
+    - goto: more
+  more:
+    # 4 補足
+    - stage: moreBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Pura.say:
+        stableId: question
+        text: |-
+          この場面で試すなら、どちら？
+          A：採点処理の前で止める
+          B：ステージの見た目だけを比べる
+          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+        waitFor: advance
+    - Pura.say:
+        stableId: explanation
+        text: A。原因の候補を、実行されたブロックと値の変化で確かめてから直そう。
+        waitFor: advance
+    - Pura.say:
+        stableId: caution-0
+        text: 並行処理では実行順が固定とは限らない。「Aがいつも先」と決めつけず、どの処理が何を変更したかを見る。
+        waitFor: advance
+    - Moko.say:
+        stableId: caution-1
+        text: 一時的な待ちや停止は調査用で、不具合の修正そのものではない。元の条件に戻してから再確認する。
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        stableId: takeaway
+        text: |-
+          操作した場所と結果を自分で確かめるね。
+          原因の候補を、実行されたブロックと値の変化で確かめてから直そう。
+        waitFor: advance
+assets:
+  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+  motivationBoard: { kind: backdrop, name: motivation }
+  featureBoard: { kind: backdrop, name: feature }
+  practiceBoard: { kind: backdrop, name: practice }
+  moreBoard: { kind: backdrop, name: more }
+actors: { Pura: PuraExplain, Moko: MokoThink }
+cover: { backdrop: motivationBoard }
+controls:
+  keymaps:
+    production:
+      Space: null
+      ArrowLeft: null
+      ArrowRight: null
+      ArrowUp: null
+      ArrowDown: null

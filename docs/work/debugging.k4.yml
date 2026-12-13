@@ -1,0 +1,894 @@
+# 各単元の story/lessons/*.k4.yml から生成した通し台本。作品内では直接編集できます。
+kamishibai: "4.0"
+variables:
+  title: プラとモコのデバッグ・テスト講座
+  summary: 「星を一つ取ると2点になる」不具合を、再現・調査・修正・再確認の順で扱います。
+scenes:
+  debugging-reproduce__motivation:
+    - stage: debugging-reproduce__motivationBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Moko.say:
+        stableId: debugging-reproduce__want
+        text: 星を一個取っただけなのに得点が2になった。確実に再現したい。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-reproduce__clarify
+        text: 本来の得点は1で、同じ操作をやり直しても2になるかを調べたいのかな？
+        waitFor: advance
+    - Moko.say:
+        stableId: debugging-reproduce__answer
+        text: そう。最初の得点をそろえて、操作と結果を残したい。
+        waitFor: advance
+    - goto: debugging-reproduce__feature
+  debugging-reproduce__feature:
+    - stage: debugging-reproduce__featureBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Pura.say:
+        stableId: debugging-reproduce__capability
+        text: 期待した結果と実際の結果を分け、毎回同じ初期状態から不具合を再現できます。
+        waitFor: advance
+    - Moko.say:
+        stableId: debugging-reproduce__feature-0
+        text: 星一つで2点！ サービス精神の旺盛なバグだ。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-reproduce__feature-1
+        text: まず何を期待したかと、実際に何が起きたかを言おう。Dキーは得点を0にして星を1個取ったことを再現する。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-reproduce__feature-2
+        text: 同じ入力で何度も2点になるなら、他の人にも再現してもらえる。作品をいきなり書き換えず、調べる状態を残しておこう。
+        waitFor: advance
+    - Moko.say:
+        stableId: debugging-reproduce__feature-3
+        text: D キーを一度押せば、得点を初期化して星を一個取るところまで再現できる。期待は1点、表示は2点だね。
+        waitFor: advance
+    - Moko.say:
+        stableId: debugging-reproduce__how
+        text: 「同じ手順で再現する」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        waitFor: advance
+    - goto: debugging-reproduce__practice
+  debugging-reproduce__practice:
+    - stage: debugging-reproduce__practiceBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Pura.say:
+        stableId: debugging-reproduce__prepare
+        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-reproduce__practice-0
+        text: Dのかたまりをクリックし、変数「得点」を確認しよう。0に初期化してから「星を取った」を送るので、結果は2になる。
+        waitFor: advance
+    - Moko.say:
+        stableId: debugging-reproduce__practice-1
+        text: 同じDのかたまりをもう一度クリックするね。前の2を引き継がず、また0から2になるかを見る。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-reproduce__practice-2
+        text: 「得点0から星を一つ取る、期待1、実際2」と、入力・期待・観測を一行ずつ書こう。
+        waitFor: advance
+    - Moko.say:
+        stableId: debugging-reproduce__practice-3
+        text: 作品全体からのキーワード検索で「得点」を探し、どこが得点を書いているかを次の単元で調べるね。
+        waitFor: advance
+    - goto: debugging-reproduce__more
+  debugging-reproduce__more:
+    - stage: debugging-reproduce__moreBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Pura.say:
+        stableId: debugging-reproduce__question
+        text: |-
+          この場面で試すなら、どちら？
+          A：Dを一度押すと期待1点、実際2点
+          B：なんとなく得点がおかしい
+          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-reproduce__explanation
+        text: A。キー、初期値、期待値と実際の値がそろうと、原因を調べる出発点が決まる。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-reproduce__caution-0
+        text: 再現のための初期化と、本来直す処理を区別しよう。得点を毎回0にするだけでは二重加点の原因は直らない。
+        waitFor: advance
+    - Moko.say:
+        stableId: debugging-reproduce__caution-1
+        text: 画面表示が遅れているだけか、変数そのものが2なのかを区別するため、選択したスプライトの変数も確認する。
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        stableId: debugging-reproduce__takeaway
+        text: |-
+          操作した場所と結果を自分で確かめるね。
+          キー、初期値、期待値と実際の値がそろうと、原因を調べる出発点が決まる。
+        waitFor: advance
+    - goto: debugging-find__motivation
+  debugging-find__motivation:
+    - stage: debugging-find__motivationBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Moko.say:
+        stableId: debugging-find__want
+        text: 得点が2になる原因を、表示しているブロックだけ見て探していた。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-find__clarify
+        text: 必要なのは得点を表示する場所より、得点を書き換える場所を探すことかな？
+        waitFor: advance
+    - Moko.say:
+        stableId: debugging-find__answer
+        text: うん。誰が何回足しているのかを知りたい。
+        waitFor: advance
+    - goto: debugging-find__feature
+  debugging-find__feature:
+    - stage: debugging-find__featureBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Pura.say:
+        stableId: debugging-find__capability
+        text: 得点を読む処理と書き換える処理を区別し、同じメッセージから始まる加点を探せます。
+        waitFor: advance
+    - Moko.say:
+        stableId: debugging-find__feature-0
+        text: 得点のブロックが多いから、全部に「容疑者」と書こう。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-find__feature-1
+        text: 今回は得点が多くなるので、まず「得点を変える」処理から探す。値を表示するだけの処理は別の役割だよ。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-find__feature-2
+        text: 検索結果から講座用スプライトの右上と右下の受信処理を開こう。採点係A・Bの両方が同じ「星を取った」を受け取り、得点に1を足す。
+        waitFor: advance
+    - Moko.say:
+        stableId: debugging-find__how
+        text: 「得点を書き換える場所」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        waitFor: advance
+    - goto: debugging-find__practice
+  debugging-find__practice:
+    - stage: debugging-find__practiceBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Pura.say:
+        stableId: debugging-find__prepare
+        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-find__practice-0
+        text: エディタ上部の検索欄に「得点」を入力し、講座用スプライトにある使用箇所を探そう。
+        waitFor: advance
+    - Moko.say:
+        stableId: debugging-find__practice-1
+        text: 検索結果から「得点を1ずつ変える」を開くね。右上の受信スクリプトが採点係A、右下が採点係Bだよ。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-find__practice-2
+        text: 二つの帽子にあるメッセージ名を見比べよう。同じ「星を取った（講座…）」から、それぞれ1点を加えている。
+        waitFor: advance
+    - Moko.say:
+        stableId: debugging-find__practice-3
+        text: 「得点を0にする」初期化と、「得点と言う」読み取りは役割が違うね。二重加点の候補を、二つの変更ブロックに絞ろう。
+        waitFor: advance
+    - broadcastMessageAndWait: debugging-find__講座の操作を確かめる
+    - goto: debugging-find__more
+  debugging-find__more:
+    - stage: debugging-find__moreBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Pura.say:
+        stableId: debugging-find__question
+        text: |-
+          この場面で試すなら、どちら？
+          A：変数を表示するブロックだけ調べる
+          B：値を更新するブロックを探す
+          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-find__explanation
+        text: B。値の読み取りと書き換えを区別すれば、見るべきスクリプトを絞れる。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-find__caution-0
+        text: 検索結果の数だけでは実行回数は分からない。帽子の条件と前後の流れを読む。
+        waitFor: advance
+    - Moko.say:
+        stableId: debugging-find__caution-1
+        text: この教材では採点係A・Bは一つのスプライト内の二つの処理。別スプライトを探す必要はない。
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        stableId: debugging-find__takeaway
+        text: |-
+          操作した場所と結果を自分で確かめるね。
+          値の読み取りと書き換えを区別すれば、見るべきスクリプトを絞れる。
+        waitFor: advance
+    - goto: debugging-pause__motivation
+  debugging-pause__motivation:
+    - stage: debugging-pause__motivationBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Moko.say:
+        stableId: debugging-pause__want
+        text: 二つの加点が本当に両方動いたか、想像だけで決めたくない。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-pause__clarify
+        text: 止める場所を決めて、得点が0から1、さらに2へ変わる通り道を見たいのかな？
+        waitFor: advance
+    - Moko.say:
+        stableId: debugging-pause__answer
+        text: そう。動いたブロックと値を対応させて記録したい。
+        waitFor: advance
+    - goto: debugging-pause__feature
+  debugging-pause__feature:
+    - stage: debugging-pause__featureBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Pura.say:
+        stableId: debugging-pause__capability
+        text: 実行された処理と変数の変化を、止める場所を決めて観察できます。
+        waitFor: advance
+    - Moko.say:
+        stableId: debugging-pause__feature-0
+        text: プラ、虫眼鏡を持ったらブロックが自白した？
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-pause__feature-1
+        text: ブロックが動く直前に止めて見よう。デバッガーを有効にし、採点するコマンドの右クリックからブレークポイントを置く。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-pause__feature-2
+        text: Dを押し、止まったらスレッドと得点を読む。再開して、もう一方の採点処理も実行されるか確かめる。順番を決めつける必要はないよ。
+        waitFor: advance
+    - Moko.say:
+        stableId: debugging-pause__how
+        text: 「止めて通り道を見る」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        waitFor: advance
+    - goto: debugging-pause__practice
+  debugging-pause__practice:
+    - stage: debugging-pause__practiceBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Pura.say:
+        stableId: debugging-pause__prepare
+        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-pause__practice-0
+        text: Dで2点になることを確認してから、デバッガーを開き、講座用スプライトの加点処理を表示しよう。
+        waitFor: advance
+    - Moko.say:
+        stableId: debugging-pause__practice-1
+        text: デバッガーが有効な環境では、加点するコマンドブロックのメニューで「ブレークポイントを設定」を選ぶね。Dを実行すると、そのブロックの直前で一時停止するので得点を読む。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-pause__practice-2
+        text: 停止機能を使えない場合は、採点係Bの加点の前に一時的な「1秒待つ」を置き、得点が1から2へ変わる様子を観察しよう。調査後は待ち時間を外し、設定したブレークポイントも同じメニューから解除する。
+        waitFor: advance
+    - Moko.say:
+        stableId: debugging-pause__practice-3
+        text: どちらの順で加点されても最終値が2になるか、受信処理A・Bと値を対応させて書くね。
+        waitFor: advance
+    - goto: debugging-pause__more
+  debugging-pause__more:
+    - stage: debugging-pause__moreBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Pura.say:
+        stableId: debugging-pause__question
+        text: |-
+          この場面で試すなら、どちら？
+          A：採点処理の前で止める
+          B：ステージの見た目だけを比べる
+          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-pause__explanation
+        text: A。原因の候補を、実行されたブロックと値の変化で確かめてから直そう。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-pause__caution-0
+        text: 並行処理では実行順が固定とは限らない。「Aがいつも先」と決めつけず、どの処理が何を変更したかを見る。
+        waitFor: advance
+    - Moko.say:
+        stableId: debugging-pause__caution-1
+        text: 一時的な待ちや停止は調査用で、不具合の修正そのものではない。元の条件に戻してから再確認する。
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        stableId: debugging-pause__takeaway
+        text: |-
+          操作した場所と結果を自分で確かめるね。
+          原因の候補を、実行されたブロックと値の変化で確かめてから直そう。
+        waitFor: advance
+    - goto: debugging-repair__motivation
+  debugging-repair__motivation:
+    - stage: debugging-repair__motivationBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Moko.say:
+        stableId: debugging-repair__want
+        text: 片方の加点を止めると1点になるか、小さな変更で確かめたい。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-repair__clarify
+        text: 変えるのは採点係Bの加点だけで、初期化や採点係Aはそのままにするのかな？
+        waitFor: advance
+    - Moko.say:
+        stableId: debugging-repair__answer
+        text: うん。Bの1を0へ変えた前後を比べたい。
+        waitFor: advance
+    - goto: debugging-repair__feature
+  debugging-repair__feature:
+    - stage: debugging-repair__featureBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Pura.say:
+        stableId: debugging-repair__capability
+        text: 原因の候補を一か所だけ変え、同じ再現手順で結果が変わるか確かめられます。
+        waitFor: advance
+    - Moko.say:
+        stableId: debugging-repair__feature-0
+        text: AもBも変えて、ついでに得点の色も変えたよ。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-repair__feature-1
+        text: 原因を確かめる間は、片方の加点だけを取り除こう。練習ではBの加点を0にすれば、差が一つになる。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-repair__feature-2
+        text: Dで同じ手順をもう一度行う。1点なら候補が正しかったと分かる。本番の作品なら、採点を受け持つスクリプトを一つに整理しておく。
+        waitFor: advance
+    - Moko.say:
+        stableId: debugging-repair__how
+        text: 「一か所だけ直す」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        waitFor: advance
+    - goto: debugging-repair__practice
+  debugging-repair__practice:
+    - stage: debugging-repair__practiceBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Pura.say:
+        stableId: debugging-repair__prepare
+        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-repair__practice-0
+        text: 右下の採点係Bにある「得点を1ずつ変える」の1だけを0へ変更しよう。
+        waitFor: advance
+    - Moko.say:
+        stableId: debugging-repair__practice-1
+        text: 右上の採点係AとDの初期化は変えず、Dのかたまりをクリックするね。得点が1になるか確認する。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-repair__practice-2
+        text: もう一度Dを実行し、毎回1になることを確かめよう。Tも実行すると「確認結果」は成功になる。
+        waitFor: advance
+    - Moko.say:
+        stableId: debugging-repair__practice-3
+        text: 本番の作品へ直すときは、二つの処理に別の役割がないかを読んでから、加点の担当を一つに整理するね。
+        waitFor: advance
+    - goto: debugging-repair__more
+  debugging-repair__more:
+    - stage: debugging-repair__moreBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Pura.say:
+        stableId: debugging-repair__question
+        text: |-
+          この場面で試すなら、どちら？
+          A：両方の加点を一度に消す
+          B：片方の加点だけを調整する
+          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-repair__explanation
+        text: B。一か所だけ変えれば、結果の違いをその変更と結びつけられる。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-repair__caution-0
+        text: Bを0にするのは原因を絞る練習。関連する演出や通知まで無条件に削除しない。
+        waitFor: advance
+    - Moko.say:
+        stableId: debugging-repair__caution-1
+        text: この単元は故障入りの初期コードから始まる。前の単元の編集を引き継いだと決めつけず、最初の値を確認する。
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        stableId: debugging-repair__takeaway
+        text: |-
+          操作した場所と結果を自分で確かめるね。
+          一か所だけ変えれば、結果の違いをその変更と結びつけられる。
+        waitFor: advance
+    - goto: debugging-regression__motivation
+  debugging-regression__motivation:
+    - stage: debugging-regression__motivationBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Moko.say:
+        stableId: debugging-regression__want
+        text: 直した後も、また二重に点が入ったら気づけるようにしたい。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-regression__clarify
+        text: 得点0から星を一つ取ったときに1になる、という約束を確認コードにしたいのかな？
+        waitFor: advance
+    - Moko.say:
+        stableId: debugging-regression__answer
+        text: そう。故障している版で失敗することも先に確かめたい。
+        waitFor: advance
+    - goto: debugging-regression__feature
+  debugging-regression__feature:
+    - stage: debugging-regression__featureBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Pura.say:
+        stableId: debugging-regression__capability
+        text: 修正前は失敗し、修正後は成功する確認を残して、同じ不具合の再発を検出できます。
+        waitFor: advance
+    - Moko.say:
+        stableId: debugging-regression__feature-0
+        text: 今日直ったから、明日も直っていることにしよう。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-regression__feature-1
+        text: 作品はあとから変わるよ。Tキーの確認スクリプトは得点0から星を一つ取り、「得点が1か」を調べる。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-regression__feature-2
+        text: 配布する練習SB3は故障入りなので先にTが失敗する。Bを0にすると成功する。この差が出ると、確認がバグを見つけられると分かるよ。
+        waitFor: advance
+    - Moko.say:
+        stableId: debugging-regression__how
+        text: 「テストで約束を残す」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        waitFor: advance
+    - goto: debugging-regression__practice
+  debugging-regression__practice:
+    - stage: debugging-regression__practiceBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Pura.say:
+        stableId: debugging-regression__prepare
+        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-regression__practice-0
+        text: まだBが1の状態でTのかたまりをクリックしよう。「確認結果」は失敗になる。
+        waitFor: advance
+    - Moko.say:
+        stableId: debugging-regression__practice-1
+        text: Tは得点を0にしてからメッセージの受信完了を待ち、得点が1かを調べているね。確認の中身も読む。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-regression__practice-2
+        text: Bの加点を1から0へ変更して、同じTを再実行しよう。今度は成功になることを確かめる。
+        waitFor: advance
+    - Moko.say:
+        stableId: debugging-regression__practice-3
+        text: 得点の表示だけでなく、確認コードが失敗と成功を区別できたことを記録するね。二回取る場合など、別の約束は別の確認を追加しよう。
+        waitFor: advance
+    - goto: debugging-regression__more
+  debugging-regression__more:
+    - stage: debugging-regression__moreBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Pura.say:
+        stableId: debugging-regression__question
+        text: |-
+          この場面で試すなら、どちら？
+          A：修正前は失敗し、修正後は成功
+          B：結果を見ずに成功と記録する
+          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-regression__explanation
+        text: A。再現手順と期待値を確認に残せば、あとで同じ不具合を見つけやすい。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-regression__caution-0
+        text: Tは「一回取ると1点」の一件だけを確認する。全ルールの正しさを保証するわけではない。
+        waitFor: advance
+    - Moko.say:
+        stableId: debugging-regression__caution-1
+        text: 期待値を現在の得点から自動で作ると、同じ誤りを見逃す。仕様から先に1と決める。
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        stableId: debugging-regression__takeaway
+        text: |-
+          操作した場所と結果を自分で確かめるね。
+          再現手順と期待値を確認に残せば、あとで同じ不具合を見つけやすい。
+        waitFor: advance
+    - goto: debugging-handoff__motivation
+  debugging-handoff__motivation:
+    - stage: debugging-handoff__motivationBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Moko.say:
+        stableId: debugging-handoff__want
+        text: 「直った」とだけ伝えると、相手がどこを確認すればよいか分からなかった。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-handoff__clarify
+        text: 相手が同じ操作で結果を再確認できる記録にしたいのかな？
+        waitFor: advance
+    - Moko.say:
+        stableId: debugging-handoff__answer
+        text: そう。変更箇所とD・Tの結果、まだ試していない条件を伝えたい。
+        waitFor: advance
+    - goto: debugging-handoff__feature
+  debugging-handoff__feature:
+    - stage: debugging-handoff__featureBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Pura.say:
+        stableId: debugging-handoff__capability
+        text: 修正した場所、確認した条件、残っている確認を分けて、次の人へ渡せます。
+        waitFor: advance
+    - Moko.say:
+        stableId: debugging-handoff__feature-0
+        text: メモには「朝から頑張った」と書きます。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-handoff__feature-1
+        text: 読む人が確かめられる内容にしよう。「二つの受信処理による加点を一つにした。DとTで結果を確認する」のように、変更と確認を分けて書くよ。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-handoff__feature-2
+        text: さらに、別の星を取る場面やリセット後の動きも必要に応じて試そう。拡張のテスト機能を使うなら、専用実行で同じ約束を書ける。
+        waitFor: advance
+    - Moko.say:
+        stableId: debugging-handoff__how
+        text: 「直した理由を書き残す」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        waitFor: advance
+    - goto: debugging-handoff__practice
+  debugging-handoff__practice:
+    - stage: debugging-handoff__practiceBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Pura.say:
+        stableId: debugging-handoff__prepare
+        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-handoff__practice-0
+        text: 故障入りのBの1を0へ直し、Dで1点、Tで成功になることをこの単元でも確かめよう。
+        waitFor: advance
+    - Moko.say:
+        stableId: debugging-handoff__practice-1
+        text: 「同じメッセージで二つの処理が各1点を足していた。Bの加点を止めた」と変更の理由を書くね。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-handoff__practice-2
+        text: 確認欄には、初期値0・一回の取得・期待1・Dの結果1・Tの結果成功を記載しよう。
+        waitFor: advance
+    - Moko.say:
+        stableId: debugging-handoff__practice-3
+        text: 連続取得や他の得点ルールをまだ試していないなら、未確認として残すね。Gitを使う場合は差分とこの記録を一緒にレビューする。
+        waitFor: advance
+    - goto: debugging-handoff__more
+  debugging-handoff__more:
+    - stage: debugging-handoff__moreBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Pura.say:
+        stableId: debugging-handoff__question
+        text: |-
+          この場面で試すなら、どちら？
+          A：とりあえず直ったと書く
+          B：Dで1点、Tで成功と書く
+          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-handoff__explanation
+        text: B。何を試したかが分かると、次の人も同じ確認を再現できる。
+        waitFor: advance
+    - Pura.say:
+        stableId: debugging-handoff__caution-0
+        text: 実行していない確認を成功したと書かない。教材の会話を読み終えたことと、課題の達成を区別する。
+        waitFor: advance
+    - Moko.say:
+        stableId: debugging-handoff__caution-1
+        text: AIに修正を相談した場合も、対象ファイル・期待値・差分・再実行した結果を自分で確認してから引き継ぐ。
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        stableId: debugging-handoff__takeaway
+        text: |-
+          操作した場所と結果を自分で確かめるね。
+          何を試したかが分かると、次の人も同じ確認を再現できる。
+        waitFor: advance
+assets:
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  debugging-reproduce__motivationBoard:
+    kind: backdrop
+    name: debugging-reproduce__motivation
+  debugging-reproduce__featureBoard:
+    kind: backdrop
+    name: debugging-reproduce__feature
+  debugging-reproduce__practiceBoard:
+    kind: backdrop
+    name: debugging-reproduce__practice
+  debugging-reproduce__moreBoard:
+    kind: backdrop
+    name: debugging-reproduce__more
+  debugging-find__motivationBoard:
+    kind: backdrop
+    name: debugging-find__motivation
+  debugging-find__featureBoard:
+    kind: backdrop
+    name: debugging-find__feature
+  debugging-find__practiceBoard:
+    kind: backdrop
+    name: debugging-find__practice
+  debugging-find__moreBoard:
+    kind: backdrop
+    name: debugging-find__more
+  debugging-pause__motivationBoard:
+    kind: backdrop
+    name: debugging-pause__motivation
+  debugging-pause__featureBoard:
+    kind: backdrop
+    name: debugging-pause__feature
+  debugging-pause__practiceBoard:
+    kind: backdrop
+    name: debugging-pause__practice
+  debugging-pause__moreBoard:
+    kind: backdrop
+    name: debugging-pause__more
+  debugging-repair__motivationBoard:
+    kind: backdrop
+    name: debugging-repair__motivation
+  debugging-repair__featureBoard:
+    kind: backdrop
+    name: debugging-repair__feature
+  debugging-repair__practiceBoard:
+    kind: backdrop
+    name: debugging-repair__practice
+  debugging-repair__moreBoard:
+    kind: backdrop
+    name: debugging-repair__more
+  debugging-regression__motivationBoard:
+    kind: backdrop
+    name: debugging-regression__motivation
+  debugging-regression__featureBoard:
+    kind: backdrop
+    name: debugging-regression__feature
+  debugging-regression__practiceBoard:
+    kind: backdrop
+    name: debugging-regression__practice
+  debugging-regression__moreBoard:
+    kind: backdrop
+    name: debugging-regression__more
+  debugging-handoff__motivationBoard:
+    kind: backdrop
+    name: debugging-handoff__motivation
+  debugging-handoff__featureBoard:
+    kind: backdrop
+    name: debugging-handoff__feature
+  debugging-handoff__practiceBoard:
+    kind: backdrop
+    name: debugging-handoff__practice
+  debugging-handoff__moreBoard:
+    kind: backdrop
+    name: debugging-handoff__more
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+cover:
+  backdrop: debugging-reproduce__motivationBoard
+controls:
+  keymaps:
+    production:
+      Space: null
+      ArrowLeft: null
+      ArrowRight: null
+      ArrowUp: null
+      ArrowDown: null
