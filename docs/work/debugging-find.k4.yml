@@ -12,70 +12,89 @@ variables:
 scenes:
   motivation:
     # 1 動機
-    - stage: motivationBoard
+    - stage: board
     - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
     - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
+        styles: [moko]
         stableId: want
         text: 得点が2になる原因を、表示しているブロックだけ見て探していた。
         waitFor: advance
     - Pura.say:
+        styles: [pura]
         stableId: clarify
         text: 必要なのは得点を表示する場所より、得点を書き換える場所を探すことかな？
         waitFor: advance
     - Moko.say:
+        styles: [moko]
         stableId: answer
         text: うん。誰が何回足しているのかを知りたい。
         waitFor: advance
     - goto: feature
   feature:
     # 2 機能
-    - stage: featureBoard
+    - stage: board
     - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
     - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
+        styles: [pura]
         stableId: capability
         text: 得点を読む処理と書き換える処理を区別し、同じメッセージから始まる加点を探せます。
         waitFor: advance
     - Moko.say:
+        styles: [moko]
         stableId: feature-0
         text: 得点のブロックが多いから、全部に「容疑者」と書こう。
         waitFor: advance
     - Pura.say:
+        styles: [pura]
         stableId: feature-1
         text: 今回は得点が多くなるので、まず「得点を変える」処理から探す。値を表示するだけの処理は別の役割だよ。
         waitFor: advance
     - Pura.say:
+        styles: [pura]
         stableId: feature-2
         text: 検索結果から講座用スプライトの右上と右下の受信処理を開こう。採点係A・Bの両方が同じ「星を取った」を受け取り、得点に1を足す。
         waitFor: advance
     - Moko.say:
+        styles: [moko]
         stableId: how
         text: 「得点を書き換える場所」を自分でも試したいな。どこを操作して、何を確かめればいいの？
         waitFor: advance
     - goto: practice
   practice:
     # 3 使い方
-    - stage: practiceBoard
+    - stage: board
     - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
     - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
+        styles: [pura]
         stableId: prepare
         text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。
         waitFor: advance
     - Pura.say:
+        styles: [pura]
         stableId: practice-0
         text: エディタ上部の検索欄に「得点」を入力し、講座用スプライトにある使用箇所を探そう。
         waitFor: advance
     - Moko.say:
+        styles: [moko]
         stableId: practice-1
         text: 検索結果から「得点を1ずつ変える」を開くね。右上の受信スクリプトが採点係A、右下が採点係Bだよ。
         waitFor: advance
     - Pura.say:
+        styles: [pura]
         stableId: practice-2
         text: 二つの帽子にあるメッセージ名を見比べよう。同じ「星を取った（講座…）」から、それぞれ1点を加えている。
         waitFor: advance
     - Moko.say:
+        styles: [moko]
         stableId: practice-3
         text: 「得点を0にする」初期化と、「得点と言う」読み取りは役割が違うね。二重加点の候補を、二つの変更ブロックに絞ろう。
         waitFor: advance
@@ -83,10 +102,13 @@ scenes:
     - goto: more
   more:
     # 4 補足
-    - stage: moreBoard
+    - stage: board
     - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
     - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
+        styles: [pura]
         stableId: question
         text: |-
           この場面で試すなら、どちら？
@@ -95,35 +117,44 @@ scenes:
           自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
         waitFor: advance
     - Pura.say:
+        styles: [pura]
         stableId: explanation
         text: B。値の読み取りと書き換えを区別すれば、見るべきスクリプトを絞れる。
         waitFor: advance
     - Pura.say:
+        styles: [pura]
         stableId: caution-0
         text: 検索結果の数だけでは実行回数は分からない。帽子の条件と前後の流れを読む。
         waitFor: advance
     - Moko.say:
+        styles: [moko]
         stableId: caution-1
         text: この教材では採点係A・Bは一つのスプライト内の二つの処理。別スプライトを探す必要はない。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
+        styles: [moko]
         stableId: takeaway
         text: |-
           操作した場所と結果を自分で確かめるね。
           値の読み取りと書き換えを区別すれば、見るべきスクリプトを絞れる。
         waitFor: advance
+bubbleStyles:
+  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
+  pura: { fillColor: '#cfe2ff' }
+  moko: { fillColor: '#d3f1c8' }
+textStyles:
+  # 上部の見出し。単元名と場面名は variables から表示します。
+  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }
   MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
-  motivationBoard: { kind: backdrop, name: motivation }
-  featureBoard: { kind: backdrop, name: feature }
-  practiceBoard: { kind: backdrop, name: practice }
-  moreBoard: { kind: backdrop, name: more }
-actors: { Pura: PuraExplain, Moko: MokoThink }
-cover: { backdrop: motivationBoard }
+  board: { kind: backdrop, name: board }
+  Heading: { kind: costume, target: Heading, name: Heading }
+actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
+cover: { backdrop: board }
 controls:
   keymaps:
     production:
