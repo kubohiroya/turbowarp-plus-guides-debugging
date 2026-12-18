@@ -187,7 +187,7 @@ scenes:
           この場面で試すなら、どちら？
           A：Dを一度押すと期待1点、実際2点
           B：なんとなく得点がおかしい
-          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読もう。
         waitFor: advance
     - Pura.say:
         styles:
@@ -395,7 +395,7 @@ scenes:
           この場面で試すなら、どちら？
           A：変数を表示するブロックだけ調べる
           B：値を更新するブロックを探す
-          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読もう。
         waitFor: advance
     - Pura.say:
         styles:
@@ -602,7 +602,7 @@ scenes:
           この場面で試すなら、どちら？
           A：採点処理の前で止める
           B：ステージの見た目だけを比べる
-          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読もう。
         waitFor: advance
     - Pura.say:
         styles:
@@ -809,7 +809,7 @@ scenes:
           この場面で試すなら、どちら？
           A：両方の加点を一度に消す
           B：片方の加点だけを調整する
-          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読もう。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1016,7 +1016,7 @@ scenes:
           この場面で試すなら、どちら？
           A：修正前は失敗し、修正後は成功
           B：結果を見ずに成功と記録する
-          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読もう。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1223,7 +1223,7 @@ scenes:
           この場面で試すなら、どちら？
           A：とりあえず直ったと書く
           B：Dで1点、Tで成功と書く
-          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読もう。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1292,7 +1292,6 @@ cover:
 controls:
   keymaps:
     tutorial:
-      Space: null
       ArrowLeft: history.previousAction
       ArrowRight: navigation.nextAction
       ArrowUp: history.previousScene
