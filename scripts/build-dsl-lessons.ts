@@ -17,18 +17,22 @@ const block = (opcode: string, next: string | null, parent: string | null, input
     ({opcode, next, parent, inputs, fields, shadow: false, topLevel, ...(topLevel ? {x: 40, y: 240} : {})});
 const escape = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
-export function lessonWorkspace(project: any, providerId: string, documentId: string, practiceName: string) {
+export function lessonWorkspace(project: any, providerId: string, documentId: string, practiceName: string, combined: boolean) {
     const signature = JSON.stringify(project.targets.map((target: any) =>
         JSON.stringify([target.isStage, target.isStage ? 'Stage' : target.name, target.costumes[0]?.assetId ?? ''])).sort());
     return {version: 1, savedAt: Date.UTC(2026, 11, 13), slices: {workspace: {
         version: 1, project: signature,
         grid: {root: {type: 'branch', data: [{type: 'leaf', data: {
-            id: 'lesson-group', views: ['lesson-source', 'lesson-practice'], activeView: 'lesson-source'
+            id: 'lesson-group', views: ['lesson-source', 'lesson-practice'], activeView: 'lesson-practice'
         }, size: 660}, {type: 'leaf', data: {id: 'lesson-stage', views: ['tw-plus-stage-display'],
             activeView: 'tw-plus-stage-display'}, size: 340}], size: 700}, width: 1000, height: 700, orientation: 'HORIZONTAL'},
         activeGroup: 'lesson-group', editingView: 'lesson-practice',
         panels: {'lesson-source': {kind: 'document', providerId, documentId},
-            'lesson-practice': {kind: 'sprite', name: practiceName, stage: false, section: 0},
+            'lesson-practice': {
+                kind: 'sprite', name: practiceName, stage: false, section: 0,
+                // Keep the first stack below the category bar and fit the practice area on a laptop.
+                pane: {code: {scale: combined ? 0.55 : 0.675, x: 0, y: 50}}
+            },
             'tw-plus-stage-display': {kind: 'stage'}},
         stageDrawer: {open: false, selected: false, pinned: false, width: 490}
     }}};
@@ -123,7 +127,15 @@ export async function buildDslLessons() {
             spriteFiles.add(filename);
             const archive = unzipSync(await readFile(path.join(root, 'docs/talk-lessons', filename)));
             let sprite = JSON.parse(strFromU8(archive['sprite.json']));
-            if (job.combined) sprite = isolatePractice(sprite, lesson.entry.id + ':');
+            if (job.combined) {
+                sprite = isolatePractice(sprite, lesson.entry.id + ':');
+                // The unit prefix widens both broadcasts. Move the scoring column and its note together.
+                const extraWidth = 90;
+                for (const block of Object.values(sprite.blocks) as any[]) {
+                    if (block.topLevel && block.opcode === 'event_whenbroadcastreceived') block.x += extraWidth;
+                }
+                for (const note of Object.values(sprite.comments) as any[]) note.x += extraWidth;
+            }
             sprite.visible = false;
             for (const [file, data] of Object.entries(archive)) if (file !== 'sprite.json') files[file] = data;
             project.targets.push(sprite);
@@ -166,7 +178,7 @@ export async function buildDslLessons() {
         const reference = hat.fields.DOCUMENT[0].split(':');
         assert.equal(reference.length, 4); assert.equal(reference[0], 'tw-embedded-yaml');
         built['tw-plus/workspace.json'] = strToU8(JSON.stringify(lessonWorkspace(builtProject,
-            decodeURIComponent(reference[2]), decodeURIComponent(reference[3]), practiceName)));
+            decodeURIComponent(reference[2]), decodeURIComponent(reference[3]), practiceName, job.combined)));
         const bytes = zip(built), filename = job.name + '-4.0.sb3';
         await writeFile(path.join(output, filename), bytes);
         await writeFile(path.join(output, job.name + '.k4.yml'), job.source);
