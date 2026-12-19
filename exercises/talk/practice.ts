@@ -9,6 +9,7 @@ export function createPractice(unit: string, title: string) {
     b.stack([b.receive(hit), b.change('得点', 1)], 420, 250);
     b.stack([b.key('t'), b.set('得点', 0), b.send(hit, true), when(equals(b.read('得点'), 1),
         [b.set('確認結果', '成功')], [b.set('確認結果', '失敗')])], 30, 300);
-    b.note('故障入りの練習です。右上の受信スクリプトが採点係A、右下が採点係Bです。Dでは2点、Tでは失敗。Bの加点だけ1→0にするとDは1点、Tは成功になります。');
+    b.note('故障入りの練習です。右上の受信スクリプトが採点係A、右下が採点係Bです。Dでは2点、Tでは失敗。Bの加点だけ1→0にするとDは1点、Tは成功になります。',
+        {x: 413, y: 404, width: 350, height: 212});
     return {target: b.target, check: {key: 'd', variables: {'得点': 2, '確認結果': '未実行'}}};
 }
