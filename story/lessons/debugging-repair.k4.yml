@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: デバッグ・テスト：一か所だけ直す
   summary: 原因の候補を一か所だけ変え、同じ再現手順で結果が変わるか確かめられます。
@@ -65,7 +68,14 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: feature-1
-        text: 原因を確かめる間は、片方の加点だけを取り除こう。練習ではBの加点を0にすれば、差が一つになる。
+        text:
+          - "原因を確かめる間は、"
+          - span: {text: "片方の加点だけを取り除こう", style: keyword}
+          - "。練習ではBの加点を0にすれば、差が一つになる。"
+        figure:
+          asset: figure_debugging_repair
+          alt: "一か所だけ直すの説明図"
+          caption: "一か所だけ直す"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -158,6 +168,12 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_debugging_repair:
+    kind: image
+    file: figures/repair.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

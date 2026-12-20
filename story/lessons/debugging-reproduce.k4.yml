@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: デバッグ・テスト：同じ手順で再現する
   summary: 期待した結果と実際の結果を分け、毎回同じ初期状態から不具合を再現できます。
@@ -65,7 +68,16 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: feature-1
-        text: まず何を期待したかと、実際に何が起きたかを言おう。Dキーは得点を0にして星を1個取ったことを再現する。
+        text:
+          - "まず"
+          - span: {text: "何を期待したか", style: keyword}
+          - "と、"
+          - span: {text: "実際に何が起きたか", style: keyword}
+          - "を言おう。Dキーは得点を0にして星を1個取ったことを再現する。"
+        figure:
+          asset: figure_debugging_reproduce
+          alt: "同じ手順で再現するの説明図"
+          caption: "同じ手順で再現する"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -163,6 +175,12 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_debugging_reproduce:
+    kind: image
+    file: figures/reproduce.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }
