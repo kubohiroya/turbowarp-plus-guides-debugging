@@ -35,7 +35,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 二つの加点が本当に両方動いたか、想像だけで決めたくない。
+        text: "二つの加点が本当に両方動いたか、想像だけで決めたくない。「たぶん動いた」は、ぼくの「たぶん宿題やった」と同じくらいあやしい。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

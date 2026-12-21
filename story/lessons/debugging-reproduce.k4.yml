@@ -35,7 +35,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 星を一個取っただけなのに得点が2になった。確実に再現したい。
+        text: "星を一個取っただけなのに得点が2になった。確実に再現したい。星にボーナスを頼んだ覚えはないんだけど。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

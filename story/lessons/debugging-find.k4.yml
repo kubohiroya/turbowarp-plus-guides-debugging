@@ -35,7 +35,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 得点が2になる原因を、表示しているブロックだけ見て探していた。
+        text: "得点が2になる原因を、表示しているブロックだけ見て探していた。掲示板だけ見て、誰が書いたか探してたみたい。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

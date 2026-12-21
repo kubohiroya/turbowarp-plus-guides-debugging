@@ -11,10 +11,10 @@
   "artifacts": [
     {
       "filename": "debugging-reproduce-4.0.sb3",
-      "bytes": 273243,
-      "sha256": "be72d5f0c3b2fa928e615fd7457a3061a0ab6838501a9c42f5725a13136d6396",
+      "bytes": 273345,
+      "sha256": "9fe388b9e702a02e96f230d8fd23a04484b5063bf2958e917a67607a664cba2f",
       "source": "story/lessons/debugging-reproduce.k4.yml",
-      "sourceSha256": "3b5b090b5418914ce08e8d621a7600168d1cedc7fa3c5321931324aa7e27d434",
+      "sourceSha256": "eff77321982a6134d7b938ac7087dd9c2393ddbb0b38a873883270b0144c3468",
       "sections": 4,
       "speeches": 19,
       "targets": [
@@ -28,10 +28,10 @@
     },
     {
       "filename": "debugging-find-4.0.sb3",
-      "bytes": 273321,
-      "sha256": "d817ba2502c2c110ccda70aedabaecd618d46d8f6ad1fe32877ae8fc2e6b7529",
+      "bytes": 273391,
+      "sha256": "7265a7c84a0b20ea59f9f60be31ae184ec073c19eccefff40bf65b15d2f2ba2d",
       "source": "story/lessons/debugging-find.k4.yml",
-      "sourceSha256": "4a2b20bd792c2c119025f7fa6cc6b801c883c360fa41151611138cd060aad128",
+      "sourceSha256": "9f8697e5b877969b99a816fcde05a587dea7a5eb426b9f56e46a9e63fe8a79f6",
       "sections": 4,
       "speeches": 18,
       "targets": [
@@ -45,10 +45,10 @@
     },
     {
       "filename": "debugging-pause-4.0.sb3",
-      "bytes": 273180,
-      "sha256": "2f29f0df32bd8c5badcecf572b8e044962f21910655265ee49d252ef276caa10",
+      "bytes": 273314,
+      "sha256": "73496657ccbd7f3ab3e741684e6d489482cfbc38e505235d532987b6c5b77724",
       "source": "story/lessons/debugging-pause.k4.yml",
-      "sourceSha256": "bf5cd2c2241860e00f1a98c95302db0fcd1b5b48bcf725231cd9d9b54f981afe",
+      "sourceSha256": "00bb5ca8b408ff2d2c7621c3b0690ae72b9ffcc088bea0b87a9e65a2e13824e6",
       "sections": 4,
       "speeches": 18,
       "targets": [
@@ -62,10 +62,10 @@
     },
     {
       "filename": "debugging-repair-4.0.sb3",
-      "bytes": 272764,
-      "sha256": "827e19d7c06289770c70f4103b84704a8b53c76b3d89402057006e1de550d1cf",
+      "bytes": 272835,
+      "sha256": "f10e0b0fd1a249ddd1c1ad6fbe02111c6852a9f5218214d10486fda8c7fda15d",
       "source": "story/lessons/debugging-repair.k4.yml",
-      "sourceSha256": "367f757aacf77a451ed90a33bd933c57f9f8cc04e788e99c36b043a733f84a1b",
+      "sourceSha256": "92f1fbdd23c9c56b967615b657fda53bce5ca7530448eb13d9b279df1432bbb8",
       "sections": 4,
       "speeches": 18,
       "targets": [
@@ -79,10 +79,10 @@
     },
     {
       "filename": "debugging-regression-4.0.sb3",
-      "bytes": 272778,
-      "sha256": "877b6e099f16c65f7f07d5c9e486a241ebd818cbfb6c10166bc41584c4f1523c",
+      "bytes": 272939,
+      "sha256": "68296c498ee91eeca96e7ee9d2a6eb152231d2921064b3d208afc1dbaf66e29f",
       "source": "story/lessons/debugging-regression.k4.yml",
-      "sourceSha256": "15347b049ca56c675069c616d9b8a4d4643661192ef43d9a4d90466990b8c041",
+      "sourceSha256": "5f92ab1b3bb41340b59a5ab9b37bd83c4998dcaaa29e6dc517dcade2b645c2ef",
       "sections": 4,
       "speeches": 18,
       "targets": [
@@ -96,10 +96,10 @@
     },
     {
       "filename": "debugging-handoff-4.0.sb3",
-      "bytes": 272910,
-      "sha256": "03ba1acb7dd0bb8fd6fe6f9bed0dc3eb86de3146d6cf2a28f95f0b7c0a79301c",
+      "bytes": 273016,
+      "sha256": "8a7057a4fea8ccc5321070b3ad11acfd3e602730fe602451c3452ec895be99dc",
       "source": "story/lessons/debugging-handoff.k4.yml",
-      "sourceSha256": "8b6d8a9c3fa2a29b66f100e4472ba8eeab6ebfcfec3468464540531541e76b25",
+      "sourceSha256": "70365498a551118afde3bbb3fa0a341134f9e1a315fe46e15c512aa3964423df",
       "sections": 4,
       "speeches": 18,
       "targets": [
@@ -113,10 +113,10 @@
     },
     {
       "filename": "debugging-4.0.sb3",
-      "bytes": 310109,
-      "sha256": "b9da86351d7fd9f07f3c44f076d0c657f16d07bdc1998d40da1ccd7fdfae4851",
+      "bytes": 310611,
+      "sha256": "2882f616c3873b80982f4e74abee095c0e855d1d5c8d518a30d1c836fb0f9434",
       "source": "story/debugging.k4.yml",
-      "sourceSha256": "5b019a4afbee1c8d8de3298607ed2b4a5974fc6bc28ab07a2045bc942d7dcda9",
+      "sourceSha256": "dce4a0404a33f719c5b3f8c61f706c3a7238bff43950e012d7e5d0c093d4e07c",
       "sections": 24,
       "speeches": 109,
       "targets": [
