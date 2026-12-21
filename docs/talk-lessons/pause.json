@@ -162,6 +162,7 @@
           "id": "prepare",
           "actor": "pura",
           "text": "講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。",
+          "point": "code.workspace",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -195,6 +196,9 @@
           "id": "practice-0",
           "actor": "pura",
           "text": "Dで2点になることを確認してから、デバッガーを開き、講座用スプライトの加点処理を表示しよう。",
+          "point": {
+            "block": "key"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -225,6 +229,9 @@
           "id": "practice-2",
           "actor": "pura",
           "text": "停止機能を使えない場合は、採点係Bの加点の前に一時的な「1秒待つ」を置き、得点が1から2へ変わる様子を観察しよう。調査後は待ち時間を外し、設定したブレークポイントも同じメニューから解除する。",
+          "point": {
+            "block": "addB"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",

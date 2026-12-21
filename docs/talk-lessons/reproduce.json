@@ -177,6 +177,7 @@
           "id": "prepare",
           "actor": "pura",
           "text": "講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。",
+          "point": "code.workspace",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -210,6 +211,9 @@
           "id": "practice-0",
           "actor": "pura",
           "text": "Dのかたまりをクリックし、変数「得点」を確認しよう。0に初期化してから「星を取った」を送るので、結果は2になる。",
+          "point": {
+            "block": "key"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -225,6 +229,9 @@
           "id": "practice-1",
           "actor": "moko",
           "text": "同じDのかたまりをもう一度クリックするね。前の2を引き継がず、また0から2になるかを見る。",
+          "point": {
+            "block": "key"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -255,6 +262,7 @@
           "id": "practice-3",
           "actor": "moko",
           "text": "作品全体からのキーワード検索で「得点」を探し、どこが得点を書いているかを次の単元で調べるね。",
+          "point": "project.search",
           "placement": {
             "pura": {
               "target": "code.workspace",

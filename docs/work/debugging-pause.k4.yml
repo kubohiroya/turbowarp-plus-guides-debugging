@@ -98,11 +98,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
+        point: code.workspace
         text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: practice-0
+        point: {block: key}
         text: Dで2点になることを確認してから、デバッガーを開き、講座用スプライトの加点処理を表示しよう。
         waitFor: advance
     - Moko.say:
@@ -113,6 +115,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: practice-2
+        point: {block: addB}
         text: 停止機能を使えない場合は、採点係Bの加点の前に一時的な「1秒待つ」を置き、得点が1から2へ変わる様子を観察しよう。調査後は待ち時間を外し、設定したブレークポイントも同じメニューから解除する。
         waitFor: advance
     - Moko.say:

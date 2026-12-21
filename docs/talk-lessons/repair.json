@@ -162,6 +162,7 @@
           "id": "prepare",
           "actor": "pura",
           "text": "講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。",
+          "point": "code.workspace",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -195,6 +196,10 @@
           "id": "practice-0",
           "actor": "pura",
           "text": "右下の採点係Bにある「得点を1ずつ変える」の1だけを0へ変更しよう。",
+          "point": {
+            "block": "addB",
+            "input": "VALUE"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -210,6 +215,9 @@
           "id": "practice-1",
           "actor": "moko",
           "text": "右上の採点係AとDの初期化は変えず、Dのかたまりをクリックするね。得点が1になるか確認する。",
+          "point": {
+            "block": "key"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
