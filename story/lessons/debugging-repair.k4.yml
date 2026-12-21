@@ -74,7 +74,7 @@ scenes:
           - "。練習ではBの加点を0にすれば、差が一つになる。"
         figure:
           asset: figure_debugging_repair
-          alt: "一か所だけ直すの説明図"
+          alt: "一か所だけ直す。変更する箇所を一つに：変更前＝+1 と +1、修正＝採点係 B の値を 1 → 0、同じ操作で確認＝D キーで +1"
           caption: "一か所だけ直す"
         waitFor: advance
     - Pura.say:

@@ -76,7 +76,7 @@ scenes:
           - "を言おう。Dキーは得点を0にして星を1個取ったことを再現する。"
         figure:
           asset: figure_debugging_reproduce
-          alt: "同じ手順で再現するの説明図"
+          alt: "同じ手順で再現する。一つの入力から調べる：操作＝D キーを 1 回押す、再現＝得点が 0 になり、星を 1 個取得、観察＝期待 1 点／実際 2 点"
           caption: "同じ手順で再現する"
         waitFor: advance
     - Pura.say:

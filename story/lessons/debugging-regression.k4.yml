@@ -74,7 +74,7 @@ scenes:
           - "」を調べる。"
         figure:
           asset: figure_debugging_regression
-          alt: "テストで約束を残すの説明図"
+          alt: "テストで約束を残す。テストの三つの部分：準備＝得点 = 0、操作＝加点処理を 1 回、期待＝得点 = 1 なら T で成功を表示"
           caption: "テストで約束を残す"
         waitFor: advance
     - Pura.say:

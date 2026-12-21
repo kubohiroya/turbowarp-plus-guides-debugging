@@ -74,7 +74,7 @@ scenes:
           - "書くよ。"
         figure:
           asset: figure_debugging_handoff
-          alt: "直した理由を書き残すの説明図"
+          alt: "直した理由を書き残す。調査記録の書き方：再現＝D キーで星 1 個の取得を再現、修正＝二重になった加点を整理、確認＝D で 1 点、T で成功を表示"
           caption: "直した理由を書き残す"
         waitFor: advance
     - Pura.say:

@@ -76,7 +76,7 @@ scenes:
           - "の処理は別の役割だよ。"
         figure:
           asset: figure_debugging_find
-          alt: "得点を書き換える場所の説明図"
+          alt: "得点を書き換える場所。検索結果の区別：作品検索＝「得点」で探す、読む処理＝表示に使う、書き換える処理＝得点を増やす"
           caption: "得点を書き換える場所"
         waitFor: advance
     - Pura.say:
