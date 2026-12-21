@@ -34,17 +34,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: want
-        text: 「直った」とだけ伝えると、相手がどこを確認すればよいか分からなかった。
+        anchor: want
+        text: "「直った」とだけ伝えると、相手がどこを確認すればよいか分からなかった。「直った」だけじゃ、ぼくの「片づけた」と同じくらい信用されないね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: clarify
+        anchor: clarify
         text: 相手が同じ操作で結果を再確認できる記録にしたいのかな？
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: answer
+        anchor: answer
         text: そう。変更箇所とD・Tの結果、まだ試していない条件を伝えたい。
         waitFor: advance
     - goto: feature
@@ -57,17 +57,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: capability
+        anchor: capability
         text: 修正した場所、確認した条件、残っている確認を分けて、次の人へ渡せます。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-0
+        anchor: feature-0
         text: メモには「朝から頑張った」と書きます。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-1
+        anchor: feature-1
         text:
           - "読む人が確かめられる内容にしよう。「二つの受信処理による加点を一つにした。DとTで結果を確認する」のように、"
           - span: {text: "変更と確認を分けて", style: keyword}
@@ -79,12 +79,12 @@ scenes:
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-2
+        anchor: feature-2
         text: さらに、別の星を取る場面やリセット後の動きも必要に応じて試そう。拡張のテスト機能を使うなら、専用実行で同じ約束を書ける。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: how
+        anchor: how
         text: 「直した理由を書き残す」を自分でも試したいな。どこを操作して、何を確かめればいいの？
         waitFor: advance
     - goto: practice
@@ -97,29 +97,29 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: prepare
+        anchor: prepare
         point: code.workspace
         text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-0
+        anchor: practice-0
         point: {block: addB, input: VALUE}
         text: 故障入りのBの1を0へ直し、Dで1点、Tで成功になることをこの単元でも確かめよう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-1
+        anchor: practice-1
         text: 「同じメッセージで二つの処理が各1点を足していた。Bの加点を止めた」と変更の理由を書くね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-2
+        anchor: practice-2
         text: 確認欄には、初期値0・一回の取得・期待1・Dの結果1・Tの結果成功を記載しよう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-3
+        anchor: practice-3
         text: 連続取得や他の得点ルールをまだ試していないなら、未確認として残すね。Gitを使う場合は差分とこの記録を一緒にレビューする。
         waitFor: advance
     - goto: more
@@ -132,7 +132,7 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: question
+        anchor: question
         text: |-
           この場面で試すなら、どちら？
           A：とりあえず直ったと書く
@@ -141,23 +141,23 @@ scenes:
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: explanation
+        anchor: explanation
         text: B。何を試したかが分かると、次の人も同じ確認を再現できる。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: caution-0
+        anchor: caution-0
         text: 実行していない確認を成功したと書かない。教材の会話を読み終えたことと、課題の達成を区別する。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: caution-1
+        anchor: caution-1
         text: AIに修正を相談した場合も、対象ファイル・期待値・差分・再実行した結果を自分で確認してから引き継ぐ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: takeaway
+        anchor: takeaway
         text: |-
           操作した場所と結果を自分で確かめるね。
           何を試したかが分かると、次の人も同じ確認を再現できる。

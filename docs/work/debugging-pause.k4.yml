@@ -34,17 +34,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: want
-        text: 二つの加点が本当に両方動いたか、想像だけで決めたくない。
+        anchor: want
+        text: "二つの加点が本当に両方動いたか、想像だけで決めたくない。「たぶん動いた」は、ぼくの「たぶん宿題やった」と同じくらいあやしい。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: clarify
+        anchor: clarify
         text: 止める場所を決めて、得点が0から1、さらに2へ変わる通り道を見たいのかな？
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: answer
+        anchor: answer
         text: そう。動いたブロックと値を対応させて記録したい。
         waitFor: advance
     - goto: feature
@@ -57,17 +57,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: capability
+        anchor: capability
         text: 実行された処理と変数の変化を、止める場所を決めて観察できます。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-0
+        anchor: feature-0
         text: プラ、虫眼鏡を持ったらブロックが自白した？
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-1
+        anchor: feature-1
         text:
           - "ブロックが動く直前に止めて見よう。デバッガーを有効にし、採点するコマンドの右クリックから"
           - span: {text: "ブレークポイント", style: keyword}
@@ -79,12 +79,12 @@ scenes:
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-2
+        anchor: feature-2
         text: Dを押し、止まったらスレッドと得点を読む。再開して、もう一方の採点処理も実行されるか確かめる。順番を決めつける必要はないよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: how
+        anchor: how
         text: 「止めて通り道を見る」を自分でも試したいな。どこを操作して、何を確かめればいいの？
         waitFor: advance
     - goto: practice
@@ -97,30 +97,30 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: prepare
+        anchor: prepare
         point: code.workspace
         text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-0
+        anchor: practice-0
         point: {block: key}
         text: Dで2点になることを確認してから、デバッガーを開き、講座用スプライトの加点処理を表示しよう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-1
+        anchor: practice-1
         text: デバッガーが有効な環境では、加点するコマンドブロックのメニューで「ブレークポイントを設定」を選ぶね。Dを実行すると、そのブロックの直前で一時停止するので得点を読む。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-2
+        anchor: practice-2
         point: {block: addB}
         text: 停止機能を使えない場合は、採点係Bの加点の前に一時的な「1秒待つ」を置き、得点が1から2へ変わる様子を観察しよう。調査後は待ち時間を外し、設定したブレークポイントも同じメニューから解除する。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-3
+        anchor: practice-3
         text: どちらの順で加点されても最終値が2になるか、受信処理A・Bと値を対応させて書くね。
         waitFor: advance
     - goto: more
@@ -133,7 +133,7 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: question
+        anchor: question
         text: |-
           この場面で試すなら、どちら？
           A：採点処理の前で止める
@@ -142,23 +142,23 @@ scenes:
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: explanation
+        anchor: explanation
         text: A。原因の候補を、実行されたブロックと値の変化で確かめてから直そう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: caution-0
+        anchor: caution-0
         text: 並行処理では実行順が固定とは限らない。「Aがいつも先」と決めつけず、どの処理が何を変更したかを見る。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: caution-1
+        anchor: caution-1
         text: 一時的な待ちや停止は調査用で、不具合の修正そのものではない。元の条件に戻してから再確認する。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: takeaway
+        anchor: takeaway
         text: |-
           操作した場所と結果を自分で確かめるね。
           原因の候補を、実行されたブロックと値の変化で確かめてから直そう。

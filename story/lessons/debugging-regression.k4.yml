@@ -34,17 +34,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: want
-        text: 直した後も、また二重に点が入ったら気づけるようにしたい。
+        anchor: want
+        text: "直した後も、また二重に点が入ったら気づけるようにしたい。同じ穴に二回落ちないように、目印を立てておくんだね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: clarify
+        anchor: clarify
         text: 得点0から星を一つ取ったときに1になる、という約束を確認コードにしたいのかな？
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: answer
+        anchor: answer
         text: そう。故障している版で失敗することも先に確かめたい。
         waitFor: advance
     - goto: feature
@@ -57,17 +57,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: capability
+        anchor: capability
         text: 修正前は失敗し、修正後は成功する確認を残して、同じ不具合の再発を検出できます。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-0
+        anchor: feature-0
         text: 今日直ったから、明日も直っていることにしよう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-1
+        anchor: feature-1
         text:
           - "作品はあとから変わるよ。Tキーの確認スクリプトは得点0から星を一つ取り、「"
           - span: {text: "得点が1か", style: keyword}
@@ -79,12 +79,12 @@ scenes:
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-2
+        anchor: feature-2
         text: 配布する練習SB3は故障入りなので先にTが失敗する。Bを0にすると成功する。この差が出ると、確認がバグを見つけられると分かるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: how
+        anchor: how
         text: 「テストで約束を残す」を自分でも試したいな。どこを操作して、何を確かめればいいの？
         waitFor: advance
     - goto: practice
@@ -97,30 +97,30 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: prepare
+        anchor: prepare
         point: code.workspace
         text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-0
+        anchor: practice-0
         point: {block: tkey}
         text: まだBが1の状態でTのかたまりをクリックしよう。「確認結果」は失敗になる。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-1
+        anchor: practice-1
         text: Tは得点を0にしてからメッセージの受信完了を待ち、得点が1かを調べているね。確認の中身も読む。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-2
+        anchor: practice-2
         point: {block: addB, input: VALUE}
         text: Bの加点を1から0へ変更して、同じTを再実行しよう。今度は成功になることを確かめる。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-3
+        anchor: practice-3
         text: 得点の表示だけでなく、確認コードが失敗と成功を区別できたことを記録するね。二回取る場合など、別の約束は別の確認を追加しよう。
         waitFor: advance
     - goto: more
@@ -133,7 +133,7 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: question
+        anchor: question
         text: |-
           この場面で試すなら、どちら？
           A：修正前は失敗し、修正後は成功
@@ -142,23 +142,23 @@ scenes:
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: explanation
+        anchor: explanation
         text: A。再現手順と期待値を確認に残せば、あとで同じ不具合を見つけやすい。
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: caution-0
+        anchor: caution-0
         text: Tは「一回取ると1点」の一件だけを確認する。全ルールの正しさを保証するわけではない。
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: caution-1
+        anchor: caution-1
         text: 期待値を現在の得点から自動で作ると、同じ誤りを見逃す。仕様から先に1と決める。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
-        stableId: takeaway
+        anchor: takeaway
         text: |-
           操作した場所と結果を自分で確かめるね。
           再現手順と期待値を確認に残せば、あとで同じ不具合を見つけやすい。
