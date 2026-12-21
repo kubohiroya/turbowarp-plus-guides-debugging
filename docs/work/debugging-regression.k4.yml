@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: デバッグ・テスト：テストで約束を残す
   summary: 修正前は失敗し、修正後は成功する確認を残して、同じ不具合の再発を検出できます。
@@ -65,7 +68,14 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: feature-1
-        text: 作品はあとから変わるよ。Tキーの確認スクリプトは得点0から星を一つ取り、「得点が1か」を調べる。
+        text:
+          - "作品はあとから変わるよ。Tキーの確認スクリプトは得点0から星を一つ取り、「"
+          - span: {text: "得点が1か", style: keyword}
+          - "」を調べる。"
+        figure:
+          asset: figure_debugging_regression
+          alt: "テストで約束を残す。テストの三つの部分：準備＝得点 = 0、操作＝加点処理を 1 回、期待＝得点 = 1 なら T で成功を表示"
+          caption: "テストで約束を残す"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -158,6 +168,12 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_debugging_regression:
+    kind: image
+    file: figures/regression.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

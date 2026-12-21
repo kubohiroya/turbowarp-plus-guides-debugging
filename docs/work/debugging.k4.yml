@@ -99,7 +99,20 @@ scenes:
         styles:
           - pura
         stableId: debugging-reproduce__feature-1
-        text: まず何を期待したかと、実際に何が起きたかを言おう。Dキーは得点を0にして星を1個取ったことを再現する。
+        text:
+          - まず
+          - span:
+              text: 何を期待したか
+              style: keyword
+          - と、
+          - span:
+              text: 実際に何が起きたか
+              style: keyword
+          - を言おう。Dキーは得点を0にして星を1個取ったことを再現する。
+        figure:
+          asset: figure_debugging_reproduce
+          alt: 同じ手順で再現する。一つの入力から調べる：操作＝D キーを 1 回押す、再現＝得点が 0 になり、星を 1 個取得、観察＝期待 1 点／実際 2 点
+          caption: 同じ手順で再現する
         waitFor: advance
     - Pura.say:
         styles:
@@ -312,7 +325,20 @@ scenes:
         styles:
           - pura
         stableId: debugging-find__feature-1
-        text: 今回は得点が多くなるので、まず「得点を変える」処理から探す。値を表示するだけの処理は別の役割だよ。
+        text:
+          - 今回は得点が多くなるので、まず「
+          - span:
+              text: 得点を変える
+              style: keyword
+          - 」処理から探す。
+          - span:
+              text: 値を表示するだけ
+              style: keyword
+          - の処理は別の役割だよ。
+        figure:
+          asset: figure_debugging_find
+          alt: 得点を書き換える場所。検索結果の区別：作品検索＝「得点」で探す、読む処理＝表示に使う、書き換える処理＝得点を増やす
+          caption: 得点を書き換える場所
         waitFor: advance
     - Pura.say:
         styles:
@@ -520,7 +546,16 @@ scenes:
         styles:
           - pura
         stableId: debugging-pause__feature-1
-        text: ブロックが動く直前に止めて見よう。デバッガーを有効にし、採点するコマンドの右クリックからブレークポイントを置く。
+        text:
+          - ブロックが動く直前に止めて見よう。デバッガーを有効にし、採点するコマンドの右クリックから
+          - span:
+              text: ブレークポイント
+              style: keyword
+          - を置く。
+        figure:
+          asset: figure_debugging_pause
+          alt: 止めて通り道を見る。通過した処理を追う：D キー＝星を 1 個取った状態を再現、一つ目の加点＝得点が 0 → 1、二つ目の加点＝得点が 1 → 2
+          caption: 止めて通り道を見る
         waitFor: advance
     - Pura.say:
         styles:
@@ -727,7 +762,16 @@ scenes:
         styles:
           - pura
         stableId: debugging-repair__feature-1
-        text: 原因を確かめる間は、片方の加点だけを取り除こう。練習ではBの加点を0にすれば、差が一つになる。
+        text:
+          - 原因を確かめる間は、
+          - span:
+              text: 片方の加点だけを取り除こう
+              style: keyword
+          - 。練習ではBの加点を0にすれば、差が一つになる。
+        figure:
+          asset: figure_debugging_repair
+          alt: 一か所だけ直す。変更する箇所を一つに：変更前＝+1 と +1、修正＝採点係 B の値を 1 → 0、同じ操作で確認＝D キーで +1
+          caption: 一か所だけ直す
         waitFor: advance
     - Pura.say:
         styles:
@@ -934,7 +978,16 @@ scenes:
         styles:
           - pura
         stableId: debugging-regression__feature-1
-        text: 作品はあとから変わるよ。Tキーの確認スクリプトは得点0から星を一つ取り、「得点が1か」を調べる。
+        text:
+          - 作品はあとから変わるよ。Tキーの確認スクリプトは得点0から星を一つ取り、「
+          - span:
+              text: 得点が1か
+              style: keyword
+          - 」を調べる。
+        figure:
+          asset: figure_debugging_regression
+          alt: テストで約束を残す。テストの三つの部分：準備＝得点 = 0、操作＝加点処理を 1 回、期待＝得点 = 1 なら T で成功を表示
+          caption: テストで約束を残す
         waitFor: advance
     - Pura.say:
         styles:
@@ -1141,7 +1194,16 @@ scenes:
         styles:
           - pura
         stableId: debugging-handoff__feature-1
-        text: 読む人が確かめられる内容にしよう。「二つの受信処理による加点を一つにした。DとTで結果を確認する」のように、変更と確認を分けて書くよ。
+        text:
+          - 読む人が確かめられる内容にしよう。「二つの受信処理による加点を一つにした。DとTで結果を確認する」のように、
+          - span:
+              text: 変更と確認を分けて
+              style: keyword
+          - 書くよ。
+        figure:
+          asset: figure_debugging_handoff
+          alt: 直した理由を書き残す。調査記録の書き方：再現＝D キーで星 1 個の取得を再現、修正＝二重になった加点を整理、確認＝D で 1 点、T で成功を表示
+          caption: 直した理由を書き残す
         waitFor: advance
     - Pura.say:
         styles:
@@ -1299,6 +1361,48 @@ assets:
     kind: costume
     target: Heading
     name: Heading
+  figure_debugging_reproduce:
+    kind: image
+    file: lessons/figures/reproduce.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_debugging_find:
+    kind: image
+    file: lessons/figures/find.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_debugging_pause:
+    kind: image
+    file: lessons/figures/pause.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_debugging_repair:
+    kind: image
+    file: lessons/figures/repair.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_debugging_regression:
+    kind: image
+    file: lessons/figures/regression.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_debugging_handoff:
+    kind: image
+    file: lessons/figures/handoff.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
 actors:
   Pura: PuraExplain
   Moko: MokoThink
