@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: デバッグ・テスト：得点を書き換える場所
   summary: 得点を読む処理と書き換える処理を区別し、同じメッセージから始まる加点を探せます。
@@ -65,7 +68,16 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: feature-1
-        text: 今回は得点が多くなるので、まず「得点を変える」処理から探す。値を表示するだけの処理は別の役割だよ。
+        text:
+          - "今回は得点が多くなるので、まず「"
+          - span: {text: "得点を変える", style: keyword}
+          - "」処理から探す。"
+          - span: {text: "値を表示するだけ", style: keyword}
+          - "の処理は別の役割だよ。"
+        figure:
+          asset: figure_debugging_find
+          alt: "得点を書き換える場所。検索結果の区別：作品検索＝「得点」で探す、読む処理＝表示に使う、書き換える処理＝得点を増やす"
+          caption: "得点を書き換える場所"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -159,6 +171,12 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_debugging_find:
+    kind: image
+    file: figures/find.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }
