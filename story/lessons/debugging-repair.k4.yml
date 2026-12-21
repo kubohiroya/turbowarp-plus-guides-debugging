@@ -98,16 +98,19 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: prepare
+        point: code.workspace
         text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-0
+        point: {block: addB, input: VALUE}
         text: 右下の採点係Bにある「得点を1ずつ変える」の1だけを0へ変更しよう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-1
+        point: {block: key}
         text: 右上の採点係AとDの初期化は変えず、Dのかたまりをクリックするね。得点が1になるか確認する。
         waitFor: advance
     - Pura.say:

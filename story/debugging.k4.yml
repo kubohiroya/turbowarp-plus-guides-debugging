@@ -159,18 +159,23 @@ scenes:
         styles:
           - pura
         anchor: debugging-reproduce__prepare
+        point: code.workspace
         text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: debugging-reproduce__practice-0
+        point:
+          block: key
         text: Dのかたまりをクリックし、変数「得点」を確認しよう。0に初期化してから「星を取った」を送るので、結果は2になる。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: debugging-reproduce__practice-1
+        point:
+          block: key
         text: 同じDのかたまりをもう一度クリックするね。前の2を引き継がず、また0から2になるかを見る。
         waitFor: advance
     - Pura.say:
@@ -183,6 +188,7 @@ scenes:
         styles:
           - moko
         anchor: debugging-reproduce__practice-3
+        point: project.search
         text: 作品全体からのキーワード検索で「得点」を探し、どこが得点を書いているかを次の単元で調べるね。
         waitFor: advance
     - goto: debugging-reproduce__more
@@ -379,18 +385,22 @@ scenes:
         styles:
           - pura
         anchor: debugging-find__prepare
+        point: code.workspace
         text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: debugging-find__practice-0
+        point: project.search
         text: エディタ上部の検索欄に「得点」を入力し、講座用スプライトにある使用箇所を探そう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: debugging-find__practice-1
+        point:
+          block: addA
         text: 検索結果から「得点を1ずつ変える」を開くね。右上の受信スクリプトが採点係A、右下が採点係Bだよ。
         waitFor: advance
     - Pura.say:
@@ -596,12 +606,15 @@ scenes:
         styles:
           - pura
         anchor: debugging-pause__prepare
+        point: code.workspace
         text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: debugging-pause__practice-0
+        point:
+          block: key
         text: Dで2点になることを確認してから、デバッガーを開き、講座用スプライトの加点処理を表示しよう。
         waitFor: advance
     - Moko.say:
@@ -614,6 +627,8 @@ scenes:
         styles:
           - pura
         anchor: debugging-pause__practice-2
+        point:
+          block: addB
         text: 停止機能を使えない場合は、採点係Bの加点の前に一時的な「1秒待つ」を置き、得点が1から2へ変わる様子を観察しよう。調査後は待ち時間を外し、設定したブレークポイントも同じメニューから解除する。
         waitFor: advance
     - Moko.say:
@@ -812,18 +827,24 @@ scenes:
         styles:
           - pura
         anchor: debugging-repair__prepare
+        point: code.workspace
         text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: debugging-repair__practice-0
+        point:
+          block: addB
+          input: VALUE
         text: 右下の採点係Bにある「得点を1ずつ変える」の1だけを0へ変更しよう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: debugging-repair__practice-1
+        point:
+          block: key
         text: 右上の採点係AとDの初期化は変えず、Dのかたまりをクリックするね。得点が1になるか確認する。
         waitFor: advance
     - Pura.say:
@@ -1028,12 +1049,15 @@ scenes:
         styles:
           - pura
         anchor: debugging-regression__prepare
+        point: code.workspace
         text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: debugging-regression__practice-0
+        point:
+          block: tkey
         text: まだBが1の状態でTのかたまりをクリックしよう。「確認結果」は失敗になる。
         waitFor: advance
     - Moko.say:
@@ -1046,6 +1070,9 @@ scenes:
         styles:
           - pura
         anchor: debugging-regression__practice-2
+        point:
+          block: addB
+          input: VALUE
         text: Bの加点を1から0へ変更して、同じTを再実行しよう。今度は成功になることを確かめる。
         waitFor: advance
     - Moko.say:
@@ -1244,12 +1271,16 @@ scenes:
         styles:
           - pura
         anchor: debugging-handoff__prepare
+        point: code.workspace
         text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: debugging-handoff__practice-0
+        point:
+          block: addB
+          input: VALUE
         text: 故障入りのBの1を0へ直し、Dで1点、Tで成功になることをこの単元でも確かめよう。
         waitFor: advance
     - Moko.say:
