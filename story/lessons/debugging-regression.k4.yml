@@ -35,7 +35,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 直した後も、また二重に点が入ったら気づけるようにしたい。
+        text: "直した後も、また二重に点が入ったら気づけるようにしたい。同じ穴に二回落ちないように、目印を立てておくんだね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

@@ -35,7 +35,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 片方の加点を止めると1点になるか、小さな変更で確かめたい。
+        text: "片方の加点を止めると1点になるか、小さな変更で確かめたい。いっぺんに全部直すと、何が効いたか分からなくなるもんね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

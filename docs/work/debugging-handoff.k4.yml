@@ -35,7 +35,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 「直った」とだけ伝えると、相手がどこを確認すればよいか分からなかった。
+        text: "「直った」とだけ伝えると、相手がどこを確認すればよいか分からなかった。「直った」だけじゃ、ぼくの「片づけた」と同じくらい信用されないね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

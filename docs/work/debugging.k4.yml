@@ -46,7 +46,7 @@ scenes:
         styles:
           - moko
         anchor: debugging-reproduce__want
-        text: 星を一個取っただけなのに得点が2になった。確実に再現したい。
+        text: 星を一個取っただけなのに得点が2になった。確実に再現したい。星にボーナスを頼んだ覚えはないんだけど。
         waitFor: advance
     - Pura.say:
         styles:
@@ -272,7 +272,7 @@ scenes:
         styles:
           - moko
         anchor: debugging-find__want
-        text: 得点が2になる原因を、表示しているブロックだけ見て探していた。
+        text: 得点が2になる原因を、表示しているブロックだけ見て探していた。掲示板だけ見て、誰が書いたか探してたみたい。
         waitFor: advance
     - Pura.say:
         styles:
@@ -493,7 +493,7 @@ scenes:
         styles:
           - moko
         anchor: debugging-pause__want
-        text: 二つの加点が本当に両方動いたか、想像だけで決めたくない。
+        text: 二つの加点が本当に両方動いたか、想像だけで決めたくない。「たぶん動いた」は、ぼくの「たぶん宿題やった」と同じくらいあやしい。
         waitFor: advance
     - Pura.say:
         styles:
@@ -709,7 +709,7 @@ scenes:
         styles:
           - moko
         anchor: debugging-repair__want
-        text: 片方の加点を止めると1点になるか、小さな変更で確かめたい。
+        text: 片方の加点を止めると1点になるか、小さな変更で確かめたい。いっぺんに全部直すと、何が効いたか分からなくなるもんね。
         waitFor: advance
     - Pura.say:
         styles:
@@ -925,7 +925,7 @@ scenes:
         styles:
           - moko
         anchor: debugging-regression__want
-        text: 直した後も、また二重に点が入ったら気づけるようにしたい。
+        text: 直した後も、また二重に点が入ったら気づけるようにしたい。同じ穴に二回落ちないように、目印を立てておくんだね。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1141,7 +1141,7 @@ scenes:
         styles:
           - moko
         anchor: debugging-handoff__want
-        text: 「直った」とだけ伝えると、相手がどこを確認すればよいか分からなかった。
+        text: 「直った」とだけ伝えると、相手がどこを確認すればよいか分からなかった。「直った」だけじゃ、ぼくの「片づけた」と同じくらい信用されないね。
         waitFor: advance
     - Pura.say:
         styles:
