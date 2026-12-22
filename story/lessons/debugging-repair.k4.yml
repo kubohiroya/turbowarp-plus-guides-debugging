@@ -106,6 +106,10 @@ scenes:
         anchor: practice-0
         point: {block: addB, input: VALUE}
         text: 右下の採点係Bにある「得点を1ずつ変える」の1だけを0へ変更しよう。
+        figure:
+          asset: blocks_repair_b
+          alt: "上は採点係A、下は採点係Bの受信スクリプトです。採点係Bの「得点を1ずつ変える」だけが赤い枠で囲まれ、採点係Aはそのままにします。"
+          caption: "変えるのは下の採点係Bの「得点を1ずつ変える」の1だけ（赤い枠）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -117,6 +121,10 @@ scenes:
         styles: [pura]
         anchor: practice-2
         text: もう一度Dを実行し、毎回1になることを確かめよう。Tも実行すると「確認結果」は成功になる。
+        figure:
+          asset: blocks_repair_run
+          alt: "上はDキーの台本、下はTキーの確認の台本です。クリックして実行する二つのかたまりの帽子が赤い枠で囲まれています。"
+          caption: "クリックして確かめるDとTのかたまり（赤い枠：帽子）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -171,6 +179,19 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_repair_b:
+    kind: image
+    file: figures/blocks/repair-b.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_repair_run:
+    kind: image
+    file: figures/blocks/repair-run.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_debugging_repair:
     kind: image
     file: figures/repair.svg

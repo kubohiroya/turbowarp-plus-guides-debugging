@@ -169,6 +169,10 @@ scenes:
         point:
           block: key
         text: Dのかたまりをクリックし、変数「得点」を確認しよう。0に初期化してから「星を取った」を送るので、結果は2になる。
+        figure:
+          asset: blocks_reproduce_d
+          alt: 上はDキーの台本で「得点を0にする」と「星を取ったを送って待つ」が赤い枠です。その下に「星を取ったを受け取ったとき」の台本が二つあり、どちらの「得点を1ずつ変える」も赤い枠で囲まれています。
+          caption: Dのかたまり（赤い枠：得点を0にする・星を取ったを送って待つ）と、受け取って足す二か所（赤い枠）
         waitFor: advance
     - Moko.say:
         styles:
@@ -402,18 +406,30 @@ scenes:
         point:
           block: addA
         text: 検索結果から「得点を1ずつ変える」を開くね。右上の受信スクリプトが採点係A、右下が採点係Bだよ。
+        figure:
+          asset: blocks_find_change
+          alt: 「星を取ったを受け取ったとき」の台本が二つ並んでいます。上が採点係A、下が採点係Bで、どちらの「得点を1ずつ変える」も赤い枠で囲まれています。
+          caption: 採点係A（上）と採点係B（下）の「得点を1ずつ変える」（赤い枠）
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: debugging-find__practice-2
         text: 二つの帽子にあるメッセージ名を見比べよう。同じ「星を取った（講座…）」から、それぞれ1点を加えている。
+        figure:
+          asset: blocks_find_hats
+          alt: 採点係Aと採点係Bの台本が上下に並んでいます。どちらの帽子ブロックも同じ「星を取った」を選んでいて、二つの帽子が赤い枠で囲まれています。
+          caption: 二つの帽子はどちらも「星を取ったを受け取ったとき」（赤い枠）
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: debugging-find__practice-3
         text: 「得点を0にする」初期化と、「得点と言う」読み取りは役割が違うね。二重加点の候補を、二つの変更ブロックに絞ろう。
+        figure:
+          asset: blocks_find_candidates
+          alt: 上はDキーの台本で、「得点を0にする」と「得点と言う」は枠なしです。下の二つの受信スクリプトにある「得点を1ずつ変える」だけが赤い枠で囲まれています。
+          caption: 二重加点の候補は二つの「得点を1ずつ変える」（赤い枠）。Dの「得点を0にする」「得点と言う」は別の役割
         waitFor: advance
     - broadcastMessageAndWait: debugging-find__講座の操作を確かめる
     - goto: debugging-find__more
@@ -622,6 +638,10 @@ scenes:
           - moko
         anchor: debugging-pause__practice-1
         text: デバッガーが有効な環境では、加点するコマンドブロックのメニューで「ブレークポイントを設定」を選ぶね。Dを実行すると、そのブロックの直前で一時停止するので得点を読む。
+        figure:
+          asset: blocks_pause_breakpoint
+          alt: 採点係A（上）と採点係B（下）の受信スクリプトです。メニューからブレークポイントを設定する「得点を1ずつ変える」が、二つとも赤い枠で囲まれています。
+          caption: ブレークポイントを置く加点のブロック（赤い枠：採点係A・Bの「得点を1ずつ変える」）
         waitFor: advance
     - Pura.say:
         styles:
@@ -630,6 +650,10 @@ scenes:
         point:
           block: addB
         text: 停止機能を使えない場合は、採点係Bの加点の前に一時的な「1秒待つ」を置き、得点が1から2へ変わる様子を観察しよう。調査後は待ち時間を外し、設定したブレークポイントも同じメニューから解除する。
+        figure:
+          asset: blocks_pause_wait
+          alt: 採点係Bの台本。「星を取ったを受け取ったとき」の下の「得点を1ずつ変える」が赤い枠で囲まれています。帽子とこのブロックの間に「1秒待つ」を差し込みます。
+          caption: 採点係Bの加点（赤い枠）。この前に一時的な「1秒待つ」を置く
         waitFor: advance
     - Moko.say:
         styles:
@@ -838,6 +862,10 @@ scenes:
           block: addB
           input: VALUE
         text: 右下の採点係Bにある「得点を1ずつ変える」の1だけを0へ変更しよう。
+        figure:
+          asset: blocks_repair_b
+          alt: 上は採点係A、下は採点係Bの受信スクリプトです。採点係Bの「得点を1ずつ変える」だけが赤い枠で囲まれ、採点係Aはそのままにします。
+          caption: 変えるのは下の採点係Bの「得点を1ずつ変える」の1だけ（赤い枠）
         waitFor: advance
     - Moko.say:
         styles:
@@ -852,6 +880,10 @@ scenes:
           - pura
         anchor: debugging-repair__practice-2
         text: もう一度Dを実行し、毎回1になることを確かめよう。Tも実行すると「確認結果」は成功になる。
+        figure:
+          asset: blocks_repair_run
+          alt: 上はDキーの台本、下はTキーの確認の台本です。クリックして実行する二つのかたまりの帽子が赤い枠で囲まれています。
+          caption: クリックして確かめるDとTのかたまり（赤い枠：帽子）
         waitFor: advance
     - Moko.say:
         styles:
@@ -1059,12 +1091,20 @@ scenes:
         point:
           block: tkey
         text: まだBが1の状態でTのかたまりをクリックしよう。「確認結果」は失敗になる。
+        figure:
+          asset: blocks_regression_t
+          alt: Tキーの確認の台本。帽子と、もし…でなければの下にある「確認結果を失敗にする」が赤い枠で囲まれています。
+          caption: クリックするTのかたまり（赤い枠：帽子・確認結果を失敗にする）
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: debugging-regression__practice-1
         text: Tは得点を0にしてからメッセージの受信完了を待ち、得点が1かを調べているね。確認の中身も読む。
+        figure:
+          asset: blocks_regression_check
+          alt: Tキーの確認の台本。「得点を0にする」「星を取ったを送って待つ」と、もしの条件「得点＝1」が赤い枠で囲まれています。
+          caption: Tの中身（赤い枠：得点を0にする・星を取ったを送って待つ・得点＝1）
         waitFor: advance
     - Pura.say:
         styles:
@@ -1074,6 +1114,10 @@ scenes:
           block: addB
           input: VALUE
         text: Bの加点を1から0へ変更して、同じTを再実行しよう。今度は成功になることを確かめる。
+        figure:
+          asset: blocks_regression_b
+          alt: 採点係Bの受信スクリプト。「得点を1ずつ変える」が赤い枠で囲まれています。この1を0に変えてからTを再実行します。
+          caption: 1を0に変える採点係Bの加点（赤い枠）
         waitFor: advance
     - Moko.say:
         styles:
@@ -1282,6 +1326,10 @@ scenes:
           block: addB
           input: VALUE
         text: 故障入りのBの1を0へ直し、Dで1点、Tで成功になることをこの単元でも確かめよう。
+        figure:
+          asset: blocks_handoff_fix
+          alt: 上は採点係Bの受信スクリプトで「得点を1ずつ変える」が赤い枠です。その下にDキーとTキーの台本があり、二つの帽子が赤い枠で囲まれています。
+          caption: 直すのは採点係Bの加点（赤い枠）。確かめるのはDとTのかたまり（帽子が赤い枠）
         waitFor: advance
     - Moko.say:
         styles:
@@ -1392,9 +1440,33 @@ assets:
     kind: costume
     target: Heading
     name: Heading
+  blocks_reproduce_d:
+    kind: image
+    file: lessons/figures/blocks/reproduce-d.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_debugging_reproduce:
     kind: image
     file: lessons/figures/reproduce.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_find_change:
+    kind: image
+    file: lessons/figures/blocks/find-change.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_find_hats:
+    kind: image
+    file: lessons/figures/blocks/find-hats.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_find_candidates:
+    kind: image
+    file: lessons/figures/blocks/find-candidates.svg
     delivery: embedded
     loading: eager
     retention: story
@@ -1404,9 +1476,33 @@ assets:
     delivery: embedded
     loading: eager
     retention: story
+  blocks_pause_breakpoint:
+    kind: image
+    file: lessons/figures/blocks/pause-breakpoint.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_pause_wait:
+    kind: image
+    file: lessons/figures/blocks/pause-wait.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_debugging_pause:
     kind: image
     file: lessons/figures/pause.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_repair_b:
+    kind: image
+    file: lessons/figures/blocks/repair-b.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_repair_run:
+    kind: image
+    file: lessons/figures/blocks/repair-run.svg
     delivery: embedded
     loading: eager
     retention: story
@@ -1416,9 +1512,33 @@ assets:
     delivery: embedded
     loading: eager
     retention: story
+  blocks_regression_t:
+    kind: image
+    file: lessons/figures/blocks/regression-t.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_regression_check:
+    kind: image
+    file: lessons/figures/blocks/regression-check.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_regression_b:
+    kind: image
+    file: lessons/figures/blocks/regression-b.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_debugging_regression:
     kind: image
     file: lessons/figures/regression.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_handoff_fix:
+    kind: image
+    file: lessons/figures/blocks/handoff-fix.svg
     delivery: embedded
     loading: eager
     retention: story

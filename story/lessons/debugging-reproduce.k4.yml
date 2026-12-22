@@ -113,6 +113,10 @@ scenes:
         anchor: practice-0
         point: {block: key}
         text: Dのかたまりをクリックし、変数「得点」を確認しよう。0に初期化してから「星を取った」を送るので、結果は2になる。
+        figure:
+          asset: blocks_reproduce_d
+          alt: "上はDキーの台本で「得点を0にする」と「星を取ったを送って待つ」が赤い枠です。その下に「星を取ったを受け取ったとき」の台本が二つあり、どちらの「得点を1ずつ変える」も赤い枠で囲まれています。"
+          caption: "Dのかたまり（赤い枠：得点を0にする・星を取ったを送って待つ）と、受け取って足す二か所（赤い枠）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -179,6 +183,13 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_reproduce_d:
+    kind: image
+    file: figures/blocks/reproduce-d.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_debugging_reproduce:
     kind: image
     file: figures/reproduce.svg

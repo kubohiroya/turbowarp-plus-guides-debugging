@@ -111,12 +111,20 @@ scenes:
         styles: [moko]
         anchor: practice-1
         text: デバッガーが有効な環境では、加点するコマンドブロックのメニューで「ブレークポイントを設定」を選ぶね。Dを実行すると、そのブロックの直前で一時停止するので得点を読む。
+        figure:
+          asset: blocks_pause_breakpoint
+          alt: "採点係A（上）と採点係B（下）の受信スクリプトです。メニューからブレークポイントを設定する「得点を1ずつ変える」が、二つとも赤い枠で囲まれています。"
+          caption: "ブレークポイントを置く加点のブロック（赤い枠：採点係A・Bの「得点を1ずつ変える」）"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-2
         point: {block: addB}
         text: 停止機能を使えない場合は、採点係Bの加点の前に一時的な「1秒待つ」を置き、得点が1から2へ変わる様子を観察しよう。調査後は待ち時間を外し、設定したブレークポイントも同じメニューから解除する。
+        figure:
+          asset: blocks_pause_wait
+          alt: "採点係Bの台本。「星を取ったを受け取ったとき」の下の「得点を1ずつ変える」が赤い枠で囲まれています。帽子とこのブロックの間に「1秒待つ」を差し込みます。"
+          caption: "採点係Bの加点（赤い枠）。この前に一時的な「1秒待つ」を置く"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -171,6 +179,19 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_pause_breakpoint:
+    kind: image
+    file: figures/blocks/pause-breakpoint.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_pause_wait:
+    kind: image
+    file: figures/blocks/pause-wait.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_debugging_pause:
     kind: image
     file: figures/pause.svg

@@ -106,17 +106,29 @@ scenes:
         anchor: practice-0
         point: {block: tkey}
         text: まだBが1の状態でTのかたまりをクリックしよう。「確認結果」は失敗になる。
+        figure:
+          asset: blocks_regression_t
+          alt: "Tキーの確認の台本。帽子と、もし…でなければの下にある「確認結果を失敗にする」が赤い枠で囲まれています。"
+          caption: "クリックするTのかたまり（赤い枠：帽子・確認結果を失敗にする）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-1
         text: Tは得点を0にしてからメッセージの受信完了を待ち、得点が1かを調べているね。確認の中身も読む。
+        figure:
+          asset: blocks_regression_check
+          alt: "Tキーの確認の台本。「得点を0にする」「星を取ったを送って待つ」と、もしの条件「得点＝1」が赤い枠で囲まれています。"
+          caption: "Tの中身（赤い枠：得点を0にする・星を取ったを送って待つ・得点＝1）"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-2
         point: {block: addB, input: VALUE}
         text: Bの加点を1から0へ変更して、同じTを再実行しよう。今度は成功になることを確かめる。
+        figure:
+          asset: blocks_regression_b
+          alt: "採点係Bの受信スクリプト。「得点を1ずつ変える」が赤い枠で囲まれています。この1を0に変えてからTを再実行します。"
+          caption: "1を0に変える採点係Bの加点（赤い枠）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -171,6 +183,25 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_regression_t:
+    kind: image
+    file: figures/blocks/regression-t.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_regression_check:
+    kind: image
+    file: figures/blocks/regression-check.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_regression_b:
+    kind: image
+    file: figures/blocks/regression-b.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_debugging_regression:
     kind: image
     file: figures/regression.svg

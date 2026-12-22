@@ -114,16 +114,28 @@ scenes:
         anchor: practice-1
         point: {block: addA}
         text: 検索結果から「得点を1ずつ変える」を開くね。右上の受信スクリプトが採点係A、右下が採点係Bだよ。
+        figure:
+          asset: blocks_find_change
+          alt: "「星を取ったを受け取ったとき」の台本が二つ並んでいます。上が採点係A、下が採点係Bで、どちらの「得点を1ずつ変える」も赤い枠で囲まれています。"
+          caption: "採点係A（上）と採点係B（下）の「得点を1ずつ変える」（赤い枠）"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-2
         text: 二つの帽子にあるメッセージ名を見比べよう。同じ「星を取った（講座…）」から、それぞれ1点を加えている。
+        figure:
+          asset: blocks_find_hats
+          alt: "採点係Aと採点係Bの台本が上下に並んでいます。どちらの帽子ブロックも同じ「星を取った」を選んでいて、二つの帽子が赤い枠で囲まれています。"
+          caption: "二つの帽子はどちらも「星を取ったを受け取ったとき」（赤い枠）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-3
         text: 「得点を0にする」初期化と、「得点と言う」読み取りは役割が違うね。二重加点の候補を、二つの変更ブロックに絞ろう。
+        figure:
+          asset: blocks_find_candidates
+          alt: "上はDキーの台本で、「得点を0にする」と「得点と言う」は枠なしです。下の二つの受信スクリプトにある「得点を1ずつ変える」だけが赤い枠で囲まれています。"
+          caption: "二重加点の候補は二つの「得点を1ずつ変える」（赤い枠）。Dの「得点を0にする」「得点と言う」は別の役割"
         waitFor: advance
     - broadcastMessageAndWait: 講座の操作を確かめる
     - goto: more
@@ -174,6 +186,25 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_find_change:
+    kind: image
+    file: figures/blocks/find-change.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_find_hats:
+    kind: image
+    file: figures/blocks/find-hats.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_find_candidates:
+    kind: image
+    file: figures/blocks/find-candidates.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_debugging_find:
     kind: image
     file: figures/find.svg
