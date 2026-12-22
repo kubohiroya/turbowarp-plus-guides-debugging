@@ -30,20 +30,20 @@
     "scripts/build-dsl-lessons.ts": "7cfe45953e017c193c263866251b3272c005a13bacb44d6cae08db32152e9798",
     "scripts/lesson-dsl.ts": "150e5215ceac9769265a4ea183071104838e5bf3d4dd65143fb45700858a83ae",
     "story/course.json": "a2610db558ebe808c113149ff3a57a8904e7e16c909a49b3d9bb421ac2692894",
-    "story/lessons/debugging-reproduce.k4.yml": "c7e6b2cc08ddde96e282d77581d736f9d9af6dca997573e550913f9757bf3d08",
-    "story/lessons/debugging-find.k4.yml": "0b898adc705d626f6aa1b83ea064a936318120774c0ea5f80973c1a78c0bcd90",
-    "story/lessons/debugging-pause.k4.yml": "12d15b3fc4b602b85f76230ac3cdb08c6a59aa4ac2496d3b8e7ccd46d2d8af0c",
-    "story/lessons/debugging-repair.k4.yml": "a910df4cb465b222081e386160edba5f3dd510742d8210145f8eaddbf39f2f35",
-    "story/lessons/debugging-regression.k4.yml": "e06e6232c54680953b425cde60aede0057cdfe535f4c3a862ed6c3924c8a6a90",
-    "story/lessons/debugging-handoff.k4.yml": "9744aa13d3331d4ea1e7a5264eca8cfc41353b2a4e4333e2598daf3b90a177b5",
-    "story/debugging.k4.yml": "797f5c9344427fad1c1b38de8b3ee9db55ea6a127be10b83322880c34aa6ad94"
+    "story/lessons/debugging-reproduce.k4.yml": "3e8a4704f6364d083937473363665de62a13bf741c0994ca9f0d204b6d252578",
+    "story/lessons/debugging-find.k4.yml": "e8d45275f279ae0ac4f2587e3a80d01025c1c2df477a80dce312cc844dbf31da",
+    "story/lessons/debugging-pause.k4.yml": "f8afa818843d24dbe2b13b8c59f4ffebf4eead11b73ca58a97f1b95cec332f3a",
+    "story/lessons/debugging-repair.k4.yml": "07125aedb2e49928a78be987ba70aec1631791ee61fb27bc3f540e48b8e5992c",
+    "story/lessons/debugging-regression.k4.yml": "17c7b5f78f83f2089fdcd9d72f271ec56329a1f026a40184fd35f58e841a0517",
+    "story/lessons/debugging-handoff.k4.yml": "990e20d9353e5ea7e7ea34642ca0c05099b65df845e00f51d26c8bcc400baf07",
+    "story/debugging.k4.yml": "35559e212874463baa6770168e641512e9ec1a6838e26eb075d5eceab3fd6eb4"
   },
   "artifact": {
     "filename": "debugging-4.0.sb3",
-    "bytes": 125039,
-    "sha256": "9d1b5330b872881b2264fbd7c5b1ec08d562e2636f1fdc47ebe67f95e55c86ed",
+    "bytes": 142515,
+    "sha256": "8f18342efe93a17fd9899bf6fe76a95948e959eb3fdb4c9c06c48f56facb5abd",
     "source": "story/debugging.k4.yml",
-    "sourceSha256": "797f5c9344427fad1c1b38de8b3ee9db55ea6a127be10b83322880c34aa6ad94",
+    "sourceSha256": "35559e212874463baa6770168e641512e9ec1a6838e26eb075d5eceab3fd6eb4",
     "sections": 24,
     "speeches": 109,
     "targets": [
@@ -63,10 +63,10 @@
   "artifacts": [
     {
       "filename": "debugging-reproduce-4.0.sb3",
-      "bytes": 87237,
-      "sha256": "6a9bfc6ed1a709e141cf0d4aa03f64d80a00f17bf6d193e6da05bb72d8d720c2",
+      "bytes": 91640,
+      "sha256": "d018aa7c9d63d430fba7aebbad3679c136c3157e91fa2359dca064d3aa86ff95",
       "source": "story/lessons/debugging-reproduce.k4.yml",
-      "sourceSha256": "c7e6b2cc08ddde96e282d77581d736f9d9af6dca997573e550913f9757bf3d08",
+      "sourceSha256": "3e8a4704f6364d083937473363665de62a13bf741c0994ca9f0d204b6d252578",
       "sections": 4,
       "speeches": 19,
       "targets": [
@@ -80,10 +80,10 @@
     },
     {
       "filename": "debugging-find-4.0.sb3",
-      "bytes": 87210,
-      "sha256": "3af490fa2c9fe2e83e40f7b12c347db847b8db7686c5873f3b111318e7ba4925",
+      "bytes": 92859,
+      "sha256": "5def7bbc7cd7c25d9c2578490ae53e4c12822c43a21ae5d72d2541aaa355247c",
       "source": "story/lessons/debugging-find.k4.yml",
-      "sourceSha256": "0b898adc705d626f6aa1b83ea064a936318120774c0ea5f80973c1a78c0bcd90",
+      "sourceSha256": "e8d45275f279ae0ac4f2587e3a80d01025c1c2df477a80dce312cc844dbf31da",
       "sections": 4,
       "speeches": 18,
       "targets": [
@@ -97,10 +97,10 @@
     },
     {
       "filename": "debugging-pause-4.0.sb3",
-      "bytes": 87169,
-      "sha256": "11ace4ce1d3d804fbb7431a290e86d5c43b00f7daf6957b80ec27095d1895453",
+      "bytes": 90411,
+      "sha256": "cb327cb262027e70cd9f51eda852aa6f61cc632d102b740e15bfab9b3267042b",
       "source": "story/lessons/debugging-pause.k4.yml",
-      "sourceSha256": "12d15b3fc4b602b85f76230ac3cdb08c6a59aa4ac2496d3b8e7ccd46d2d8af0c",
+      "sourceSha256": "f8afa818843d24dbe2b13b8c59f4ffebf4eead11b73ca58a97f1b95cec332f3a",
       "sections": 4,
       "speeches": 18,
       "targets": [
@@ -114,10 +114,10 @@
     },
     {
       "filename": "debugging-repair-4.0.sb3",
-      "bytes": 86709,
-      "sha256": "a28a1cf2b547d5a4697a9920bbf7f1d85dc0aa4a998b64de86647a48f1310102",
+      "bytes": 92336,
+      "sha256": "99c8b0a21db2722161cfdba2bbc021536796441dc5afd64aa269838a65443447",
       "source": "story/lessons/debugging-repair.k4.yml",
-      "sourceSha256": "a910df4cb465b222081e386160edba5f3dd510742d8210145f8eaddbf39f2f35",
+      "sourceSha256": "07125aedb2e49928a78be987ba70aec1631791ee61fb27bc3f540e48b8e5992c",
       "sections": 4,
       "speeches": 18,
       "targets": [
@@ -131,10 +131,10 @@
     },
     {
       "filename": "debugging-regression-4.0.sb3",
-      "bytes": 86833,
-      "sha256": "320c23fff97489f16c3f64fc3d7cd14149081c872c682b5ea905fa7103e0f13d",
+      "bytes": 92637,
+      "sha256": "58e080a198ff7e7cc23f23d3442f689c741337344405cddd01bd59c4ff030dba",
       "source": "story/lessons/debugging-regression.k4.yml",
-      "sourceSha256": "e06e6232c54680953b425cde60aede0057cdfe535f4c3a862ed6c3924c8a6a90",
+      "sourceSha256": "17c7b5f78f83f2089fdcd9d72f271ec56329a1f026a40184fd35f58e841a0517",
       "sections": 4,
       "speeches": 18,
       "targets": [
@@ -148,10 +148,10 @@
     },
     {
       "filename": "debugging-handoff-4.0.sb3",
-      "bytes": 86865,
-      "sha256": "ecb5e89d1e4d6024dd925738b5e3ee15f5e165c09f2441ce968dc1ee9facc356",
+      "bytes": 92133,
+      "sha256": "7bbaa88106664c81b2e140ff5053e3caef3c2e11785bccca3a01fa5925ae47c9",
       "source": "story/lessons/debugging-handoff.k4.yml",
-      "sourceSha256": "9744aa13d3331d4ea1e7a5264eca8cfc41353b2a4e4333e2598daf3b90a177b5",
+      "sourceSha256": "990e20d9353e5ea7e7ea34642ca0c05099b65df845e00f51d26c8bcc400baf07",
       "sections": 4,
       "speeches": 18,
       "targets": [
@@ -165,10 +165,10 @@
     },
     {
       "filename": "debugging-4.0.sb3",
-      "bytes": 125039,
-      "sha256": "9d1b5330b872881b2264fbd7c5b1ec08d562e2636f1fdc47ebe67f95e55c86ed",
+      "bytes": 142515,
+      "sha256": "8f18342efe93a17fd9899bf6fe76a95948e959eb3fdb4c9c06c48f56facb5abd",
       "source": "story/debugging.k4.yml",
-      "sourceSha256": "797f5c9344427fad1c1b38de8b3ee9db55ea6a127be10b83322880c34aa6ad94",
+      "sourceSha256": "35559e212874463baa6770168e641512e9ec1a6838e26eb075d5eceab3fd6eb4",
       "sections": 24,
       "speeches": 109,
       "targets": [

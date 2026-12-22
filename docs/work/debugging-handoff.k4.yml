@@ -106,6 +106,10 @@ scenes:
         anchor: practice-0
         point: {block: addB, input: VALUE}
         text: 故障入りのBの1を0へ直し、Dで1点、Tで成功になることをこの単元でも確かめよう。
+        figure:
+          asset: blocks_handoff_fix
+          alt: "上は採点係Bの受信スクリプトで「得点を1ずつ変える」が赤い枠です。その下にDキーとTキーの台本があり、二つの帽子が赤い枠で囲まれています。"
+          caption: "直すのは採点係Bの加点（赤い枠）。確かめるのはDとTのかたまり（帽子が赤い枠）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -170,6 +174,13 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_handoff_fix:
+    kind: image
+    file: figures/blocks/handoff-fix.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_debugging_handoff:
     kind: image
     file: figures/handoff.svg
