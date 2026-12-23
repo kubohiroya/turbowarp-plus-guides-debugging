@@ -5,7 +5,7 @@
   "lessons": 6,
   "sources": {
     "glossary.lock.json": "4b1644660081b25512752f3582e28d09baf74f900d3fa3a73c90e7c34953405a",
-    "story/terms.tsv": "9e4d481349192d758e66ecf81eb19af70f5865b9ef1213f3123cbe14825805a3",
+    "story/terms.tsv": "ab5f147901f482bfd4767c65ccd32ae14497335e6710f2373e27cf0ac1e1639e",
     "scripts/glossary.ts": "a53112b55acc17d0193bcccf52a4215096c04f3ecd2bff52ccc08e71cb863ce0",
     "scripts/load-specialist.mjs": "ecc91256912e450c67085abf407866f11d050c34d2d11977d4c0ae2b67918865",
     "scripts/specialist-glossary.mjs": "804eb6c3cd1a95ef1dc04f1b54a8bfd9e604c25404d8aba8faec2a2af0bd49c3",
@@ -42,7 +42,7 @@
     "exercises/talk/practice.ts": "925b877eea1f9d23dd8aa281c625a208c6ca7292868ab4e5bd2421f69a8c3111"
   },
   "files": {
-    "../glossary.html": "6feaacf408360b52c64de8aa2314b8a9a3de70285ba037004f986290c94799be",
+    "../glossary.html": "375d3ee89c9c7715f3097ead81aa6d0cae64f09c94f2a4be351332250d2ddf1c",
     "scripts/debugging-reproduce.html": "0671d2984c874a6fe8303ee12be6f78f936924f56f3a36e6b481c29cd9ab5722",
     "scripts/debugging-find.html": "9344fcdaacb69c8b1b734b9517b97b39d13c0f854063960a044353ef4d5cdc83",
     "scripts/debugging-pause.html": "c37385214326c6db8af78ebbe89a8f3ceff58274eff06879f745ee3c004dc451",
