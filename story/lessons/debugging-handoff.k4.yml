@@ -115,6 +115,10 @@ scenes:
         styles: [moko]
         anchor: practice-1
         text: 「同じメッセージで二つの処理が各1点を足していた。Bの加点を止めた」と変更の理由を書くね。
+        figure:
+          asset: result_handoff_practice_1
+          alt: "採点係Bの「得点を0ずつ変える」が赤い枠。Dの後は得点1、Tの後は確認結果が成功。"
+          caption: "記録に書く結果：Dで1点、Tで成功"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -174,6 +178,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_handoff_practice_1:
+    kind: image
+    file: figures/results/handoff-practice-1.svg
+    delivery: embedded
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_handoff_fix:
     kind: image

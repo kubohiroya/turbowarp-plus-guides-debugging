@@ -130,6 +130,10 @@ scenes:
         styles: [moko]
         anchor: practice-3
         text: どちらの順で加点されても最終値が2になるか、受信処理A・Bと値を対応させて書くね。
+        figure:
+          asset: result_pause_practice_3
+          alt: "採点係Bの帽子の下に「1秒待つ」が赤い枠で入っている。Dの直後の得点は1、1秒後は2。"
+          caption: "採点係Bの前で1秒待つと、1点ずつ増えるのが見える"
         waitFor: advance
     - goto: more
   more:
@@ -179,6 +183,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_pause_practice_3:
+    kind: image
+    file: figures/results/pause-practice-3.svg
+    delivery: embedded
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_pause_breakpoint:
     kind: image

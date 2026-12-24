@@ -134,6 +134,10 @@ scenes:
         styles: [moko]
         anchor: practice-3
         text: 得点の表示だけでなく、確認コードが失敗と成功を区別できたことを記録するね。二回取る場合など、別の約束は別の確認を追加しよう。
+        figure:
+          asset: result_regression_practice_3
+          alt: "採点係Bの「得点を0ずつ変える」が赤い枠。Tを実行した後、得点は1、確認結果は成功。"
+          caption: "直した後は、同じTで成功に変わる"
         waitFor: advance
     - goto: more
   more:
@@ -183,6 +187,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_regression_practice_3:
+    kind: image
+    file: figures/results/regression-practice-3.svg
+    delivery: embedded
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_regression_t:
     kind: image

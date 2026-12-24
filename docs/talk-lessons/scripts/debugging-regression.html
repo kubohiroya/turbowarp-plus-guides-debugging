@@ -134,93 +134,101 @@
 <span class="ln" id="L134">134</span>        styles: [moko]
 <span class="ln" id="L135">135</span>        anchor: practice-3
 <span class="ln" id="L136">136</span>        text: 得点の表示だけでなく、確認コードが失敗と成功を区別できたことを記録するね。二回取る場合など、別の約束は別の確認を追加しよう。
-<span class="ln" id="L137">137</span>        waitFor: advance
-</div><span class="ln" id="L138">138</span>    - goto: more
-<span class="ln" id="L139">139</span><span id="scene-more"></span>  more:
-<span class="ln" id="L140">140</span>    # 4 補足
-<span class="ln" id="L141">141</span>    - stage: board
-<span class="ln" id="L142">142</span>    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
-<span class="ln" id="L143">143</span>    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
-<span class="ln" id="L144">144</span>    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
-<span class="ln" id="L145">145</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n4 &quot;, { variable: more_title }] }] } } }
-<div class="action" id="question"><a class="say" href="../../talk-lessons/index.html#debugging-regression--question">会話で読む</a><span class="ln" id="L146">146</span>    - Pura.say:
-<span class="ln" id="L147">147</span>        styles: [pura]
-<span class="ln" id="L148">148</span>        anchor: question
-<span class="ln" id="L149">149</span>        text: |-
-<span class="ln" id="L150">150</span>          この場面で試すなら、どちら？
-<span class="ln" id="L151">151</span>          A：修正前は失敗し、修正後は成功
-<span class="ln" id="L152">152</span>          B：結果を見ずに成功と記録する
-<span class="ln" id="L153">153</span>          自分の答えを考えてから、ステージをクリックして説明を読もう。
-<span class="ln" id="L154">154</span>        waitFor: advance
-</div><div class="action" id="explanation"><a class="say" href="../../talk-lessons/index.html#debugging-regression--explanation">会話で読む</a><span class="ln" id="L155">155</span>    - Pura.say:
-<span class="ln" id="L156">156</span>        styles: [pura]
-<span class="ln" id="L157">157</span>        anchor: explanation
-<span class="ln" id="L158">158</span>        text: A。再現手順と期待値を確認に残せば、あとで同じ不具合を見つけやすい。
-<span class="ln" id="L159">159</span>        waitFor: advance
-</div><div class="action" id="caution-0"><a class="say" href="../../talk-lessons/index.html#debugging-regression--caution-0">会話で読む</a><span class="ln" id="L160">160</span>    - Pura.say:
-<span class="ln" id="L161">161</span>        styles: [pura]
-<span class="ln" id="L162">162</span>        anchor: caution-0
-<span class="ln" id="L163">163</span>        text: Tは「一回取ると1点」の一件だけを確認する。全ルールの正しさを保証するわけではない。
-<span class="ln" id="L164">164</span>        waitFor: advance
-</div><div class="action" id="caution-1"><a class="say" href="../../talk-lessons/index.html#debugging-regression--caution-1">会話で読む</a><span class="ln" id="L165">165</span>    - Moko.say:
-<span class="ln" id="L166">166</span>        styles: [moko]
-<span class="ln" id="L167">167</span>        anchor: caution-1
-<span class="ln" id="L168">168</span>        text: 期待値を現在の得点から自動で作ると、同じ誤りを見逃す。仕様から先に1と決める。
-<span class="ln" id="L169">169</span>        waitFor: advance
-</div><span class="ln" id="L170">170</span>    - Moko.setSkin: MokoCelebrate
-<div class="action" id="takeaway"><a class="say" href="../../talk-lessons/index.html#debugging-regression--takeaway">会話で読む</a><span class="ln" id="L171">171</span>    - Moko.say:
-<span class="ln" id="L172">172</span>        styles: [moko]
-<span class="ln" id="L173">173</span>        anchor: takeaway
-<span class="ln" id="L174">174</span>        text: |-
-<span class="ln" id="L175">175</span>          操作した場所と結果を自分で確かめるね。
-<span class="ln" id="L176">176</span>          再現手順と期待値を確認に残せば、あとで同じ不具合を見つけやすい。
-<span class="ln" id="L177">177</span>        waitFor: advance
-</div><span class="ln" id="L178">178</span>bubbleStyles:
-<span class="ln" id="L179">179</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
-<span class="ln" id="L180">180</span>  pura: { fillColor: '#cfe2ff' }
-<span class="ln" id="L181">181</span>  moko: { fillColor: '#d3f1c8' }
-<span class="ln" id="L182">182</span>textStyles:
-<span class="ln" id="L183">183</span>  # 上部の見出し。単元名と場面名は variables から表示します。
-<span class="ln" id="L184">184</span>  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
-<span class="ln" id="L185">185</span>assets:
-<span class="ln" id="L186">186</span>  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
-<span class="ln" id="L187">187</span>  blocks_regression_t:
-<span class="ln" id="L188">188</span>    kind: image
-<span class="ln" id="L189">189</span>    file: figures/blocks/regression-t.svg
-<span class="ln" id="L190">190</span>    delivery: embedded
-<span class="ln" id="L191">191</span>    loading: eager
-<span class="ln" id="L192">192</span>    retention: story
-<span class="ln" id="L193">193</span>  blocks_regression_check:
-<span class="ln" id="L194">194</span>    kind: image
-<span class="ln" id="L195">195</span>    file: figures/blocks/regression-check.svg
-<span class="ln" id="L196">196</span>    delivery: embedded
-<span class="ln" id="L197">197</span>    loading: eager
-<span class="ln" id="L198">198</span>    retention: story
-<span class="ln" id="L199">199</span>  blocks_regression_b:
-<span class="ln" id="L200">200</span>    kind: image
-<span class="ln" id="L201">201</span>    file: figures/blocks/regression-b.svg
-<span class="ln" id="L202">202</span>    delivery: embedded
-<span class="ln" id="L203">203</span>    loading: eager
-<span class="ln" id="L204">204</span>    retention: story
-<span class="ln" id="L205">205</span>  figure_debugging_regression:
-<span class="ln" id="L206">206</span>    kind: image
-<span class="ln" id="L207">207</span>    file: figures/regression.svg
-<span class="ln" id="L208">208</span>    delivery: embedded
-<span class="ln" id="L209">209</span>    loading: eager
-<span class="ln" id="L210">210</span>    retention: story
-<span class="ln" id="L211">211</span>  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
-<span class="ln" id="L212">212</span>  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
-<span class="ln" id="L213">213</span>  MokoThink: { kind: costume, target: Moko, name: MokoThink }
-<span class="ln" id="L214">214</span>  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
-<span class="ln" id="L215">215</span>  board: { kind: backdrop, name: board }
-<span class="ln" id="L216">216</span>  Heading: { kind: costume, target: Heading, name: Heading }
-<span class="ln" id="L217">217</span>actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
-<span class="ln" id="L218">218</span>cover: { backdrop: board }
-<span class="ln" id="L219">219</span>controls:
-<span class="ln" id="L220">220</span>  keymaps:
-<span class="ln" id="L221">221</span>    tutorial:
-<span class="ln" id="L222">222</span>      ArrowLeft: history.previousAction
-<span class="ln" id="L223">223</span>      ArrowRight: navigation.nextAction
-<span class="ln" id="L224">224</span>      ArrowUp: history.previousScene
-<span class="ln" id="L225">225</span>      ArrowDown: navigation.nextScene
+<span class="ln" id="L137">137</span>        figure:
+<span class="ln" id="L138">138</span>          asset: result_regression_practice_3
+<span class="ln" id="L139">139</span>          alt: &quot;採点係Bの「得点を0ずつ変える」が赤い枠。Tを実行した後、得点は1、確認結果は成功。&quot;
+<span class="ln" id="L140">140</span>          caption: &quot;直した後は、同じTで成功に変わる&quot;
+<span class="ln" id="L141">141</span>        waitFor: advance
+</div><span class="ln" id="L142">142</span>    - goto: more
+<span class="ln" id="L143">143</span><span id="scene-more"></span>  more:
+<span class="ln" id="L144">144</span>    # 4 補足
+<span class="ln" id="L145">145</span>    - stage: board
+<span class="ln" id="L146">146</span>    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+<span class="ln" id="L147">147</span>    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+<span class="ln" id="L148">148</span>    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+<span class="ln" id="L149">149</span>    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: [&quot;\n4 &quot;, { variable: more_title }] }] } } }
+<div class="action" id="question"><a class="say" href="../../talk-lessons/index.html#debugging-regression--question">会話で読む</a><span class="ln" id="L150">150</span>    - Pura.say:
+<span class="ln" id="L151">151</span>        styles: [pura]
+<span class="ln" id="L152">152</span>        anchor: question
+<span class="ln" id="L153">153</span>        text: |-
+<span class="ln" id="L154">154</span>          この場面で試すなら、どちら？
+<span class="ln" id="L155">155</span>          A：修正前は失敗し、修正後は成功
+<span class="ln" id="L156">156</span>          B：結果を見ずに成功と記録する
+<span class="ln" id="L157">157</span>          自分の答えを考えてから、ステージをクリックして説明を読もう。
+<span class="ln" id="L158">158</span>        waitFor: advance
+</div><div class="action" id="explanation"><a class="say" href="../../talk-lessons/index.html#debugging-regression--explanation">会話で読む</a><span class="ln" id="L159">159</span>    - Pura.say:
+<span class="ln" id="L160">160</span>        styles: [pura]
+<span class="ln" id="L161">161</span>        anchor: explanation
+<span class="ln" id="L162">162</span>        text: A。再現手順と期待値を確認に残せば、あとで同じ不具合を見つけやすい。
+<span class="ln" id="L163">163</span>        waitFor: advance
+</div><div class="action" id="caution-0"><a class="say" href="../../talk-lessons/index.html#debugging-regression--caution-0">会話で読む</a><span class="ln" id="L164">164</span>    - Pura.say:
+<span class="ln" id="L165">165</span>        styles: [pura]
+<span class="ln" id="L166">166</span>        anchor: caution-0
+<span class="ln" id="L167">167</span>        text: Tは「一回取ると1点」の一件だけを確認する。全ルールの正しさを保証するわけではない。
+<span class="ln" id="L168">168</span>        waitFor: advance
+</div><div class="action" id="caution-1"><a class="say" href="../../talk-lessons/index.html#debugging-regression--caution-1">会話で読む</a><span class="ln" id="L169">169</span>    - Moko.say:
+<span class="ln" id="L170">170</span>        styles: [moko]
+<span class="ln" id="L171">171</span>        anchor: caution-1
+<span class="ln" id="L172">172</span>        text: 期待値を現在の得点から自動で作ると、同じ誤りを見逃す。仕様から先に1と決める。
+<span class="ln" id="L173">173</span>        waitFor: advance
+</div><span class="ln" id="L174">174</span>    - Moko.setSkin: MokoCelebrate
+<div class="action" id="takeaway"><a class="say" href="../../talk-lessons/index.html#debugging-regression--takeaway">会話で読む</a><span class="ln" id="L175">175</span>    - Moko.say:
+<span class="ln" id="L176">176</span>        styles: [moko]
+<span class="ln" id="L177">177</span>        anchor: takeaway
+<span class="ln" id="L178">178</span>        text: |-
+<span class="ln" id="L179">179</span>          操作した場所と結果を自分で確かめるね。
+<span class="ln" id="L180">180</span>          再現手順と期待値を確認に残せば、あとで同じ不具合を見つけやすい。
+<span class="ln" id="L181">181</span>        waitFor: advance
+</div><span class="ln" id="L182">182</span>bubbleStyles:
+<span class="ln" id="L183">183</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
+<span class="ln" id="L184">184</span>  pura: { fillColor: '#cfe2ff' }
+<span class="ln" id="L185">185</span>  moko: { fillColor: '#d3f1c8' }
+<span class="ln" id="L186">186</span>textStyles:
+<span class="ln" id="L187">187</span>  # 上部の見出し。単元名と場面名は variables から表示します。
+<span class="ln" id="L188">188</span>  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
+<span class="ln" id="L189">189</span>assets:
+<span class="ln" id="L190">190</span>  result_regression_practice_3:
+<span class="ln" id="L191">191</span>    kind: image
+<span class="ln" id="L192">192</span>    file: figures/results/regression-practice-3.svg
+<span class="ln" id="L193">193</span>    delivery: embedded
+<span class="ln" id="L194">194</span>  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+<span class="ln" id="L195">195</span>  blocks_regression_t:
+<span class="ln" id="L196">196</span>    kind: image
+<span class="ln" id="L197">197</span>    file: figures/blocks/regression-t.svg
+<span class="ln" id="L198">198</span>    delivery: embedded
+<span class="ln" id="L199">199</span>    loading: eager
+<span class="ln" id="L200">200</span>    retention: story
+<span class="ln" id="L201">201</span>  blocks_regression_check:
+<span class="ln" id="L202">202</span>    kind: image
+<span class="ln" id="L203">203</span>    file: figures/blocks/regression-check.svg
+<span class="ln" id="L204">204</span>    delivery: embedded
+<span class="ln" id="L205">205</span>    loading: eager
+<span class="ln" id="L206">206</span>    retention: story
+<span class="ln" id="L207">207</span>  blocks_regression_b:
+<span class="ln" id="L208">208</span>    kind: image
+<span class="ln" id="L209">209</span>    file: figures/blocks/regression-b.svg
+<span class="ln" id="L210">210</span>    delivery: embedded
+<span class="ln" id="L211">211</span>    loading: eager
+<span class="ln" id="L212">212</span>    retention: story
+<span class="ln" id="L213">213</span>  figure_debugging_regression:
+<span class="ln" id="L214">214</span>    kind: image
+<span class="ln" id="L215">215</span>    file: figures/regression.svg
+<span class="ln" id="L216">216</span>    delivery: embedded
+<span class="ln" id="L217">217</span>    loading: eager
+<span class="ln" id="L218">218</span>    retention: story
+<span class="ln" id="L219">219</span>  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+<span class="ln" id="L220">220</span>  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+<span class="ln" id="L221">221</span>  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+<span class="ln" id="L222">222</span>  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+<span class="ln" id="L223">223</span>  board: { kind: backdrop, name: board }
+<span class="ln" id="L224">224</span>  Heading: { kind: costume, target: Heading, name: Heading }
+<span class="ln" id="L225">225</span>actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
+<span class="ln" id="L226">226</span>cover: { backdrop: board }
+<span class="ln" id="L227">227</span>controls:
+<span class="ln" id="L228">228</span>  keymaps:
+<span class="ln" id="L229">229</span>    tutorial:
+<span class="ln" id="L230">230</span>      ArrowLeft: history.previousAction
+<span class="ln" id="L231">231</span>      ArrowRight: navigation.nextAction
+<span class="ln" id="L232">232</span>      ArrowUp: history.previousScene
+<span class="ln" id="L233">233</span>      ArrowDown: navigation.nextScene
 </pre><script>const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView({block:"center"});</script></main></html>
