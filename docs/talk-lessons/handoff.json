@@ -180,15 +180,15 @@
             },
             {
               "label": "機能ガイド：検索",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/search/#project-search"
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/search/#project-search"
             },
             {
               "label": "機能ガイド：ブレークポイント",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/blocks/"
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/blocks/"
             },
             {
               "label": "機能ガイド：テスト",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/testing/#workflow"
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/testing/#workflow"
             }
           ]
         },
@@ -347,15 +347,15 @@
             },
             {
               "label": "機能ガイド：検索",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/search/#project-search"
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/search/#project-search"
             },
             {
               "label": "機能ガイド：ブレークポイント",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/blocks/"
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/blocks/"
             },
             {
               "label": "機能ガイド：テスト",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/testing/#workflow"
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/testing/#workflow"
             }
           ]
         }
