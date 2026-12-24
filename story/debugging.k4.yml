@@ -181,6 +181,10 @@ scenes:
         point:
           block: key
         text: 同じDのかたまりをもう一度クリックするね。前の2を引き継がず、また0から2になるかを見る。
+        figure:
+          asset: result_reproduce_practice_1
+          alt: Dを1回実行した後も、もう一度実行した後も、得点は2。
+          caption: 何度実行しても2点（期待は1点）
         waitFor: advance
     - Pura.say:
         styles:
@@ -347,8 +351,8 @@ scenes:
           - の処理は別の役割だよ。
         figure:
           asset: figure_debugging_find
-          alt: 得点を書き換える場所。検索結果の区別：作品検索＝「得点」で探す、読む処理＝表示に使う、書き換える処理＝得点を増やす
-          caption: 得点を書き換える場所
+          alt: 「得点」の検索結果を、読む処理と書き換える処理に分ける。書き換えるのは0にする初期化と、採点係A・Bの＋1。AとBが同じ合図で両方動くことが二重加点の候補。
+          caption: 読む処理と、書き換える処理を分ける
         waitFor: advance
     - Pura.say:
         styles:
@@ -660,6 +664,10 @@ scenes:
           - moko
         anchor: debugging-pause__practice-3
         text: どちらの順で加点されても最終値が2になるか、受信処理A・Bと値を対応させて書くね。
+        figure:
+          asset: result_pause_practice_3
+          alt: 採点係Bの帽子の下に「1秒待つ」が赤い枠で入っている。Dの直後の得点は1、1秒後は2。
+          caption: 採点係Bの前で1秒待つと、1点ずつ増えるのが見える
         waitFor: advance
     - goto: debugging-pause__more
   debugging-pause__more:
@@ -874,6 +882,10 @@ scenes:
         point:
           block: key
         text: 右上の採点係AとDの初期化は変えず、Dのかたまりをクリックするね。得点が1になるか確認する。
+        figure:
+          asset: result_repair_practice_1
+          alt: 採点係Bの「得点を0ずつ変える」が赤い枠。Dを実行した後の得点は1。
+          caption: Bの加点を0にした後は1点
         waitFor: advance
     - Pura.say:
         styles:
@@ -1124,6 +1136,10 @@ scenes:
           - moko
         anchor: debugging-regression__practice-3
         text: 得点の表示だけでなく、確認コードが失敗と成功を区別できたことを記録するね。二回取る場合など、別の約束は別の確認を追加しよう。
+        figure:
+          asset: result_regression_practice_3
+          alt: 採点係Bの「得点を0ずつ変える」が赤い枠。Tを実行した後、得点は1、確認結果は成功。
+          caption: 直した後は、同じTで成功に変わる
         waitFor: advance
     - goto: debugging-regression__more
   debugging-regression__more:
@@ -1336,6 +1352,10 @@ scenes:
           - moko
         anchor: debugging-handoff__practice-1
         text: 「同じメッセージで二つの処理が各1点を足していた。Bの加点を止めた」と変更の理由を書くね。
+        figure:
+          asset: result_handoff_practice_1
+          alt: 採点係Bの「得点を0ずつ変える」が赤い枠。Dの後は得点1、Tの後は確認結果が成功。
+          caption: 記録に書く結果：Dで1点、Tで成功
         waitFor: advance
     - Pura.say:
         styles:
@@ -1440,6 +1460,10 @@ assets:
     kind: costume
     target: Heading
     name: Heading
+  result_reproduce_practice_1:
+    kind: image
+    file: lessons/figures/results/reproduce-practice-1.svg
+    delivery: embedded
   blocks_reproduce_d:
     kind: image
     file: lessons/figures/blocks/reproduce-d.svg
@@ -1476,6 +1500,10 @@ assets:
     delivery: embedded
     loading: eager
     retention: story
+  result_pause_practice_3:
+    kind: image
+    file: lessons/figures/results/pause-practice-3.svg
+    delivery: embedded
   blocks_pause_breakpoint:
     kind: image
     file: lessons/figures/blocks/pause-breakpoint.svg
@@ -1494,6 +1522,10 @@ assets:
     delivery: embedded
     loading: eager
     retention: story
+  result_repair_practice_1:
+    kind: image
+    file: lessons/figures/results/repair-practice-1.svg
+    delivery: embedded
   blocks_repair_b:
     kind: image
     file: lessons/figures/blocks/repair-b.svg
@@ -1512,6 +1544,10 @@ assets:
     delivery: embedded
     loading: eager
     retention: story
+  result_regression_practice_3:
+    kind: image
+    file: lessons/figures/results/regression-practice-3.svg
+    delivery: embedded
   blocks_regression_t:
     kind: image
     file: lessons/figures/blocks/regression-t.svg
@@ -1536,6 +1572,10 @@ assets:
     delivery: embedded
     loading: eager
     retention: story
+  result_handoff_practice_1:
+    kind: image
+    file: lessons/figures/results/handoff-practice-1.svg
+    delivery: embedded
   blocks_handoff_fix:
     kind: image
     file: lessons/figures/blocks/handoff-fix.svg

@@ -116,6 +116,10 @@ scenes:
         anchor: practice-1
         point: {block: key}
         text: 右上の採点係AとDの初期化は変えず、Dのかたまりをクリックするね。得点が1になるか確認する。
+        figure:
+          asset: result_repair_practice_1
+          alt: "採点係Bの「得点を0ずつ変える」が赤い枠。Dを実行した後の得点は1。"
+          caption: "Bの加点を0にした後は1点"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -179,6 +183,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_repair_practice_1:
+    kind: image
+    file: figures/results/repair-practice-1.svg
+    delivery: embedded
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_repair_b:
     kind: image
