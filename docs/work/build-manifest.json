@@ -1,7 +1,7 @@
 {
   "formatVersion": 1,
   "title": "プラとモコのデバッグ・テスト講座",
-  "issue": "kubohiroya/turbowarp-plus-guides-intro#5",
+  "issue": "kubohiroya/turbowarp-plus-guides-editor#5",
   "app": {
     "formatVersion": 1,
     "repository": "kubohiroya/turbowarp-kamishibai-app",
@@ -27,7 +27,7 @@
   "sources": {
     "scripts/build.ts": "92ae4af63b1ffe125769102d963d3d8cec7906764039a995106958503ae815af",
     "scripts/kamishibai-loader.ts": "e4a9618a3547ea9e7807b8c9af78e6a586b10daa2cdf9378d313d67d126845eb",
-    "scripts/build-dsl-lessons.ts": "0c19d8ac562a7944af515cb2b9223ec9d69830e78e164b51ac2a7fb9bd7e25e2",
+    "scripts/build-dsl-lessons.ts": "5849b4ca6fdf36e7e726a2078ef6b3488cd197ad58d8e0c94830248fbff6764f",
     "scripts/lesson-dsl.ts": "eed3485a8c594de0be75649d62546563db78c10e52b952b62d79287d0e87704c",
     "story/course.json": "a2610db558ebe808c113149ff3a57a8904e7e16c909a49b3d9bb421ac2692894",
     "story/lessons/debugging-reproduce.k4.yml": "3e8a4704f6364d083937473363665de62a13bf741c0994ca9f0d204b6d252578",
