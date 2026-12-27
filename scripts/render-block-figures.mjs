@@ -32,10 +32,25 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const specFile = process.env.BLOCK_FIGURE_SPEC ||
     ['story/blocks/block-figures.yml', 'story/lessons/block-figures.yml'].find(file => existsSync(path.join(root, file)));
 const spec = YAML.parse(await readFile(path.join(root, specFile), 'utf8'));
-const outputRoot = path.join(root, path.dirname(specFile), spec.output);
+// --locale=en draws the same figures from the translated projects (story/locales/en).
+const locale = process.argv.find(a => a.startsWith('--locale='))?.slice(9);
+const outputRoot = path.join(root, locale ? `story/locales/${locale}` : path.dirname(specFile), spec.output);
+if (locale) {
+    const read = async file => YAML.parse(await readFile(path.join(root, 'story/locales', locale, file), 'utf8'));
+    const common = (await read('common.yml')).strings;
+    for (const [unit, figures] of Object.entries(spec.figures ?? {})) {
+        const id = path.basename(figures[0].project).replace(/-4\.0\.sb3$/, '');
+        if (!existsSync(path.join(root, 'story/locales', locale, id + '.yml'))) { delete spec.figures[unit]; continue; }
+        const words = new Map([...common, ...(await read(id + '.yml')).strings].map(e => [e.ja, e.en]));
+        // Targets and selector labels are names in the project; other values are not Japanese.
+        const translate = value => typeof value === 'string' ? words.get(value) ?? value : Array.isArray(value) ? value.map(translate) :
+            value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).map(([k, v]) => [k, translate(v)])) : value;
+        spec.figures[unit] = figures.map(f => ({...translate(f), project: f.project.replace(/^docs\//, `docs/${locale}/`)}));
+    }
+}
 const editor = spec.editor || 'https://kubohiroya.github.io/turbowarp-plus-editor/editor.html';
 const pagesOnly = process.argv.includes('--pages');
-const only = new Set(process.argv.slice(2).filter(a => a !== '--pages'));
+const only = new Set(process.argv.slice(2).filter(a => !a.startsWith('--')));
 
 /** Extensions come from jsDelivr. Where it is unreachable, read the same npm package. */
 const packages = path.join(tmpdir(), 'block-figure-npm');
@@ -69,7 +84,7 @@ try {
                     headers: {'access-control-allow-origin': '*', 'content-type': 'text/javascript'}});
             });
             const url = new URL(editor);
-            url.searchParams.set('locale', 'ja'); url.searchParams.set('project_url', 'https://block-figure.invalid/project.sb3');
+            url.searchParams.set('locale', locale ?? 'ja'); url.searchParams.set('project_url', 'https://block-figure.invalid/project.sb3');
             await page.goto(url.href, {waitUntil: 'domcontentloaded'});
             await page.waitForFunction(() => window.vm?.editingTarget && document.querySelector(
                 '.injectionDiv > svg.blocklySvg .blocklyBlockCanvas > .blocklyDraggable'), null, {timeout: 180000});

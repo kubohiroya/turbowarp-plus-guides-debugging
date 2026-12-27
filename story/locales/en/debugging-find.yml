@@ -1,0 +1,126 @@
+# debugging-find の英訳。lines は台本の anchor、ja は原文です。
+# 原文を直したら、訳を見直してから ja も同じ文に直します（それまでビルドが止まります）。
+strings:
+  - {ja: デバッグ・テスト：得点を書き換える場所, en: "Debugging and testing: Where the score changes"}
+  - {ja: 講座：得点を書き換える場所, en: "Lesson: Where the score changes"}
+  - ja: 得点を読む処理と書き換える処理を区別し、同じメッセージから始まる加点を探せます。
+    en: Tell scripts that read the score from scripts that change it, and find every place that adds points for the same message.
+  - {ja: やりたいことを考えるモコ, en: Moko thinking about what to do}
+  - {ja: 確認するポイントを整理したモコ, en: Moko with the points to check worked out}
+  - ja: 作品全体検索をクリックしよう。「得点」が使われている場所を調べられます。
+    en: Click the project search box. It shows you where "score" is used.
+lines:
+  want:
+    ja: 得点が2になる原因を、表示しているブロックだけ見て探していた。掲示板だけ見て、誰が書いたか探してたみたい。
+    en: I was trying to find out why the score becomes 2 by looking only at the block that shows it. That's like staring at a notice board to work out who wrote the notice.
+  clarify:
+    ja: 必要なのは得点を表示する場所より、得点を書き換える場所を探すことかな？
+    en: So what you need to find isn't where the score is shown, but where it gets changed?
+  answer:
+    ja: うん。誰が何回足しているのかを知りたい。
+    en: Yes. I want to know who is adding to it, and how many times.
+  capability:
+    ja: 得点を読む処理と書き換える処理を区別し、同じメッセージから始まる加点を探せます。
+    en: You can tell scripts that read the score from scripts that change it, and find every place that adds points for the same message.
+  feature-0:
+    ja: 得点のブロックが多いから、全部に「容疑者」と書こう。
+    en: There are so many score blocks. I'll label every one of them "suspect".
+  feature-1:
+    ja: 今回は得点が多くなるので、まず「得点を変える」処理から探す。値を表示するだけの処理は別の役割だよ。
+    en:
+      - "This time the score is too high, so first look for scripts that "
+      - span: {text: "change the score", style: keyword}
+      - ". Scripts that "
+      - span: {text: "only show the value", style: keyword}
+      - " have a different job."
+    figure:
+      alt:
+        ja: 「得点」の検索結果を、読む処理と書き換える処理に分ける。書き換えるのは0にする初期化と、採点係A・Bの＋1。AとBが同じ合図で両方動くことが二重加点の候補。
+        en: Search results for "score" split into reading and changing. The changes are the reset to 0 and the +1 in Scorers A and B. A and B both run on the same message, so they are the suspects for the double points.
+      caption:
+        ja: 読む処理と、書き換える処理を分ける
+        en: Separate reading from changing
+  feature-2:
+    ja: 検索結果から講座用スプライトの右上と右下の受信処理を開こう。採点係A・Bの両方が同じ「星を取った」を受け取り、得点に1を足す。
+    en: From the search results, open the receiving scripts at the upper right and lower right of the lesson sprite. Scorers A and B both receive the same "star collected" message, and each adds 1 to the score.
+  how:
+    ja: 「得点を書き換える場所」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+    en: I want to find where the score changes for myself. What do I use, and what should I check?
+  prepare:
+    ja: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。
+    en: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. Here, one sprite holds two receiving scripts, Scorers A and B, which reproduce the bug. Click the D and T scripts in the code area to try them.
+  practice-0:
+    ja: エディタ上部の検索欄に「得点」を入力し、講座用スプライトにある使用箇所を探そう。
+    en: Type "score" in the search box at the top of the editor, and find where the lesson sprite uses it.
+  practice-1:
+    ja: 検索結果から「得点を1ずつ変える」を開くね。右上の受信スクリプトが採点係A、右下が採点係Bだよ。
+    en: I'll open "change score by 1" from the search results. The receiving script at the upper right is Scorer A, and the one at the lower right is Scorer B.
+    figure:
+      alt:
+        ja: 「星を取ったを受け取ったとき」の台本が二つ並んでいます。上が採点係A、下が採点係Bで、どちらの「得点を1ずつ変える」も赤い枠で囲まれています。
+        en: Two "when I receive star collected" scripts. Scorer A is above and Scorer B is below. "change score by 1" is outlined in red in both.
+      caption:
+        ja: 採点係A（上）と採点係B（下）の「得点を1ずつ変える」（赤い枠）
+        en: '"change score by 1" in Scorer A (top) and Scorer B (bottom), outlined in red'
+  practice-2:
+    ja: 二つの帽子にあるメッセージ名を見比べよう。同じ「星を取った（講座…）」から、それぞれ1点を加えている。
+    en: Compare the message names in the two hat blocks. Both start from the same "star collected" message, and each adds 1 point.
+    figure:
+      alt:
+        ja: 採点係Aと採点係Bの台本が上下に並んでいます。どちらの帽子ブロックも同じ「星を取った」を選んでいて、二つの帽子が赤い枠で囲まれています。
+        en: The scripts of Scorer A and Scorer B, one above the other. Both hat blocks have the same "star collected" message selected, and both are outlined in red.
+      caption:
+        ja: 二つの帽子はどちらも「星を取ったを受け取ったとき」（赤い枠）
+        en: Both hats are "when I receive star collected" (outlined in red)
+  practice-3:
+    ja: 「得点を0にする」初期化と、「得点と言う」読み取りは役割が違うね。二重加点の候補を、二つの変更ブロックに絞ろう。
+    en: '"set score to 0" resets the score and "say score" only reads it, so they have different jobs. That narrows the suspects for the double points to the two change blocks.'
+    figure:
+      alt:
+        ja: 上はDキーの台本で、「得点を0にする」と「得点と言う」は枠なしです。下の二つの受信スクリプトにある「得点を1ずつ変える」だけが赤い枠で囲まれています。
+        en: The D key script is at the top, with no outline on "set score to 0" or "say score". Only "change score by 1" in the two receiving scripts below is outlined in red.
+      caption:
+        ja: 二重加点の候補は二つの「得点を1ずつ変える」（赤い枠）。Dの「得点を0にする」「得点と言う」は別の役割
+        en: 'The suspects are the two "change score by 1" blocks (outlined in red). "set score to 0" and "say score" under D have other jobs'
+  question:
+    ja: |-
+      この場面で試すなら、どちら？
+      A：変数を表示するブロックだけ調べる
+      B：値を更新するブロックを探す
+      自分の答えを考えてから、ステージをクリックして説明を読もう。
+    en: |-
+      Which would you try here?
+      A: Check only the blocks that show the variable
+      B: Look for the blocks that update the value
+      Decide on your answer, then click the stage to read the explanation.
+  explanation:
+    ja: B。値の読み取りと書き換えを区別すれば、見るべきスクリプトを絞れる。
+    en: B. Telling reads from changes narrows down which scripts you need to look at.
+  caution-0:
+    ja: 検索結果の数だけでは実行回数は分からない。帽子の条件と前後の流れを読む。
+    en: The number of search results doesn't tell you how many times something runs. Read the hat's condition and the blocks before and after.
+  caution-1:
+    ja: この教材では採点係A・Bは一つのスプライト内の二つの処理。別スプライトを探す必要はない。
+    en: In this lesson, Scorers A and B are two scripts in one sprite. You don't need to look in other sprites.
+  takeaway:
+    ja: |-
+      操作した場所と結果を自分で確かめるね。
+      値の読み取りと書き換えを区別すれば、見るべきスクリプトを絞れる。
+    en: |-
+      I'll check for myself what I used and what happened.
+      Telling reads from changes narrows down which scripts to look at.
+# 図の中の文字。ブロック図は npm run figures:blocks -- --locale=en find で描きます。
+figures:
+  figures/find.svg:
+    - {ja: 読む処理と、書き換える処理を分ける, en: Separate reading from changing}
+    - {ja: 「得点」で検索, en: 'Search "score"'}
+    - {ja: 読む, en: Read}
+    - {ja: 得点 と言う, en: say score}
+    - {ja: 書き換える, en: Change}
+    - {ja: 0にする, en: Set to 0}
+    - {ja: 初期化, en: (reset)}
+    - {ja: 採点係A, en: Scorer A}
+    - {ja: 採点係B, en: Scorer B}
+    - {ja: ＋1, en: "+1"}
+    - {ja: 同じ合図で両方が動く, en: One message runs both}
+    - {ja: 得点が多いので、足す処理の二つを先に調べる, en: "The score is too high: check the two that add first"}

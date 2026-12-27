@@ -70,6 +70,17 @@ npm run check:dsl
 
 生成・検査の正本は [Git講座](https://github.com/kubohiroya/turbowarp-plus-guides-git) です。版は `glossary.lock.json` に固定しています。更新時のみ、レビュー済みの版を隣にチェックアウトし、`node scripts/sync-glossary.mjs ../turbowarp-plus-guides-git` で取り込み、再生成・検査します。
 
+## 英語版
+
+英語版は日本語の台本から生成します。場面、ブロック、配置、案内先は日本語版と共通で、訳文だけを `story/locales/en/` に置きます。今は `debugging-find` を翻訳済みです。
+
+- `common.yml`：全単元に共通する語（話者、見出し、変数名、メッセージ名など）
+- `<単元ID>.yml`：セリフ（`anchor` ごと）、図の説明、図の中の文字
+- `course.yml`：講座の目次と用語索引
+- `figures/blocks/`：英語のブロック図。`npm run figures:blocks -- --locale=en <単元>` で描きます。初めて描く単元では、先に `node scripts/build-dsl-lessons.ts --locale=en --draft` で仮のSB3を作ります
+
+`npm run build` で `docs/en/` に目次、用語索引、SB3を作ります。訳文には元の日本語（`ja`）も書きます。原文を直すと、訳を見直して `ja` をそろえるまでビルドが止まります。訳の不足、余った訳、残った日本語でも止まります。
+
 ## 講座テンプレート
 
 単元の読込、素材・ページ生成、アプリの準備と上位目次などに [turbowarp-plus-guides-template](https://www.npmjs.com/package/@kubohiroya/turbowarp-plus-guides-template/v/0.3.1) を使用します。講座固有の教材・演習はこのリポジトリで管理します。テンプレートの更新時は package.json と lockfile の固定先を合わせ、再ビルドして作品とページの差分を確認してください。

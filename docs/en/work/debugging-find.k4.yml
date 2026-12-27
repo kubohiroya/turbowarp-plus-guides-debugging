@@ -1,0 +1,361 @@
+# Debugging and testing: Where the score changes
+# Generated from the Japanese source story/lessons/debugging-find.k4.yml and story/locales/en/debugging-find.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: "Debugging and testing: Where the score changes"
+  summary: Tell scripts that read the score from scripts that change it, and find every place that adds points for the same message.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Try it
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: I was trying to find out why the score becomes 2 by looking only at the block that shows it. That's like staring at a notice board to work out who wrote the notice.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: So what you need to find isn't where the score is shown, but where it gets changed?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: Yes. I want to know who is adding to it, and how many times.
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text: You can tell scripts that read the score from scripts that change it, and find every place that adds points for the same message.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: feature-0
+        text: There are so many score blocks. I'll label every one of them "suspect".
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-1
+        text:
+          - "This time the score is too high, so first look for scripts that "
+          - span:
+              text: change the score
+              style: keyword
+          - ". Scripts that "
+          - span:
+              text: only show the value
+              style: keyword
+          - " have a different job."
+        figure:
+          asset: figure_debugging_find
+          alt: Search results for "score" split into reading and changing. The changes are the reset to 0 and the +1 in Scorers A and B. A and B both run on the same message, so they are the suspects for the double points.
+          caption: Separate reading from changing
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-2
+        text: From the search results, open the receiving scripts at the upper right and lower right of the lesson sprite. Scorers A and B both receive the same "star collected" message, and each adds 1 to the score.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: I want to find where the score changes for myself. What do I use, and what should I check?
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point: code.workspace
+        text: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. Here, one sprite holds two receiving scripts, Scorers A and B, which reproduce the bug. Click the D and T scripts in the code area to try them.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-0
+        point: project.search
+        text: Type "score" in the search box at the top of the editor, and find where the lesson sprite uses it.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-1
+        point:
+          block: addA
+        text: I'll open "change score by 1" from the search results. The receiving script at the upper right is Scorer A, and the one at the lower right is Scorer B.
+        figure:
+          asset: blocks_find_change
+          alt: Two "when I receive star collected" scripts. Scorer A is above and Scorer B is below. "change score by 1" is outlined in red in both.
+          caption: '"change score by 1" in Scorer A (top) and Scorer B (bottom), outlined in red'
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-2
+        text: Compare the message names in the two hat blocks. Both start from the same "star collected" message, and each adds 1 point.
+        figure:
+          asset: blocks_find_hats
+          alt: The scripts of Scorer A and Scorer B, one above the other. Both hat blocks have the same "star collected" message selected, and both are outlined in red.
+          caption: Both hats are "when I receive star collected" (outlined in red)
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-3
+        text: '"set score to 0" resets the score and "say score" only reads it, so they have different jobs. That narrows the suspects for the double points to the two change blocks.'
+        figure:
+          asset: blocks_find_candidates
+          alt: The D key script is at the top, with no outline on "set score to 0" or "say score". Only "change score by 1" in the two receiving scripts below is outlined in red.
+          caption: The suspects are the two "change score by 1" blocks (outlined in red). "set score to 0" and "say score" under D have other jobs
+        waitFor: advance
+    - broadcastMessageAndWait: check lesson action
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: question
+        text: |-
+          Which would you try here?
+          A: Check only the blocks that show the variable
+          B: Look for the blocks that update the value
+          Decide on your answer, then click the stage to read the explanation.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: explanation
+        text: B. Telling reads from changes narrows down which scripts you need to look at.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: caution-0
+        text: The number of search results doesn't tell you how many times something runs. Read the hat's condition and the blocks before and after.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: caution-1
+        text: In this lesson, Scorers A and B are two scripts in one sprite. You don't need to look in other sprites.
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: takeaway
+        text: |-
+          I'll check for myself what I used and what happened.
+          Telling reads from changes narrows down which scripts to look at.
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  blocks_find_change:
+    kind: image
+    file: figures/blocks/find-change.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_find_hats:
+    kind: image
+    file: figures/blocks/find-hats.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_find_candidates:
+    kind: image
+    file: figures/blocks/find-candidates.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_debugging_find:
+    kind: image
+    file: figures/find.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene
