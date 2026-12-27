@@ -1,0 +1,344 @@
+# Debugging and testing: Write down why you fixed it
+# Generated from the Japanese source story/lessons/debugging-handoff.k4.yml and story/locales/en/debugging-handoff.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: "Debugging and testing: Write down why you fixed it"
+  summary: Hand your work on with separate notes on what you fixed, what you checked, and what still needs checking.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Try it
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: I just told someone "it's fixed", and they didn't know what to check. On its own, "it's fixed" is about as convincing as me saying "I tidied up".
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: So you want a record that lets the other person do the same things and check the result again?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: Yes. I want to tell them what I changed, what D and T gave, and what I haven't tried yet.
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text: You can hand your work on with separate notes on what you fixed, what you checked, and what still needs checking.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: feature-0
+        text: My note will say, "I've been working hard since this morning."
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-1
+        text:
+          - 'Write something the reader can check. For example: "Two receiving scripts were adding points; now only one does. Check the results with D and T." '
+          - span:
+              text: Keep the change and the checks separate
+              style: keyword
+          - .
+        figure:
+          asset: figure_debugging_handoff
+          alt: "Write down why you fixed it. How to write up an investigation. Reproduce: collect one star with the D key. Fix: remove the double add. Check: D gives 1 point and T shows pass."
+          caption: Write down why you fixed it
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-2
+        text: If you need to, also try collecting a different star, or what happens after a reset. With the test feature of the extension, you can write the same promise as a test that runs on its own.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: I want to try "Write down why you fixed it" for myself. What do I use, and what should I check?
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point: code.workspace
+        text: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. Here, one sprite holds two receiving scripts, Scorers A and B, which reproduce the bug. Click the D and T scripts in the code area to try them.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-0
+        point:
+          block: addB
+          input: VALUE
+        text: In this unit too, change the 1 in the buggy Scorer B to 0, and check that D gives 1 point and T passes.
+        figure:
+          asset: blocks_handoff_fix
+          alt: Scorer B's receiving script is at the top, with "change score by 1" outlined in red. Below are the D key and T key scripts, with both hats outlined in red.
+          caption: Fix where Scorer B adds points, then check with the D and T scripts (all outlined in red)
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-1
+        text: "I'll write the reason for the change: \"Two scripts were each adding 1 point for the same message. I stopped B from adding points.\""
+        figure:
+          asset: result_handoff_practice_1
+          alt: '"change score by 0" in Scorer B is outlined in red. After D the score is 1, and after T the check result is pass.'
+          caption: "Results to put in the record: D gives 1 point and T passes"
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-2
+        text: "Under what you checked, write: starting value 0, one star collected, expected 1, D gave 1, T passed."
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-3
+        text: If I haven't tried collecting stars in a row or the other scoring rules, I'll list them as not checked yet. If we use Git, we'll review the diff together with this record.
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: question
+        text: |-
+          Which would you try here?
+          A: Just write that it's fixed for now
+          B: Write that D gives 1 point and T passes
+          Decide on your answer, then click the stage to read the explanation.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: explanation
+        text: B. When people know what you tried, the next person can repeat the same checks.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: caution-0
+        text: Don't write that a check passed if you didn't run it. Reading this conversation to the end isn't the same as completing the task.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: caution-1
+        text: Even if I ask an AI for help with the fix, I'll check the files it affects, the expected value, the diff and the results of running it again for myself before I hand it on.
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: takeaway
+        text: |-
+          I'll check for myself what I used and what happened.
+          When people know what I tried, the next person can repeat the same checks.
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_handoff_practice_1:
+    kind: image
+    file: figures/results/handoff-practice-1.svg
+    delivery: embedded
+  blocks_handoff_fix:
+    kind: image
+    file: figures/blocks/handoff-fix.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_debugging_handoff:
+    kind: image
+    file: figures/handoff.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

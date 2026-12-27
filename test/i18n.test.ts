@@ -7,33 +7,33 @@ import path from 'node:path';
 import YAML from 'yaml';
 import {strFromU8, unzipSync} from 'fflate';
 import {readCourse} from '../scripts/lesson-dsl.ts';
-import {Catalog, hasJapanese, locales, localizeDocument, localizeSprite, localizeSvg} from '../scripts/i18n.ts';
+import {Catalog, hasJapanese, locales, localizeDocument, localizeSprite, localizeSvg, readUnit} from '../scripts/i18n.ts';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const {lessons} = await readCourse(root);
+const {course, lessons} = await readCourse(root);
 const project = async (file: string) => {
     const files = unzipSync(await readFile(path.join(root, file)));
     return {files, json: JSON.parse(strFromU8(files['project.json']!))};
 };
 const load = async (locale: string, id: string) => {
-    const read = async (file: string) => YAML.parse(await readFile(path.join(root, 'story/locales', locale, file), 'utf8'));
-    const common = await read('common.yml'), wording = await read(id + '.yml');
-    return {wording, catalog: new Catalog(id, common.strings, wording.strings)};
+    const wording = await readUnit(path.join(root, 'story/locales', locale), id);
+    return {wording, catalog: new Catalog(id, wording.common, wording.strings)};
 };
 
 for (const locale of locales) {
     const ids = (await readdir(path.join(root, 'story/locales', locale))).filter(f => f.startsWith('debugging-')).map(f => f.slice(0, -4));
     test(`${locale}: translated projects keep the Japanese block structure and have no Japanese left`, async () => {
         assert.ok(ids.length);
-        for (const id of ids) {
+        // The whole-course project exists once every unit is translated.
+        for (const id of ids.length === lessons.length ? [...ids, course.legacyName] : ids) {
             const ja = await project(`docs/work/${id}-4.0.sb3`), en = await project(`docs/${locale}/work/${id}-4.0.sb3`);
             const shape = (p: any) => p.targets.map((t: any) => ({blocks: Object.fromEntries(Object.entries(t.blocks).map(([key, b]: [string, any]) =>
                 [key, {opcode: b.opcode, next: b.next, parent: b.parent, x: b.x, y: b.y, inputs: Object.keys(b.inputs), fields: Object.keys(b.fields)}])),
                 variables: Object.keys(t.variables), broadcasts: Object.keys(t.broadcasts), x: t.x, y: t.y, layer: t.layerOrder}));
             assert.deepEqual(shape(en.json), shape(ja.json), id);
-            const practice = en.json.targets.find((t: any) => t.name.startsWith('Lesson: '));
-            assert.ok(practice, id);
-            const ids = new Set([...Object.keys(practice.variables), ...Object.keys(practice.broadcasts)]);
+            const practice = en.json.targets.filter((t: any) => t.name.startsWith('Lesson: '));
+            assert.equal(practice.length, id === course.legacyName ? lessons.length : 1, id);
+            const ids = new Set(practice.flatMap((t: any) => [...Object.keys(t.variables), ...Object.keys(t.broadcasts)]));
             const strings = (v: any): string[] => typeof v === 'string' ? [v] : v && typeof v === 'object' ? Object.values(v).flatMap(strings) : [];
             assert.deepEqual(strings(practice).filter(s => hasJapanese(s) && !ids.has(s)), [], id);
             const component = en.json.extensionStorage.kubohiroyakamishibai4.components.kubohiroyakamishibairuntime4;

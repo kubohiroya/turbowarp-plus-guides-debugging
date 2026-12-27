@@ -5,8 +5,6 @@ strings:
   - {ja: 講座：得点を書き換える場所, en: "Lesson: Where the score changes"}
   - ja: 得点を読む処理と書き換える処理を区別し、同じメッセージから始まる加点を探せます。
     en: Tell scripts that read the score from scripts that change it, and find every place that adds points for the same message.
-  - {ja: やりたいことを考えるモコ, en: Moko thinking about what to do}
-  - {ja: 確認するポイントを整理したモコ, en: Moko with the points to check worked out}
   - ja: 作品全体検索をクリックしよう。「得点」が使われている場所を調べられます。
     en: Click the project search box. It shows you where "score" is used.
 lines:
@@ -46,9 +44,6 @@ lines:
   how:
     ja: 「得点を書き換える場所」を自分でも試したいな。どこを操作して、何を確かめればいいの？
     en: I want to find where the score changes for myself. What do I use, and what should I check?
-  prepare:
-    ja: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。
-    en: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. Here, one sprite holds two receiving scripts, Scorers A and B, which reproduce the bug. Click the D and T scripts in the code area to try them.
   practice-0:
     ja: エディタ上部の検索欄に「得点」を入力し、講座用スプライトにある使用箇所を探そう。
     en: Type "score" in the search box at the top of the editor, and find where the lesson sprite uses it.

@@ -1,0 +1,355 @@
+# Debugging and testing: Pause and follow the path
+# Generated from the Japanese source story/lessons/debugging-pause.k4.yml and story/locales/en/debugging-pause.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: "Debugging and testing: Pause and follow the path"
+  summary: Choose where to pause, and watch which blocks ran and how the variables changed.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Try it
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: I don't want to just imagine that both scripts added points. When I say it "probably ran", that's about as reliable as when I say I "probably did my homework".
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: So you want to choose where to pause, and watch the score go from 0 to 1 and then to 2?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: Yes. I want to record which block ran and what the value was at that point.
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text: You can choose where to pause, and watch which blocks ran and how the variables changed.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: feature-0
+        text: Pura, did the blocks confess when you got out the magnifying glass?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-1
+        text:
+          - "Let's pause just before a block runs. Turn on the debugger, then right-click a command block that adds points and set a "
+          - span:
+              text: breakpoint
+              style: keyword
+          - .
+        figure:
+          asset: figure_debugging_pause
+          alt: "Pause and follow the path. Follow the scripts that ran. D key: reproduces collecting one star. First add: score goes from 0 to 1. Second add: score goes from 1 to 2."
+          caption: Pause and follow the path
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-2
+        text: Press D. When it pauses, read the thread and the score. Resume, and check whether the other scoring script runs too. You don't need to assume which one goes first.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: I want to try "Pause and follow the path" for myself. What do I use, and what should I check?
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point: code.workspace
+        text: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. Here, one sprite holds two receiving scripts, Scorers A and B, which reproduce the bug. Click the D and T scripts in the code area to try them.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-0
+        point:
+          block: key
+        text: First check that D gives 2 points. Then open the debugger and show the scripts in the lesson sprite that add points.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-1
+        text: When the debugger is on, I'll open the menu of the command block that adds points and choose to set a breakpoint. When I run D, it pauses just before that block, so I can read the score.
+        figure:
+          asset: blocks_pause_breakpoint
+          alt: The receiving scripts of Scorer A (top) and Scorer B (bottom). "change score by 1", where you set a breakpoint from the menu, is outlined in red in both.
+          caption: 'Where to set breakpoints: "change score by 1" in Scorers A and B, outlined in red'
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-2
+        point:
+          block: addB
+        text: If you can't use the pause feature, put a temporary "wait 1 seconds" before the block that adds points in Scorer B, and watch the score go from 1 to 2. When you've finished investigating, take out the wait, and remove any breakpoints you set from the same menu.
+        figure:
+          asset: blocks_pause_wait
+          alt: Scorer B's script. "change score by 1" under "when I receive star collected" is outlined in red. "wait 1 seconds" goes between the hat and this block.
+          caption: Where Scorer B adds points, outlined in red. Put a temporary "wait 1 seconds" before it
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-3
+        text: I'll write down the value next to each receiving script, A and B, and check that the final value is 2 whichever one adds first.
+        figure:
+          asset: result_pause_practice_3
+          alt: "\"wait 1 seconds\" is outlined in red under Scorer B's hat. The score is 1 right after D, and 2 one second later."
+          caption: With a 1-second wait before Scorer B adds, you can see the score go up one point at a time
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: question
+        text: |-
+          Which would you try here?
+          A: Pause before the scoring scripts
+          B: Only compare how the stage looks
+          Decide on your answer, then click the stage to read the explanation.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: explanation
+        text: A. Check a suspected cause against the blocks that ran and how the values changed, and only then fix it.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: caution-0
+        text: With concurrency, the order isn't always fixed. Don't assume that "A always goes first". Look at which script changed what.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: caution-1
+        text: Temporary waits and pauses are for investigating. They don't fix the bug. I'll put everything back as it was and then check again.
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: takeaway
+        text: |-
+          I'll check for myself what I used and what happened.
+          I'll check a suspected cause against the blocks that ran and how the values changed before I fix it.
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_pause_practice_3:
+    kind: image
+    file: figures/results/pause-practice-3.svg
+    delivery: embedded
+  blocks_pause_breakpoint:
+    kind: image
+    file: figures/blocks/pause-breakpoint.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_pause_wait:
+    kind: image
+    file: figures/blocks/pause-wait.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_debugging_pause:
+    kind: image
+    file: figures/pause.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

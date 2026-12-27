@@ -106,18 +106,29 @@ export function localizeSvg(svg: string, entries: Array<{ja: string; en: string}
     return result;
 }
 
+export async function localizeCourse(root: string, locale: string, course: any) {
+    const words = YAML.parse(await readFile(path.join(root, 'story/locales', locale, 'course.yml'), 'utf8'), {uniqueKeys: true});
+    return {title: current(`${locale}: title`, words.title, course.title) as string,
+        summary: current(`${locale}: summary`, words.summary, course.summary) as string};
+}
+
+/** One unit's wording together with the strings and lines every unit shares. */
+export async function readUnit(folder: string, id: string) {
+    const read = async (file: string) => YAML.parse(await readFile(path.join(folder, file), 'utf8'), {uniqueKeys: true});
+    const [common, wording] = await Promise.all([read('common.yml'), read(id + '.yml')]);
+    return {...wording, common: common.strings, lines: {...common.lines, ...wording.lines}};
+}
+
 /** Load the translated units and lay out their sources and figures under .tmp for the App builder. */
 export async function readLocale(root: string, locale: string, lessons: any[], {draft = false} = {}) {
     const folder = path.join(root, 'story/locales', locale), storyRoot = path.join(root, '.tmp/locales', locale);
-    const read = async (file: string) => YAML.parse(await readFile(path.join(folder, file), 'utf8'), {uniqueKeys: true});
-    const common = await read('common.yml');
     const files = (await readdir(folder)).filter(file => file.endsWith('.yml') && !['common.yml', 'course.yml'].includes(file));
     assert.deepEqual(files.filter(file => !lessons.some(l => l.entry.id + '.yml' === file)), [], `${locale}: unknown units`);
     await rm(storyRoot, {recursive: true, force: true});
     const translated = [];
     for (const lesson of lessons.filter(l => files.includes(l.entry.id + '.yml'))) {
-        const id = lesson.entry.id, wording = await read(id + '.yml');
-        const catalog = new Catalog(`${locale}/${id}`, common.strings, wording.strings);
+        const id = lesson.entry.id, wording = await readUnit(folder, id);
+        const catalog = new Catalog(`${locale}/${id}`, wording.common, wording.strings);
         const document = localizeDocument(lesson.document, wording, catalog, id);
         const presentation = localizePresentation(lesson.presentation, catalog);
         const base = path.join(storyRoot, path.dirname(lesson.entry.source)), drawn = new Set<string>();

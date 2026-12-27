@@ -1,0 +1,356 @@
+# Debugging and testing: Fix just one place
+# Generated from the Japanese source story/lessons/debugging-repair.k4.yml and story/locales/en/debugging-repair.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: "Debugging and testing: Fix just one place"
+  summary: Change just one suspected cause, then follow the same steps to see whether the result changes.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Try it
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: I want to make one small change to see whether stopping one of the two adds brings the score to 1. If I fixed everything at once, I couldn't tell which change worked.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: So you'll change only the points Scorer B adds, and leave the reset and Scorer A as they are?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: Yes. I want to change B's 1 to 0 and compare before and after.
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text: You can change just one suspected cause, then follow the same steps to see whether the result changes.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: feature-0
+        text: I changed A and B, and the color of the score while I was at it.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-1
+        text:
+          - "While you're checking the cause, "
+          - span:
+              text: take away only one of the two adds
+              style: keyword
+          - . In this practice, setting B's points to 0 leaves just one difference.
+        figure:
+          asset: figure_debugging_repair
+          alt: "Fix just one place. Change a single place. Before: +1 and +1. Fix: Scorer B's value goes from 1 to 0. Check with the same steps: +1 with the D key."
+          caption: Fix just one place
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-2
+        text: Follow the same steps again with D. If you get 1 point, your suspicion was right. In a real project, tidy up so that only one script is in charge of scoring.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: I want to try "Fix just one place" for myself. What do I use, and what should I check?
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point: code.workspace
+        text: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. Here, one sprite holds two receiving scripts, Scorers A and B, which reproduce the bug. Click the D and T scripts in the code area to try them.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-0
+        point:
+          block: addB
+          input: VALUE
+        text: In Scorer B at the lower right, change only the 1 in "change score by 1" to 0.
+        figure:
+          asset: blocks_repair_b
+          alt: The receiving scripts of Scorer A (top) and Scorer B (bottom). Only "change score by 1" in Scorer B is outlined in red. Scorer A stays as it is.
+          caption: Change only the 1 in "change score by 1" in Scorer B (bottom), outlined in red
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-1
+        point:
+          block: key
+        text: I'll leave Scorer A at the upper right and the reset under D as they are, and click the D script. Then I'll check that the score is 1.
+        figure:
+          asset: result_repair_practice_1
+          alt: '"change score by 0" in Scorer B is outlined in red. The score after running D is 1.'
+          caption: 1 point after setting B's points to 0
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-2
+        text: Run D again and make sure it gives 1 every time. When you run T too, "check result" becomes pass.
+        figure:
+          asset: blocks_repair_run
+          alt: The D key script is at the top and the T key check script is below. The hats of these two scripts, which you click to run, are outlined in red.
+          caption: The D and T scripts to click and check (hats outlined in red)
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-3
+        text: When I fix a real project, I'll first read both scripts to see whether they do any other jobs. Then I'll put just one of them in charge of adding points.
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: question
+        text: |-
+          Which would you try here?
+          A: Delete both adds at once
+          B: Adjust just one of the adds
+          Decide on your answer, then click the stage to read the explanation.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: explanation
+        text: B. If you change just one place, you can link the difference in the result to that change.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: caution-0
+        text: Setting B to 0 is practice for narrowing down the cause. Don't automatically delete effects or notifications that go with it.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: caution-1
+        text: This unit starts from the original code with the bug. I won't assume that my edits from the last unit carried over. I'll check the starting values.
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: takeaway
+        text: |-
+          I'll check for myself what I used and what happened.
+          If I change just one place, I can link the difference in the result to that change.
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_repair_practice_1:
+    kind: image
+    file: figures/results/repair-practice-1.svg
+    delivery: embedded
+  blocks_repair_b:
+    kind: image
+    file: figures/blocks/repair-b.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_repair_run:
+    kind: image
+    file: figures/blocks/repair-run.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_debugging_repair:
+    kind: image
+    file: figures/repair.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

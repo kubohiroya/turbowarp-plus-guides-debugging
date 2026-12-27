@@ -15,12 +15,20 @@ import {render} from './block-svg.mjs';
 import {stageSvg,text,esc} from './stage-svg.mjs';
 const {chromium}=await import('playwright').catch(()=>createRequire(import.meta.url)('playwright'));
 const editor=process.env.PLUS_EDITOR_URL||'https://kubohiroya.github.io/turbowarp-plus-editor/editor.html';
-const only=new Set(process.argv.slice(2)),round=n=>Math.round(n*10)/10;
+const only=new Set(process.argv.slice(2).filter(a=>!a.startsWith('--'))),round=n=>Math.round(n*10)/10;
 const course=JSON.parse(await fs.readFile('story/course.json','utf8'));
+// --locale=en は、訳した作品（docs/en/work）を動かして story/locales/en に図だけを書く。台本は変えない。
+const locale=process.argv.find(a=>a.startsWith('--locale='))?.slice(9),work=locale?`docs/${locale}/work`:'docs/work';
+async function localized(id,anchor,f){
+ const {readUnit,Catalog}=await import('./i18n.ts'),w=await readUnit(`story/locales/${locale}`,id);
+ const c=new Catalog(id,w.common,w.resultLabels),say=v=>typeof v==='string'?c.text(v):v,{alt,caption}=w.lines[anchor].figure;
+ return {...f,alt:alt.en,caption:caption.en,show:f.show.map(say),expect:Object.fromEntries(Object.entries(f.expect).map(([k,v])=>[say(k),say(v)])),
+  do:f.do.map(([op,a])=>[op,op==='snap'?say(a):a])};
+}
 
 /** 会話用の作品から、練習用スプライトと必要な変数だけを取り出す。 */
 async function practice(id){
- const files=unzipSync(await fs.readFile(`docs/work/${id}-4.0.sb3`)),project=JSON.parse(strFromU8(files['project.json']));
+ const files=unzipSync(await fs.readFile(`${work}/${id}-4.0.sb3`)),project=JSON.parse(strFromU8(files['project.json']));
  const [stage,...sprites]=project.targets,sprite=sprites.find(t=>Object.keys(t.blocks).length);
  stage.blocks={};stage.comments={};stage.variables={};stage.lists={};sprite.comments={};sprite.layerOrder=1;
  const keep=new Set([stage,sprite].flatMap(t=>[...t.costumes,...t.sounds]).map(a=>a.md5ext));
@@ -48,18 +56,19 @@ export function tools(sprite){
 }
 const browser=await chromium.launch(process.env.CHROMIUM?{executablePath:process.env.CHROMIUM}:{});
 try{
- const page=await browser.newPage({viewport:{width:1700,height:1100},locale:'ja'});let bytes;
+ const page=await browser.newPage({viewport:{width:1700,height:1100},locale:locale??'ja'});let bytes;
  await page.route('https://result-figure.invalid/**',r=>r.fulfill({body:Buffer.from(bytes),headers:{'access-control-allow-origin':'*'}}));
  for(const [id,byAnchor] of Object.entries(results)){
   if(only.size&&!only.has(id))continue;
   const lesson=course.lessons.find(l=>l.id===id);assert.ok(lesson,id);
-  for(const [anchor,f] of Object.entries(byAnchor)){
+  for(const [anchor,source] of Object.entries(byAnchor)){
+   const f=locale?await localized(id,anchor,source):source;
    const {project,sprite,assets}=await practice(id),t=tools(sprite);
    const parts=f.edit?.(t,project)??[];
    const show=[['variables','data_variable','VARIABLE'],['lists','data_listcontents','LIST']].flatMap(([kind])=>f.show.flatMap(n=>{const e=Object.entries(sprite[kind]).find(([,v])=>v[0]===n);return e?[{name:n,id:e[0]}]:[]}));
    assert.equal(show.length,f.show.length,id+' show');
    bytes=zipSync({...assets,'project.json':strToU8(JSON.stringify(project))});
-   const url=new URL(editor);url.searchParams.set('lang','ja');url.searchParams.set('project_url','https://result-figure.invalid/project.sb3');
+   const url=new URL(editor);url.searchParams.set('lang',locale??'ja');url.searchParams.set('project_url','https://result-figure.invalid/project.sb3');
    await page.goto(url.href,{waitUntil:'domcontentloaded'});
    await page.waitForFunction(n=>window.vm?.runtime.targets.some(t=>t.getName()===n)&&document.querySelector('.injectionDiv > svg.blocklySvg .blocklyBlockCanvas > .blocklyDraggable'),sprite.name,{timeout:180000});
    await page.waitForTimeout(1200);
@@ -91,8 +100,9 @@ try{
    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${y}" viewBox="0 0 ${w} ${y}" role="img" aria-label="${esc(f.alt)}"><title>${esc(f.caption)}</title><rect width="${w}" height="${y}" fill="#f9f9f9"/>${body}</svg>\n`;
    assert.ok(!/url\(|<style|<script|data:|<image/.test(svg),id+' unsupported SVG content');
    const short=id.slice(course.id.length+1),file=`figures/results/${short}-${anchor}.svg`;
-   await fs.mkdir('story/lessons/figures/results',{recursive:true});await fs.writeFile('story/lessons/'+file,svg);
-   await attach('story/'+lesson.source,anchor,'result_'+short.replaceAll('-','_')+'_'+anchor.replaceAll('-','_'),file,f);
+   const base=locale?`story/locales/${locale}/`:'story/lessons/';
+   await fs.mkdir(base+'figures/results',{recursive:true});await fs.writeFile(base+file,svg);
+   if(!locale)await attach('story/'+lesson.source,anchor,'result_'+short.replaceAll('-','_')+'_'+anchor.replaceAll('-','_'),file,f);
    console.log(id,anchor,w+'x'+y,JSON.stringify(shots.map(s=>[s.label,...s.monitors.map(m=>m.name+'='+m.value),s.sprites.length+'体:'+s.sprites.map(x=>Math.round(x.x)).join('/')])));
   }
  }

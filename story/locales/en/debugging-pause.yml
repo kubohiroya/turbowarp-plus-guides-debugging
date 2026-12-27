@@ -1,0 +1,129 @@
+# debugging-pause の英訳。lines は台本の anchor、ja は原文です。
+# 原文を直したら、訳を見直してから ja も同じ文に直します（それまでビルドが止まります）。
+strings:
+  - ja: デバッグ・テスト：止めて通り道を見る
+    en: "Debugging and testing: Pause and follow the path"
+  - ja: 講座：止めて通り道を見る
+    en: "Lesson: Pause and follow the path"
+  - ja: 実行された処理と変数の変化を、止める場所を決めて観察できます。
+    en: Choose where to pause, and watch which blocks ran and how the variables changed.
+lines:
+  want:
+    ja: 二つの加点が本当に両方動いたか、想像だけで決めたくない。「たぶん動いた」は、ぼくの「たぶん宿題やった」と同じくらいあやしい。
+    en: I don't want to just imagine that both scripts added points. When I say it "probably ran", that's about as reliable as when I say I "probably did my homework".
+  clarify:
+    ja: 止める場所を決めて、得点が0から1、さらに2へ変わる通り道を見たいのかな？
+    en: So you want to choose where to pause, and watch the score go from 0 to 1 and then to 2?
+  answer:
+    ja: そう。動いたブロックと値を対応させて記録したい。
+    en: Yes. I want to record which block ran and what the value was at that point.
+  capability:
+    ja: 実行された処理と変数の変化を、止める場所を決めて観察できます。
+    en: You can choose where to pause, and watch which blocks ran and how the variables changed.
+  feature-0:
+    ja: プラ、虫眼鏡を持ったらブロックが自白した？
+    en: Pura, did the blocks confess when you got out the magnifying glass?
+  feature-1:
+    ja: ブロックが動く直前に止めて見よう。デバッガーを有効にし、採点するコマンドの右クリックからブレークポイントを置く。
+    en:
+      - "Let's pause just before a block runs. Turn on the debugger, then right-click a command block that adds points and set a "
+      - span:
+          text: breakpoint
+          style: keyword
+      - .
+    figure:
+      alt:
+        ja: 止めて通り道を見る。通過した処理を追う：D キー＝星を 1 個取った状態を再現、一つ目の加点＝得点が 0 → 1、二つ目の加点＝得点が 1 → 2
+        en: "Pause and follow the path. Follow the scripts that ran. D key: reproduces collecting one star. First add: score goes from 0 to 1. Second add: score goes from 1 to 2."
+      caption:
+        ja: 止めて通り道を見る
+        en: Pause and follow the path
+  feature-2:
+    ja: Dを押し、止まったらスレッドと得点を読む。再開して、もう一方の採点処理も実行されるか確かめる。順番を決めつける必要はないよ。
+    en: Press D. When it pauses, read the thread and the score. Resume, and check whether the other scoring script runs too. You don't need to assume which one goes first.
+  how:
+    ja: 「止めて通り道を見る」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+    en: I want to try "Pause and follow the path" for myself. What do I use, and what should I check?
+  practice-0:
+    ja: Dで2点になることを確認してから、デバッガーを開き、講座用スプライトの加点処理を表示しよう。
+    en: First check that D gives 2 points. Then open the debugger and show the scripts in the lesson sprite that add points.
+  practice-1:
+    ja: デバッガーが有効な環境では、加点するコマンドブロックのメニューで「ブレークポイントを設定」を選ぶね。Dを実行すると、そのブロックの直前で一時停止するので得点を読む。
+    en: When the debugger is on, I'll open the menu of the command block that adds points and choose to set a breakpoint. When I run D, it pauses just before that block, so I can read the score.
+    figure:
+      alt:
+        ja: 採点係A（上）と採点係B（下）の受信スクリプトです。メニューからブレークポイントを設定する「得点を1ずつ変える」が、二つとも赤い枠で囲まれています。
+        en: The receiving scripts of Scorer A (top) and Scorer B (bottom). "change score by 1", where you set a breakpoint from the menu, is outlined in red in both.
+      caption:
+        ja: ブレークポイントを置く加点のブロック（赤い枠：採点係A・Bの「得点を1ずつ変える」）
+        en: 'Where to set breakpoints: "change score by 1" in Scorers A and B, outlined in red'
+  practice-2:
+    ja: 停止機能を使えない場合は、採点係Bの加点の前に一時的な「1秒待つ」を置き、得点が1から2へ変わる様子を観察しよう。調査後は待ち時間を外し、設定したブレークポイントも同じメニューから解除する。
+    en: If you can't use the pause feature, put a temporary "wait 1 seconds" before the block that adds points in Scorer B, and watch the score go from 1 to 2. When you've finished investigating, take out the wait, and remove any breakpoints you set from the same menu.
+    figure:
+      alt:
+        ja: 採点係Bの台本。「星を取ったを受け取ったとき」の下の「得点を1ずつ変える」が赤い枠で囲まれています。帽子とこのブロックの間に「1秒待つ」を差し込みます。
+        en: Scorer B's script. "change score by 1" under "when I receive star collected" is outlined in red. "wait 1 seconds" goes between the hat and this block.
+      caption:
+        ja: 採点係Bの加点（赤い枠）。この前に一時的な「1秒待つ」を置く
+        en: Where Scorer B adds points, outlined in red. Put a temporary "wait 1 seconds" before it
+  practice-3:
+    ja: どちらの順で加点されても最終値が2になるか、受信処理A・Bと値を対応させて書くね。
+    en: I'll write down the value next to each receiving script, A and B, and check that the final value is 2 whichever one adds first.
+    figure:
+      alt:
+        ja: 採点係Bの帽子の下に「1秒待つ」が赤い枠で入っている。Dの直後の得点は1、1秒後は2。
+        en: "\"wait 1 seconds\" is outlined in red under Scorer B's hat. The score is 1 right after D, and 2 one second later."
+      caption:
+        ja: 採点係Bの前で1秒待つと、1点ずつ増えるのが見える
+        en: With a 1-second wait before Scorer B adds, you can see the score go up one point at a time
+  question:
+    ja: |-
+      この場面で試すなら、どちら？
+      A：採点処理の前で止める
+      B：ステージの見た目だけを比べる
+      自分の答えを考えてから、ステージをクリックして説明を読もう。
+    en: |-
+      Which would you try here?
+      A: Pause before the scoring scripts
+      B: Only compare how the stage looks
+      Decide on your answer, then click the stage to read the explanation.
+  explanation:
+    ja: A。原因の候補を、実行されたブロックと値の変化で確かめてから直そう。
+    en: A. Check a suspected cause against the blocks that ran and how the values changed, and only then fix it.
+  caution-0:
+    ja: 並行処理では実行順が固定とは限らない。「Aがいつも先」と決めつけず、どの処理が何を変更したかを見る。
+    en: With concurrency, the order isn't always fixed. Don't assume that "A always goes first". Look at which script changed what.
+  caution-1:
+    ja: 一時的な待ちや停止は調査用で、不具合の修正そのものではない。元の条件に戻してから再確認する。
+    en: Temporary waits and pauses are for investigating. They don't fix the bug. I'll put everything back as it was and then check again.
+  takeaway:
+    ja: |-
+      操作した場所と結果を自分で確かめるね。
+      原因の候補を、実行されたブロックと値の変化で確かめてから直そう。
+    en: |-
+      I'll check for myself what I used and what happened.
+      I'll check a suspected cause against the blocks that ran and how the values changed before I fix it.
+figures:
+  figures/pause.svg:
+    - ja: 止めて通り道を見る
+      en: Pause and follow the path
+    - ja: 通過した処理を追う
+      en: Follow the scripts that ran
+    - ja: D キー
+      en: D key
+    - ja: 星を 1 個取った状態を再現
+      en: Reproduces collecting one star
+    - ja: 一つ目の加点
+      en: First add
+    - ja: 得点が 0 → 1
+      en: Score 0 → 1
+    - ja: 二つ目の加点
+      en: Second add
+    - ja: 得点が 1 → 2
+      en: Score 1 → 2
+resultLabels:
+  - ja: Dの直後
+    en: Right after D
+  - ja: 1秒後
+    en: 1 second later

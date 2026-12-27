@@ -2,19 +2,18 @@
 // Course index and glossary for a translated locale. Which line uses which term comes from the
 // Japanese conversation, so both languages list the same places.
 import assert from 'node:assert/strict';
-import {readFile, writeFile} from 'node:fs/promises';
+import {copyFile, mkdir, readFile, rm, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import YAML from 'yaml';
-import {Catalog, current} from './i18n.ts';
+import {Catalog, current, localizeCourse} from './i18n.ts';
 import {escape, findTerms, lineAnchor, places, targetStyle} from './glossary.ts';
 
 const sameKeys = (where: string, actual: object, expected: string[]) =>
     assert.deepEqual(Object.keys(actual).sort(), [...expected].sort(), `${where}: missing or extra translations`);
 
-export async function writeLocalePages(root: string, {locale, lessons}: any, original: any[], course: any) {
+export async function writeLocalePages(root: string, {locale, lessons, storyRoot}: any, original: any[], course: any) {
     const words = YAML.parse(await readFile(path.join(root, 'story/locales', locale, 'course.yml'), 'utf8'), {uniqueKeys: true});
-    const title = current(`${locale}: title`, words.title, course.title);
-    const summary = current(`${locale}: summary`, words.summary, course.summary);
+    const {title, summary} = await localizeCourse(root, locale, course);
     sameKeys(`${locale}: units`, words.units, original.map(l => l.entry.id));
     const units = original.map(({entry, document}: any, i: number) => {
         const w = words.units[entry.id], lesson = lessons.find((l: any) => l.entry.id === entry.id);
@@ -64,6 +63,18 @@ ${body}
 </html>
 `);
 
+    const figures = new Map<string, string>(), folder = path.join(root, 'docs', locale, 'figures');
+    await rm(folder, {recursive: true, force: true});
+    for (const {entry, document} of lessons) for (const action of Object.values(document.scenes).flat() as any[]) {
+        const say = action['Pura.say'] ?? action['Moko.say'];
+        if (!say?.figure) continue;
+        const file = document.assets[say.figure.asset].file, name = path.basename(file), source = path.join(storyRoot, path.dirname(entry.source), file);
+        const [, width, height] = (await readFile(source, 'utf8')).match(/^<svg[^>]* viewBox="0 0 ([\d.]+) ([\d.]+)"/)!;
+        await mkdir(folder, {recursive: true});
+        await copyFile(source, path.join(folder, name));
+        figures.set(lineAnchor(entry.id, say.anchor), `<figure><img src="figures/${name}" width="${width}" height="${height}" loading="lazy" alt="${escape(say.figure.alt)}"><figcaption>${escape(say.figure.caption)}</figcaption></figure>`);
+    }
+
     const articles = units.map(({id, number, chapter, lesson, title, summary}) => {
         const head = `<article id="${chapter}"><h2>${number}. ${escape(title)}</h2><p>${escape(summary)}</p>`;
         const source = `<a href="../talk-lessons/index.html#${chapter}" ${japanese}>日本語</a>`;
@@ -76,7 +87,7 @@ ${body}
                 const anchor = lineAnchor(id, step.id), fresh = termsAt.get(anchor)!.filter(t => !seen.has(t.id));
                 fresh.forEach(t => seen.add(t.id));
                 const notes = fresh.length ? `<small class="terms">Glossary: ${fresh.map(t => `<a href="glossary.html#term-${t.id}">${escape(t.name)}</a>`).join(', ')}</small>` : '';
-                return `<li id="${anchor}"><strong>${escape(manifest.actors[step.actor].name)}</strong>: ${escape(step.text).replaceAll('\n', '<br>')}${notes}</li>`;
+                return `<li id="${anchor}"><strong>${escape(manifest.actors[step.actor].name)}</strong>: ${escape(step.text).replaceAll('\n', '<br>')}${notes}${figures.get(anchor) ?? ''}</li>`;
             }).join('\n')}</ol>`;
         }).join('\n');
         return `${head}
@@ -86,7 +97,8 @@ ${conversation}
 <ul>${[...links].map(([label, url]) => `<li><a href="${escape(url as string)}">${escape(label as string)}</a></li>`).join('')}</ul></article>`;
     });
     await page('index.html', title, '../index.html', `<header><h1>${escape(title)}</h1><p>${escape(summary)}</p>
-<p>English version in progress: ${lessons.length} of ${units.length} units translated.</p><p><a href="glossary.html">Glossary (${terms.length} terms)</a></p></header>
+${lessons.length < units.length ? `<p>English version in progress: ${lessons.length} of ${units.length} units translated.</p>` :
+        `<p><a href="${escape(editor(course.legacyName))}">Play the whole course in TurboWarp Plus Editor</a> · <a href="work/${course.legacyName}-4.0.sb3" download>Download the whole course (SB3)</a></p>`}<p><a href="glossary.html">Glossary (${terms.length} terms)</a></p></header>
 <nav aria-label="Units"><ol>${units.map(u => `<li><a href="#${u.chapter}">${escape(u.title)}</a>${u.lesson ? '' : ' (Japanese only)'}</li>`).join('')}</ol></nav>
 ${articles.join('\n')}`);
 
@@ -108,7 +120,7 @@ ${articles.join('\n')}`);
 <p>Where it appears (${term.uses.length}):</p><ul>${rows.join('\n')}</ul></article>`;
     });
     await page('glossary.html', `Glossary — ${title}`, '../glossary.html', `<header><h1>Glossary</h1><p><a href="index.html">${escape(title)}</a></p>
-<p>The ${terms.length} terms used in this course, in alphabetical order, each with the Japanese term beside it. The links open the line of the conversation where the term appears. Units that aren't translated yet open in Japanese.</p></header>
+<p>The ${terms.length} terms used in this course, in alphabetical order, each with the Japanese term beside it. The links open the line of the conversation where the term appears.${lessons.length < units.length ? " Units that aren't translated yet open in Japanese." : ''}</p></header>
 <nav aria-label="Terms">${sorted.map(t => `<a href="#term-${t.id}">${escape(t.name)}</a>`).join(' · ')}</nav>
 ${entries.join('\n')}`);
 }

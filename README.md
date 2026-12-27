@@ -72,14 +72,14 @@ npm run check:dsl
 
 ## 英語版
 
-英語版は日本語の台本から生成します。場面、ブロック、配置、案内先は日本語版と共通で、訳文だけを `story/locales/en/` に置きます。今は `debugging-find` を翻訳済みです。
+英語版は日本語の台本から生成します。場面、ブロック、配置、案内先は日本語版と共通で、訳文だけを `story/locales/en/` に置きます。全6単元を翻訳済みです。
 
-- `common.yml`：全単元に共通する語（話者、見出し、変数名、メッセージ名など）
-- `<単元ID>.yml`：セリフ（`anchor` ごと）、図の説明、図の中の文字
+- `common.yml`：全単元に共通する語とセリフ（話者、見出し、変数名、メッセージ名など）
+- `<単元ID>.yml`：セリフ（`anchor` ごと）、図の説明、図の中の文字、結果の図の見出し（`resultLabels`）
 - `course.yml`：講座の目次と用語索引
-- `figures/blocks/`：英語のブロック図。`npm run figures:blocks -- --locale=en <単元>` で描きます。初めて描く単元では、先に `node scripts/build-dsl-lessons.ts --locale=en --draft` で仮のSB3を作ります
+- `figures/blocks/`、`figures/results/`：英語のブロック図と結果の図。`npm run figures:blocks -- --locale=en <単元>` と `npm run figures:results -- --locale=en debugging-<単元>` で描きます。初めて描く単元では、先に `node scripts/build-dsl-lessons.ts --locale=en --draft` で仮のSB3を作ります
 
-`npm run build` で `docs/en/` に目次、用語索引、SB3を作ります。訳文には元の日本語（`ja`）も書きます。原文を直すと、訳を見直して `ja` をそろえるまでビルドが止まります。訳の不足、余った訳、残った日本語でも止まります。
+`npm run build` で `docs/en/` に目次、用語索引、図、単元ごとのSB3と講座全体のSB3を作ります。訳文には元の日本語（`ja`）も書きます。原文を直すと、訳を見直して `ja` をそろえるまでビルドが止まります。訳の不足、余った訳、残った日本語でも止まります。
 
 ## 講座テンプレート
 

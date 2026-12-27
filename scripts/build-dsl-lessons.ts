@@ -11,7 +11,7 @@ import {strToU8, strFromU8, unzipSync, zipSync} from 'fflate';
 import YAML from 'yaml';
 import {appBasePath, readAppRelease} from './app-dependency.ts';
 import {readCourse, combineCourse} from './lesson-dsl.ts';
-import {locales, localizeSprite, readLocale} from './i18n.ts';
+import {localizeCourse, locales, localizeSprite, readLocale} from './i18n.ts';
 import {writeLocalePages} from './locale-pages.ts';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -111,15 +111,17 @@ export async function buildDslLessons({locale, draft = false}: {locale?: string;
     const {buildDsl4RuntimeComponent, createDsl4ProductionSourceFrontend, dsl4CliDefaultLimits} =
         await import(pathToFileURL(path.join(appRoot, 'dist/builder/index.js')).href);
     const schema = JSON.parse(await readFile(path.join(appRoot, 'schema/dsl-4.schema.json'), 'utf8'));
-    // The whole-course project needs every unit, so a locale only gets its translated units.
-    const combined = combineCourse(course, original);
-    const combinedSource = '# 各単元の story/lessons/*.k4.yml から生成した通し台本。作品内では直接編集できます。\n' +
+    // The whole-course project needs every unit, so a locale gets it once all units are translated.
+    const complete = lessons.length === original.length;
+    const combined = combineCourse(translation ? {...course, ...await localizeCourse(root, locale!, course)} : course, complete ? lessons : original);
+    const combinedSource = (translation ? '# The whole course, generated from the translated units. You can edit it inside the project.\n' :
+        '# 各単元の story/lessons/*.k4.yml から生成した通し台本。作品内では直接編集できます。\n') +
         YAML.stringify(combined.document, {lineWidth: 0, aliasDuplicateObjects: false});
-    if (!translation) await writeFile(path.join(storyRoot, course.legacyName + '.k4.yml'), combinedSource);
+    if (complete) await writeFile(path.join(storyRoot, course.legacyName + '.k4.yml'), combinedSource);
     await mkdir(output, {recursive: true});
     const jobs = [...lessons.map(lesson => ({name: lesson.entry.id, sourcePath: lesson.entry.source, source: lesson.source,
         document: lesson.document, waits: lesson.presentation.operationWaits, lessons: [lesson], combined: false})),
-    ...translation ? [] : [{name: course.legacyName, sourcePath: course.legacyName + '.k4.yml', source: combinedSource,
+    ...!complete ? [] : [{name: course.legacyName, sourcePath: course.legacyName + '.k4.yml', source: combinedSource,
         document: combined.document, waits: combined.waits, lessons, combined: true}]];
     const records = [];
     for (const job of jobs) {
