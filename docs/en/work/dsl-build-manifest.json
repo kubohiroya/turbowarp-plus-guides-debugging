@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "course": "debugging",
+  "app": {
+    "version": "4.0.124",
+    "baseSha256": "b10bc849b7f7c385a184e1eebc3ce777e1de787803cd106f836cb05bb681f4f6",
+    "runtimeSha256": "9fbb0695c5d720e959317eaf4503e23dc340f892d2afb3e986679f59c334c3f3",
+    "runtimeUrl": "https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-kamishibai-app@4.0.124/dist/builder/generated/dsl4-playback-runtime-extension.js",
+    "requiredCapability": "direct-story-start-v1"
+  },
+  "artifacts": [
+    {
+      "filename": "debugging-reproduce-4.0.sb3",
+      "bytes": 90795,
+      "sha256": "bdd6cd2f11c24b872f258ddf2daa5744d1ab40887e349d5df6b77b3d8f96c96e",
+      "source": "docs/en/work/debugging-reproduce.k4.yml",
+      "sourceSha256": "1ffd10ae5eba2281577595b630e25c3f49328108ebe69e3f83b3dd6d94d92728",
+      "sections": 4,
+      "speeches": 19,
+      "targets": [
+        "Stage",
+        "Lesson: Reproduce it with the same steps",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "debugging-find-4.0.sb3",
+      "bytes": 91713,
+      "sha256": "5b31862d8c500a75a1d4e0a4c016d6c7d1c457027299f838ce54cc8e2be297d4",
+      "source": "docs/en/work/debugging-find.k4.yml",
+      "sourceSha256": "64ff529315ceab01cddc6c04feeb71f6fd0af83abbec5071c050084001b1bebf",
+      "sections": 4,
+      "speeches": 18,
+      "targets": [
+        "Stage",
+        "Lesson: Where the score changes",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 1
+    },
+    {
+      "filename": "debugging-pause-4.0.sb3",
+      "bytes": 91821,
+      "sha256": "0dffdcfe80db78c53613b26426b7c0a8f76f419d65545e3ab37dacde5262711c",
+      "source": "docs/en/work/debugging-pause.k4.yml",
+      "sourceSha256": "1622260dfbcb12e5f4a74d5ad50a483f194ae2c4590349a903a7e77a8921eb40",
+      "sections": 4,
+      "speeches": 18,
+      "targets": [
+        "Stage",
+        "Lesson: Pause and follow the path",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "debugging-repair-4.0.sb3",
+      "bytes": 92471,
+      "sha256": "ed8750e5c0842af5b024b53fe5815e90161097aba93e485b6ac82021aac6406a",
+      "source": "docs/en/work/debugging-repair.k4.yml",
+      "sourceSha256": "5e0f72e3f7100677cce6c0580389caacce09222c47127bd74b66b6de84f7873f",
+      "sections": 4,
+      "speeches": 18,
+      "targets": [
+        "Stage",
+        "Lesson: Fix just one place",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "debugging-regression-4.0.sb3",
+      "bytes": 92261,
+      "sha256": "ad87018aac16d8c28fed82096e210add4c052b1bddf538b0158650d7acafc379",
+      "source": "docs/en/work/debugging-regression.k4.yml",
+      "sourceSha256": "614dd2526d11b0665beba2cbc43e48051c02d9f258ace6db9db18c9b92c197b5",
+      "sections": 4,
+      "speeches": 18,
+      "targets": [
+        "Stage",
+        "Lesson: Keep the promise with a test",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "debugging-handoff-4.0.sb3",
+      "bytes": 92853,
+      "sha256": "c05b62796feae9a057693a0cb96c7aa0e9d8be830663cc53a913bc705cc231a5",
+      "source": "docs/en/work/debugging-handoff.k4.yml",
+      "sourceSha256": "e680033a792ef6070946c77b2806d2aabf60518bd1a6f1ac4f386df7bc625591",
+      "sections": 4,
+      "speeches": 18,
+      "targets": [
+        "Stage",
+        "Lesson: Write down why you fixed it",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "debugging-4.0.sb3",
+      "bytes": 146988,
+      "sha256": "4be737425dd816546445dbf2b7d621e8009910a90f274760d1cc04a37ec32a7a",
+      "source": "docs/en/work/debugging.k4.yml",
+      "sourceSha256": "6578852b89c1697106da35d5a194945d1fb5475e860131df3ef4241ef03ccee9",
+      "sections": 24,
+      "speeches": 109,
+      "targets": [
+        "Stage",
+        "Lesson: Reproduce it with the same steps",
+        "Lesson: Where the score changes",
+        "Lesson: Pause and follow the path",
+        "Lesson: Fix just one place",
+        "Lesson: Keep the promise with a test",
+        "Lesson: Write down why you fixed it",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 1
+    }
+  ]
+}

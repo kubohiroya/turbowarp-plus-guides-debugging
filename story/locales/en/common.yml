@@ -1,0 +1,36 @@
+# 全単元に共通する英訳。ja は原文と一致しなければならず、違えばビルドが止まります。
+strings:
+  - {ja: プラとモコ, en: Pura and Moko}
+  - {ja: プラ, en: Pura}
+  - {ja: モコ, en: Moko}
+  - {ja: 動機, en: Motivation}
+  - {ja: 機能, en: What it does}
+  - {ja: 使い方, en: Try it}
+  - {ja: 補足, en: More}
+  # ステージと操作待ち
+  - {ja: ステージをクリックして進む　Space で一時停止・再生, en: Click the stage to continue. Press Space to pause or play.}
+  - {ja: 講座の操作結果, en: "lesson action result "}
+  - {ja: 講座の操作を確かめる, en: check lesson action}
+  # モコの挿絵の説明
+  - {ja: やりたいことを考えるモコ, en: Moko thinking about what to do}
+  - {ja: 確認するポイントを整理したモコ, en: Moko with the points to check worked out}
+  # 参照先
+  - {ja: この単元の詳しい操作と確認事項, en: Detailed steps for this unit (Japanese)}
+  - {ja: 機能ガイド：検索, en: "Feature guide: Search and replace"}
+  - {ja: 機能ガイド：ブレークポイント, en: "Feature guide: Blocks and breakpoints"}
+  - {ja: 機能ガイド：テスト, en: "Feature guide: Test projects"}
+  # 練習スプライト（exercises/talk/practice.ts）
+  - {ja: 得点, en: score}
+  - {ja: 確認結果, en: check result}
+  - {ja: 未実行, en: not run}
+  - {ja: 成功, en: pass}
+  - {ja: 失敗, en: fail}
+  - {ja: 星を取った, en: star collected}
+  - {ja: 星, en: star}
+  - ja: 故障入りの練習です。右上の受信スクリプトが採点係A、右下が採点係Bです。Dでは2点、Tでは失敗。Bの加点だけ1→0にするとDは1点、Tは成功になります。
+    en: "This practice contains a bug. The receiving script at the upper right is Scorer A; the one at the lower right is Scorer B. D gives 2 points and T fails. Change only B's points from 1 to 0, and D gives 1 point and T passes."
+# 全単元で同じセリフ
+lines:
+  prepare:
+    ja: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。
+    en: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. Here, one sprite holds two receiving scripts, Scorers A and B, which reproduce the bug. Click the D and T scripts in the code area to try them.

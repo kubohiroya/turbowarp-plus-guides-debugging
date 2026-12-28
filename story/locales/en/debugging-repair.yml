@@ -1,0 +1,127 @@
+# debugging-repair の英訳。lines は台本の anchor、ja は原文です。
+# 原文を直したら、訳を見直してから ja も同じ文に直します（それまでビルドが止まります）。
+strings:
+  - ja: デバッグ・テスト：一か所だけ直す
+    en: "Debugging and testing: Fix just one place"
+  - ja: 講座：一か所だけ直す
+    en: "Lesson: Fix just one place"
+  - ja: 原因の候補を一か所だけ変え、同じ再現手順で結果が変わるか確かめられます。
+    en: Change just one suspected cause, then follow the same steps to see whether the result changes.
+lines:
+  want:
+    ja: 片方の加点を止めると1点になるか、小さな変更で確かめたい。いっぺんに全部直すと、何が効いたか分からなくなるもんね。
+    en: I want to make one small change to see whether stopping one of the two adds brings the score to 1. If I fixed everything at once, I couldn't tell which change worked.
+  clarify:
+    ja: 変えるのは採点係Bの加点だけで、初期化や採点係Aはそのままにするのかな？
+    en: So you'll change only the points Scorer B adds, and leave the reset and Scorer A as they are?
+  answer:
+    ja: うん。Bの1を0へ変えた前後を比べたい。
+    en: Yes. I want to change B's 1 to 0 and compare before and after.
+  capability:
+    ja: 原因の候補を一か所だけ変え、同じ再現手順で結果が変わるか確かめられます。
+    en: You can change just one suspected cause, then follow the same steps to see whether the result changes.
+  feature-0:
+    ja: AもBも変えて、ついでに得点の色も変えたよ。
+    en: I changed A and B, and the color of the score while I was at it.
+  feature-1:
+    ja: 原因を確かめる間は、片方の加点だけを取り除こう。練習ではBの加点を0にすれば、差が一つになる。
+    en:
+      - "While you're checking the cause, "
+      - span:
+          text: take away only one of the two adds
+          style: keyword
+      - . In this practice, setting B's points to 0 leaves just one difference.
+    figure:
+      alt:
+        ja: 一か所だけ直す。変更する箇所を一つに：変更前＝+1 と +1、修正＝採点係 B の値を 1 → 0、同じ操作で確認＝D キーで +1
+        en: "Fix just one place. Change a single place. Before: +1 and +1. Fix: Scorer B's value goes from 1 to 0. Check with the same steps: +1 with the D key."
+      caption:
+        ja: 一か所だけ直す
+        en: Fix just one place
+  feature-2:
+    ja: Dで同じ手順をもう一度行う。1点なら候補が正しかったと分かる。本番の作品なら、採点を受け持つスクリプトを一つに整理しておく。
+    en: Follow the same steps again with D. If you get 1 point, your suspicion was right. In a real project, tidy up so that only one script is in charge of scoring.
+  how:
+    ja: 「一か所だけ直す」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+    en: I want to try "Fix just one place" for myself. What do I use, and what should I check?
+  practice-0:
+    ja: 右下の採点係Bにある「得点を1ずつ変える」の1だけを0へ変更しよう。
+    en: In Scorer B at the lower right, change only the 1 in "change score by 1" to 0.
+    figure:
+      alt:
+        ja: 上は採点係A、下は採点係Bの受信スクリプトです。採点係Bの「得点を1ずつ変える」だけが赤い枠で囲まれ、採点係Aはそのままにします。
+        en: The receiving scripts of Scorer A (top) and Scorer B (bottom). Only "change score by 1" in Scorer B is outlined in red. Scorer A stays as it is.
+      caption:
+        ja: 変えるのは下の採点係Bの「得点を1ずつ変える」の1だけ（赤い枠）
+        en: Change only the 1 in "change score by 1" in Scorer B (bottom), outlined in red
+  practice-1:
+    ja: 右上の採点係AとDの初期化は変えず、Dのかたまりをクリックするね。得点が1になるか確認する。
+    en: I'll leave Scorer A at the upper right and the reset under D as they are, and click the D script. Then I'll check that the score is 1.
+    figure:
+      alt:
+        ja: 採点係Bの「得点を0ずつ変える」が赤い枠。Dを実行した後の得点は1。
+        en: '"change score by 0" in Scorer B is outlined in red. The score after running D is 1.'
+      caption:
+        ja: Bの加点を0にした後は1点
+        en: 1 point after setting B's points to 0
+  practice-2:
+    ja: もう一度Dを実行し、毎回1になることを確かめよう。Tも実行すると「確認結果」は成功になる。
+    en: Run D again and make sure it gives 1 every time. When you run T too, "check result" becomes pass.
+    figure:
+      alt:
+        ja: 上はDキーの台本、下はTキーの確認の台本です。クリックして実行する二つのかたまりの帽子が赤い枠で囲まれています。
+        en: The D key script is at the top and the T key check script is below. The hats of these two scripts, which you click to run, are outlined in red.
+      caption:
+        ja: クリックして確かめるDとTのかたまり（赤い枠：帽子）
+        en: The D and T scripts to click and check (hats outlined in red)
+  practice-3:
+    ja: 本番の作品へ直すときは、二つの処理に別の役割がないかを読んでから、加点の担当を一つに整理するね。
+    en: When I fix a real project, I'll first read both scripts to see whether they do any other jobs. Then I'll put just one of them in charge of adding points.
+  question:
+    ja: |-
+      この場面で試すなら、どちら？
+      A：両方の加点を一度に消す
+      B：片方の加点だけを調整する
+      自分の答えを考えてから、ステージをクリックして説明を読もう。
+    en: |-
+      Which would you try here?
+      A: Delete both adds at once
+      B: Adjust just one of the adds
+      Decide on your answer, then click the stage to read the explanation.
+  explanation:
+    ja: B。一か所だけ変えれば、結果の違いをその変更と結びつけられる。
+    en: B. If you change just one place, you can link the difference in the result to that change.
+  caution-0:
+    ja: Bを0にするのは原因を絞る練習。関連する演出や通知まで無条件に削除しない。
+    en: Setting B to 0 is practice for narrowing down the cause. Don't automatically delete effects or notifications that go with it.
+  caution-1:
+    ja: この単元は故障入りの初期コードから始まる。前の単元の編集を引き継いだと決めつけず、最初の値を確認する。
+    en: This unit starts from the original code with the bug. I won't assume that my edits from the last unit carried over. I'll check the starting values.
+  takeaway:
+    ja: |-
+      操作した場所と結果を自分で確かめるね。
+      一か所だけ変えれば、結果の違いをその変更と結びつけられる。
+    en: |-
+      I'll check for myself what I used and what happened.
+      If I change just one place, I can link the difference in the result to that change.
+figures:
+  figures/repair.svg:
+    - ja: 一か所だけ直す
+      en: Fix just one place
+    - ja: 変更する箇所を一つに
+      en: Change a single place
+    - ja: 変更前
+      en: Before
+    - ja: +1 と +1
+      en: +1 and +1
+    - ja: 修正
+      en: Fix
+    - ja: 採点係 B の値を 1 → 0
+      en: Scorer B's value 1 → 0
+    - ja: 同じ操作で確認
+      en: Check with the same steps
+    - ja: D キーで +1
+      en: +1 with the D key
+resultLabels:
+  - ja: Dを実行した後
+    en: After running D

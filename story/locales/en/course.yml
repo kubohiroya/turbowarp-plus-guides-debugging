@@ -1,0 +1,94 @@
+# 目次と用語索引の英訳。ja を原文（story の各台本、story/terms.tsv）と照合します。
+title: {ja: プラとモコのデバッグ・テスト講座, en: Debugging and testing with Pura and Moko}
+summary:
+  ja: 「星を一つ取ると2点になる」不具合を、再現・調査・修正・再確認の順で扱います。
+  en: Collecting one star gives 2 points. Reproduce this bug, investigate it, fix it, and check it again.
+units:
+  debugging-reproduce:
+    title: {ja: デバッグ・テスト：同じ手順で再現する, en: "Debugging and testing: Reproduce it with the same steps"}
+    summary:
+      ja: 期待した結果と実際の結果を分け、毎回同じ初期状態から不具合を再現できます。
+      en: Separate the expected result from the actual one, and reproduce a bug from the same starting state every time.
+  debugging-find:
+    title: {ja: デバッグ・テスト：得点を書き換える場所, en: "Debugging and testing: Where the score changes"}
+    summary:
+      ja: 得点を読む処理と書き換える処理を区別し、同じメッセージから始まる加点を探せます。
+      en: Tell scripts that read the score from scripts that change it, and find every place that adds points for the same message.
+  debugging-pause:
+    title: {ja: デバッグ・テスト：止めて通り道を見る, en: "Debugging and testing: Pause and follow the path"}
+    summary:
+      ja: 実行された処理と変数の変化を、止める場所を決めて観察できます。
+      en: Choose where to pause, and watch which blocks ran and how the variables changed.
+  debugging-repair:
+    title: {ja: デバッグ・テスト：一か所だけ直す, en: "Debugging and testing: Fix just one place"}
+    summary:
+      ja: 原因の候補を一か所だけ変え、同じ再現手順で結果が変わるか確かめられます。
+      en: Change just one suspected cause, then follow the same steps to see whether the result changes.
+  debugging-regression:
+    title: {ja: デバッグ・テスト：テストで約束を残す, en: "Debugging and testing: Keep the promise with a test"}
+    summary:
+      ja: 修正前は失敗し、修正後は成功する確認を残して、同じ不具合の再発を検出できます。
+      en: Keep a check that fails before the fix and passes after it, so you notice if the same bug comes back.
+  debugging-handoff:
+    title: {ja: デバッグ・テスト：直した理由を書き残す, en: "Debugging and testing: Write down why you fixed it"}
+    summary:
+      ja: 修正した場所、確認した条件、残っている確認を分けて、次の人へ渡せます。
+      en: Hand your work on with separate notes on what you fixed, what you checked, and what still needs checking.
+terms:
+  reproduce:
+    term: {ja: 再現, en: reproduce}
+    definition: {ja: 同じ状態から同じ操作をして、調べたい現象をもう一度起こすこと。, en: "To make the behavior you're investigating happen again by doing the same things from the same state."}
+  initial-state:
+    term: {ja: 初期状態, en: initial state}
+    definition: {ja: 試す前の作品の様子。得点や画面などを毎回そろえると結果を比べやすい。, en: "What the project is like before you try something. Results are easier to compare when the score, screen and so on start out the same every time."}
+  initialize:
+    term: {ja: 初期化, en: initialize}
+    definition: {ja: 処理を始められるように、変数などを決めた値にそろえること。, en: "To set variables and other things to chosen values so that a script is ready to start."}
+  bug:
+    term: {ja: バグ, en: bug}
+    definition: {ja: 作品が決めたとおりに動かない原因となる、プログラムなどの誤り。, en: "A mistake, in the program or elsewhere, that stops a project from working as intended."}
+  expected:
+    term: {ja: 期待値, en: expected value}
+    definition: {ja: 作品のルールから、実行する前に決めておく正しいはずの値。星一個で1点なら、0点から一個取った後の期待値は1。, en: "The value that should be correct, worked out from the project's rules before you run it. If one star is worth 1 point, the expected value after collecting one star from 0 is 1."}
+  actual:
+    term: {ja: 実際の値, en: actual value}
+    definition: {ja: 操作して観察した値。期待値と違えば、どの処理で違いが出たかを調べる。, en: "The value you see when you try it. If it differs from the expected value, find out which script made the difference."}
+  variable:
+    term: {ja: 変数, en: variable}
+    definition: {ja: 得点など、途中で変わる値に名前を付けて覚えておく場所。, en: "A named place that remembers a value that can change, such as a score."}
+  read:
+    term: {ja: 読み取り, en: reading a value}
+    definition: {ja: 変数の今の値を取り出して使うこと。読むだけなら中の値は変わらない。, en: "Getting a variable's current value and using it. Reading doesn't change the value."}
+  write:
+    term: {ja: 書き換え, en: changing a value}
+    definition: {ja: 変数に新しい値を入れること。得点に1を足して保存する操作も含む。, en: "Putting a new value into a variable. This includes adding 1 to a score and storing the result."}
+  receiver:
+    term: {ja: 受信処理, en: receiving script}
+    definition: {ja: 決めたメッセージが届くと始まる処理。同じ合図で複数の採点係が動くこともある。, en: "A script that starts when a certain message arrives. One message can start more than one scorer."}
+  debugger:
+    term: {ja: デバッガー, en: debugger}
+    definition: {ja: 実行を途中で止めたり変数の値を調べたりして、誤りの原因を探す道具。, en: "A tool for finding the cause of a mistake by pausing the program partway and looking at its variables."}
+  breakpoint:
+    term: {ja: ブレークポイント, en: breakpoint}
+    definition: {ja: 実行を一時停止する場所に付ける印。ここでは印を付けた命令が動く直前に値を調べられる。, en: "A mark that shows where to pause. Here, you can look at the values just before the marked block runs."}
+  thread:
+    term: {ja: スレッド, en: thread}
+    definition: {ja: 動き始めた処理一つ分の流れ。どこまで実行したかをそれぞれ別に覚えている。, en: "The flow of one script that has started running. Each thread keeps its own record of how far it has got."}
+  concurrency:
+    term: {ja: 並行処理, en: concurrency}
+    definition: {ja: 複数の処理が時間を重ねて進むこと。どちらが先に値を変えるかに注意する。, en: "Several scripts making progress over the same period of time. Watch which one changes a value first."}
+  hypothesis:
+    term: {ja: 原因の候補, en: suspected cause}
+    definition: {ja: 「二つの採点係が両方とも点を足している」など、観察や実験で確かめられる予想。, en: "A guess you can check by observing or experimenting, such as \"both scorers are adding points\"."}
+  test:
+    term: {ja: テスト, en: test}
+    definition: {ja: 条件と操作を決めて作品を動かし、結果が期待どおりか確かめること。, en: "Running a project with chosen conditions and actions to check that the result is what you expect."}
+  regression:
+    term: {ja: 再発, en: regression}
+    definition: {ja: 一度直した不具合が、後の変更などでもう一度起きること。, en: "When a bug that was fixed comes back, for example because of a later change."}
+  check-script:
+    term: {ja: 確認スクリプト, en: check script}
+    definition: {ja: 試す操作と結果の判定をブロックにしたもの。変更後も同じ手順で確かめられる。, en: "Blocks that carry out the actions to test and judge the result. You can run the same check again after a change."}
+  diff:
+    term: {ja: 差分, en: diff}
+    definition: {ja: 変更前と変更後を比べて、加えたところ、消したところ、直したところを示すもの。, en: "A comparison of before and after that shows what was added, removed and changed."}
