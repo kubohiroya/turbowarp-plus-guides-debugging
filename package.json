@@ -15,13 +15,14 @@
     "build:talk": "node scripts/build-talk-lessons.ts",
     "check:talk": "npm run check:glossary && node scripts/check-talk-lessons.ts",
     "build:dsl": "node scripts/build-dsl-lessons.ts",
-    "check:dsl": "node --test test/lesson-dsl.test.ts test/i18n.test.ts",
-    "figures:blocks": "node scripts/render-block-figures.mjs",
+    "check:dsl": "node --test test/lesson-dsl.test.ts",
+    "check:locales": "pura-guides check:locales",
+    "figures:blocks": "pura-guides figures:blocks",
     "figures:results": "node scripts/render-result-figures.mjs"
   },
   "dependencies": {
     "@kubohiroya/turbowarp-kamishibai-app": "4.0.124",
-    "@kubohiroya/turbowarp-plus-guides-template": "0.10.0",
+    "@kubohiroya/turbowarp-plus-guides-template": "0.11.0",
     "fflate": "0.8.4",
     "yaml": "2.9.1"
   },

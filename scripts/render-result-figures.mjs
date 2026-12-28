@@ -10,6 +10,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {unzipSync,zipSync,strToU8,strFromU8} from 'fflate';
+import {localizeResult} from '@kubohiroya/turbowarp-plus-guides-template/src/i18n.mjs';
 import {results} from './result-figures.mjs';
 import {render} from './block-svg.mjs';
 import {stageSvg,text,esc} from './stage-svg.mjs';
@@ -19,12 +20,6 @@ const only=new Set(process.argv.slice(2).filter(a=>!a.startsWith('--'))),round=n
 const course=JSON.parse(await fs.readFile('story/course.json','utf8'));
 // --locale=en は、訳した作品（docs/en/work）を動かして story/locales/en に図だけを書く。台本は変えない。
 const locale=process.argv.find(a=>a.startsWith('--locale='))?.slice(9),work=locale?`docs/${locale}/work`:'docs/work';
-async function localized(id,anchor,f){
- const {readUnit,Catalog}=await import('./i18n.ts'),w=await readUnit(`story/locales/${locale}`,id);
- const c=new Catalog(id,w.common,w.resultLabels),say=v=>typeof v==='string'?c.text(v):v,{alt,caption}=w.lines[anchor].figure;
- return {...f,alt:alt.en,caption:caption.en,show:f.show.map(say),expect:Object.fromEntries(Object.entries(f.expect).map(([k,v])=>[say(k),say(v)])),
-  do:f.do.map(([op,a])=>[op,op==='snap'?say(a):a])};
-}
 
 /** 会話用の作品から、練習用スプライトと必要な変数だけを取り出す。 */
 async function practice(id){
@@ -62,7 +57,7 @@ try{
   if(only.size&&!only.has(id))continue;
   const lesson=course.lessons.find(l=>l.id===id);assert.ok(lesson,id);
   for(const [anchor,source] of Object.entries(byAnchor)){
-   const f=locale?await localized(id,anchor,source):source;
+   const f=locale?await localizeResult('.',locale,id,anchor,source):source;
    const {project,sprite,assets}=await practice(id),t=tools(sprite);
    const parts=f.edit?.(t,project)??[];
    const show=[['variables','data_variable','VARIABLE'],['lists','data_listcontents','LIST']].flatMap(([kind])=>f.show.flatMap(n=>{const e=Object.entries(sprite[kind]).find(([,v])=>v[0]===n);return e?[{name:n,id:e[0]}]:[]}));

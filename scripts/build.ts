@@ -2,7 +2,5 @@
 const {syncAppVersionLabels} = await import('./app-version-labels.ts');
 await syncAppVersionLabels();
 await import('./build-talk-lessons.ts');
-const {buildDslLessons} = await import('./build-dsl-lessons.ts');
-await buildDslLessons();
-const {locales} = await import('./i18n.ts');
-for (const locale of locales) await buildDslLessons({locale});
+const {buildAll} = await import('./build-dsl-lessons.ts');
+await buildAll();

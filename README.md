@@ -79,7 +79,7 @@ npm run check:dsl
 - `course.yml`：講座の目次と用語索引
 - `figures/blocks/`、`figures/results/`：英語のブロック図と結果の図。`npm run figures:blocks -- --locale=en <単元>` と `npm run figures:results -- --locale=en debugging-<単元>` で描きます。初めて描く単元では、先に `node scripts/build-dsl-lessons.ts --locale=en --draft` で仮のSB3を作ります
 
-`npm run build` で `docs/en/` に目次、用語索引、図、単元ごとのSB3と講座全体のSB3を作ります。訳文には元の日本語（`ja`）も書きます。原文を直すと、訳を見直して `ja` をそろえるまでビルドが止まります。訳の不足、余った訳、残った日本語でも止まります。
+`npm run build` で `docs/en/` に目次、用語索引、図、単元ごとのSB3と講座全体のSB3を作ります。訳文には元の日本語（`ja`）も書きます。原文を直すと、訳を見直して `ja` をそろえるまでビルドが止まります。訳の不足、余った訳、残った日本語でも止まります。`npm run check:locales` は、日英のブロック構造の一致と、残った日本語、リンクを検査します。生成の仕組みは講座テンプレートにあります。
 
 ## 講座テンプレート
 
