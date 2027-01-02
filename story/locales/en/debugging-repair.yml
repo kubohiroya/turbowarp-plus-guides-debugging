@@ -9,24 +9,24 @@ strings:
     en: Change just one suspected cause, then follow the same steps to see whether the result changes.
 lines:
   want:
-    ja: 片方の加点を止めると1点になるか、小さな変更で確かめたい。いっぺんに全部直すと、何が効いたか分からなくなるもんね。
-    en: I want to make one small change to see whether stopping one of the two adds brings the score to 1. If I fixed everything at once, I couldn't tell which change worked.
+    ja: 片方の加点を止めたら1点になるかな？ 調味料と同じで、いっぺんに全部変えると、何が効いたか分かんなくなるもんね。
+    en: If I stop one of the two adds, does the score come to 1? It's like seasoning. Change everything at once, and you can't tell which one worked.
   clarify:
-    ja: 変えるのは採点係Bの加点だけで、初期化や採点係Aはそのままにするのかな？
-    en: So you'll change only the points Scorer B adds, and leave the reset and Scorer A as they are?
+    ja: よいたとえですね。変えるのは採点係Bの加点だけで、初期化や採点係Aはそのままにする、ということでよいですか？
+    en: That is a good example. So you will change only the points Scorer B adds, and leave the reset and Scorer A as they are. Is that right?
   answer:
-    ja: うん。Bの1を0へ変えた前後を比べたい。
-    en: Yes. I want to change B's 1 to 0 and compare before and after.
+    ja: うん。Bの1を0にして、前と後を比べたい。
+    en: Yeah. I want to change B's 1 to 0 and compare before and after.
   capability:
-    ja: 原因の候補を一か所だけ変え、同じ再現手順で結果が変わるか確かめられます。
-    en: You can change just one suspected cause, then follow the same steps to see whether the result changes.
+    ja: 分かりました。ここでは、原因の候補を一か所だけ変え、同じ再現手順で結果が変わるかを確かめます。
+    en: Certainly. Here we change just one suspected cause, then follow the same steps to see whether the result changes.
   feature-0:
-    ja: AもBも変えて、ついでに得点の色も変えたよ。
-    en: I changed A and B, and the color of the score while I was at it.
+    ja: ……って言いながら、AもBも変えて、ついでに得点の色も変えちゃった。
+    en: ...And while I was saying that, I changed A and B, and the color of the score while I was at it.
   feature-1:
-    ja: 原因を確かめる間は、片方の加点だけを取り除こう。練習ではBの加点を0にすれば、差が一つになる。
+    ja: おやおや。原因を確かめる間は、片方の加点だけを取り除きましょう。練習ではBの加点を0にすれば、差が一つになります。
     en:
-      - "While you're checking the cause, "
+      - "Oh dear. While you are checking the cause, please "
       - span:
           text: take away only one of the two adds
           style: keyword
@@ -39,14 +39,14 @@ lines:
         ja: 一か所だけ直す
         en: Fix just one place
   feature-2:
-    ja: Dで同じ手順をもう一度行う。1点なら候補が正しかったと分かる。本番の作品なら、採点を受け持つスクリプトを一つに整理しておく。
-    en: Follow the same steps again with D. If you get 1 point, your suspicion was right. In a real project, tidy up so that only one script is in charge of scoring.
+    ja: Dで同じ手順をもう一度行ってください。1点なら候補が正しかったと分かります。本番の作品なら、採点を受け持つスクリプトを一つに整理しておきましょう。
+    en: Please follow the same steps again with D. If you get 1 point, your suspicion was right. In a real project, tidy up so that only one script is in charge of scoring.
   how:
-    ja: 「一か所だけ直す」を自分でも試したいな。どこを操作して、何を確かめればいいの？
-    en: I want to try "Fix just one place" for myself. What do I use, and what should I check?
+    ja: 「一か所だけ直す」、今度こそやる。どこを触って、何を見ればいいの？
+    en: "\"Fix just one place\". I'll do it properly this time. What do I touch, and what do I look at?"
   practice-0:
-    ja: 右下の採点係Bにある「得点を1ずつ変える」の1だけを0へ変更しよう。
-    en: In Scorer B at the lower right, change only the 1 in "change score by 1" to 0.
+    ja: 右下の採点係Bにある「得点を1ずつ変える」の1だけを、0へ変更してください。
+    en: In Scorer B at the lower right, please change only the 1 in "change score by 1" to 0.
     figure:
       alt:
         ja: 上は採点係A、下は採点係Bの受信スクリプトです。採点係Bの「得点を1ずつ変える」だけが赤い枠で囲まれ、採点係Aはそのままにします。
@@ -55,8 +55,8 @@ lines:
         ja: 変えるのは下の採点係Bの「得点を1ずつ変える」の1だけ（赤い枠）
         en: Change only the 1 in "change score by 1" in Scorer B (bottom), outlined in red
   practice-1:
-    ja: 右上の採点係AとDの初期化は変えず、Dのかたまりをクリックするね。得点が1になるか確認する。
-    en: I'll leave Scorer A at the upper right and the reset under D as they are, and click the D script. Then I'll check that the score is 1.
+    ja: 右上の採点係AとDの初期化は触らない、触らない……。で、Dのかたまりをクリック。得点は1になるかな？
+    en: Hands off Scorer A at the upper right and the reset under D... hands off... Then click the D script. Is the score 1?
     figure:
       alt:
         ja: 採点係Bの「得点を0ずつ変える」が赤い枠。Dを実行した後の得点は1。
@@ -65,8 +65,8 @@ lines:
         ja: Bの加点を0にした後は1点
         en: 1 point after setting B's points to 0
   practice-2:
-    ja: もう一度Dを実行し、毎回1になることを確かめよう。Tも実行すると「確認結果」は成功になる。
-    en: Run D again and make sure it gives 1 every time. When you run T too, "check result" becomes pass.
+    ja: もう一度Dを実行し、毎回1になることを確かめましょう。念のためTも実行すると、「確認結果」は成功になります。
+    en: Please run D again and make sure it gives 1 every time. When you run T as well, just to be safe, "check result" becomes pass.
     figure:
       alt:
         ja: 上はDキーの台本、下はTキーの確認の台本です。クリックして実行する二つのかたまりの帽子が赤い枠で囲まれています。
@@ -75,35 +75,35 @@ lines:
         ja: クリックして確かめるDとTのかたまり（赤い枠：帽子）
         en: The D and T scripts to click and check (hats outlined in red)
   practice-3:
-    ja: 本番の作品へ直すときは、二つの処理に別の役割がないかを読んでから、加点の担当を一つに整理するね。
-    en: When I fix a real project, I'll first read both scripts to see whether they do any other jobs. Then I'll put just one of them in charge of adding points.
+    ja: ほんとの作品を直すときは、二つの処理が別の仕事もしてないか読んでから、加点係を一つにするね。
+    en: When I fix a real project, I'll first read both scripts to see whether they do any other jobs. Then just one of them adds points.
   question:
     ja: |-
-      この場面で試すなら、どちら？
+      この場面で試すなら、どちらでしょうか？
       A：両方の加点を一度に消す
       B：片方の加点だけを調整する
-      自分の答えを考えてから、ステージをクリックして説明を読もう。
+      自分の答えを考えてから、ステージをクリックして説明を読んでくださいね。
     en: |-
       Which would you try here?
       A: Delete both adds at once
       B: Adjust just one of the adds
-      Decide on your answer, then click the stage to read the explanation.
+      Please decide on your answer, then click the stage to read the explanation.
   explanation:
-    ja: B。一か所だけ変えれば、結果の違いをその変更と結びつけられる。
-    en: B. If you change just one place, you can link the difference in the result to that change.
+    ja: 答えはBです。一か所だけ変えれば、結果の違いをその変更と結びつけられます。科学の対照実験と同じ考え方で、語り出すと……長くなるので、次へ進みますね。
+    en: The answer is B. If you change just one place, you can link the difference in the result to that change. Controlled experiments in science use the same idea, and... it is a long story, so let us go on.
   caution-0:
-    ja: Bを0にするのは原因を絞る練習。関連する演出や通知まで無条件に削除しない。
-    en: Setting B to 0 is practice for narrowing down the cause. Don't automatically delete effects or notifications that go with it.
+    ja: Bを0にするのは、原因を絞るための練習です。関連する演出や通知まで、無条件に削除しないでくださいね。
+    en: Setting B to 0 is practice for narrowing down the cause. Please do not automatically delete effects or notifications that go with it.
   caution-1:
-    ja: この単元は故障入りの初期コードから始まる。前の単元の編集を引き継いだと決めつけず、最初の値を確認する。
-    en: This unit starts from the original code with the bug. I won't assume that my edits from the last unit carried over. I'll check the starting values.
+    ja: この単元は、故障入りの初期コードから始まるんだよね。前の単元で直した分が残ってると思わないで、最初の値を見とく。
+    en: This unit starts from the original code with the bug, right? I won't assume that my fix from the last unit is still there. I'll look at the starting values.
   takeaway:
     ja: |-
-      操作した場所と結果を自分で確かめるね。
-      一か所だけ変えれば、結果の違いをその変更と結びつけられる。
+      ぼくも動かして確かめるね。
+      変えるのは一か所だけ。そしたら、何が効いたかすぐ分かる！
     en: |-
-      I'll check for myself what I used and what happened.
-      If I change just one place, I can link the difference in the result to that change.
+      I'll run it and check for myself.
+      Change just one place. Then I can see right away what worked!
 figures:
   figures/repair.svg:
     - ja: 一か所だけ直す

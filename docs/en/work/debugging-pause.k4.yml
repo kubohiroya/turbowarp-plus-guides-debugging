@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I don't want to just imagine that both scripts added points. When I say it "probably ran", that's about as reliable as when I say I "probably did my homework".
+        text: I don't want to just imagine that both scripts added points. "It probably ran" is about as reliable as me saying I "probably did my homework".
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: So you want to choose where to pause, and watch the score go from 0 to 1 and then to 2?
+        text: That does need checking. Would you like to choose where to pause, and watch the score go from 0 to 1 and then to 2?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: Yes. I want to record which block ran and what the value was at that point.
+        text: That's it. I want to note which block ran and what the value was, as a pair.
         waitFor: advance
     - goto: feature
   feature:
@@ -110,20 +110,20 @@ scenes:
         styles:
           - pura
         anchor: capability
-        text: You can choose where to pause, and watch which blocks ran and how the variables changed.
+        text: Please leave it to me. I will show you how to choose where to pause, and watch which blocks ran and how the variables changed.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: feature-0
-        text: Pura, did the blocks confess when you got out the magnifying glass?
+        text: Pura, why the magnifying glass? Do the blocks confess when you look through it?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: feature-1
         text:
-          - "Let's pause just before a block runs. Turn on the debugger, then right-click a command block that adds points and set a "
+          - "They do not confess, but you can pause just before one runs and observe it. Please turn on the debugger, then right-click a command block that adds points and set a "
           - span:
               text: breakpoint
               style: keyword
@@ -137,13 +137,13 @@ scenes:
         styles:
           - pura
         anchor: feature-2
-        text: Press D. When it pauses, read the thread and the score. Resume, and check whether the other scoring script runs too. You don't need to assume which one goes first.
+        text: Press D. When it pauses, read the thread and the score. Resume, and check whether the other scoring script runs too. To be safe, please do not assume which one goes first.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: I want to try "Pause and follow the path" for myself. What do I use, and what should I check?
+        text: I want to try "Pause and follow the path", too. What do I touch, and what do I look at?
         waitFor: advance
     - goto: practice
   practice:
@@ -179,7 +179,7 @@ scenes:
           - pura
         anchor: prepare
         point: code.workspace
-        text: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. Here, one sprite holds two receiving scripts, Scorers A and B, which reproduce the bug. Click the D and T scripts in the code area to try them.
+        text: Please look at the practice blocks in the lesson sprite's code. If you want to try this in another project, please save that project first. Here, one sprite holds two receiving scripts, Scorers A and B, which reproduce the bug. Click the D and T scripts in the code area to try them.
         waitFor: advance
     - Pura.say:
         styles:
@@ -187,13 +187,13 @@ scenes:
         anchor: practice-0
         point:
           block: key
-        text: First check that D gives 2 points. Then open the debugger and show the scripts in the lesson sprite that add points.
+        text: First, please check that D gives 2 points. Then open the debugger and show the scripts in the lesson sprite that add points.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: practice-1
-        text: When the debugger is on, I'll open the menu of the command block that adds points and choose to set a breakpoint. When I run D, it pauses just before that block, so I can read the score.
+        text: If the debugger is on, I open the menu of the block that adds points and choose to set a breakpoint. When I run D, it pauses just before that block, so I read the score.
         figure:
           asset: blocks_pause_breakpoint
           alt: The receiving scripts of Scorer A (top) and Scorer B (bottom). "change score by 1", where you set a breakpoint from the menu, is outlined in red in both.
@@ -205,7 +205,7 @@ scenes:
         anchor: practice-2
         point:
           block: addB
-        text: If you can't use the pause feature, put a temporary "wait 1 seconds" before the block that adds points in Scorer B, and watch the score go from 1 to 2. When you've finished investigating, take out the wait, and remove any breakpoints you set from the same menu.
+        text: If you cannot use the pause feature, put a temporary "wait 1 seconds" before the block that adds points in Scorer B, and watch the score go from 1 to 2. When you have finished investigating, please take out the wait, and remove any breakpoints you set from the same menu.
         figure:
           asset: blocks_pause_wait
           alt: Scorer B's script. "change score by 1" under "when I receive star collected" is outlined in red. "wait 1 seconds" goes between the hat and this block.
@@ -215,7 +215,7 @@ scenes:
         styles:
           - moko
         anchor: practice-3
-        text: I'll write down the value next to each receiving script, A and B, and check that the final value is 2 whichever one adds first.
+        text: Is it 2 in the end, whichever one goes first? I'll write the value next to each receiving script, A and B.
         figure:
           asset: result_pause_practice_3
           alt: "\"wait 1 seconds\" is outlined in red under Scorer B's hat. The score is 1 right after D, and 2 one second later."
@@ -258,25 +258,25 @@ scenes:
           Which would you try here?
           A: Pause before the scoring scripts
           B: Only compare how the stage looks
-          Decide on your answer, then click the stage to read the explanation.
+          Please decide on your answer, then click the stage to read the explanation.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: explanation
-        text: A. Check a suspected cause against the blocks that ran and how the values changed, and only then fix it.
+        text: The answer is A. Please check a suspected cause against the blocks that ran and how the values changed, and only then fix it.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: caution-0
-        text: With concurrency, the order isn't always fixed. Don't assume that "A always goes first". Look at which script changed what.
+        text: With concurrency, the order is not always fixed. How threads take turns is a deep subject, and... in any case, please do not assume that "A always goes first". Look at which script changed what.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: caution-1
-        text: Temporary waits and pauses are for investigating. They don't fix the bug. I'll put everything back as it was and then check again.
+        text: That sounds like a long story. So, waits and pauses are tools for looking. They don't fix the bug. I put everything back as it was, and check again!
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -284,8 +284,8 @@ scenes:
           - moko
         anchor: takeaway
         text: |-
-          I'll check for myself what I used and what happened.
-          I'll check a suspected cause against the blocks that ran and how the values changed before I fix it.
+          I'll run it and check for myself.
+          Even if something looks fishy, I don't fix it straight away. First I look at the blocks that ran and the values!
         waitFor: advance
 bubbleStyles:
   pura:

@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: "得点が2になる原因を、表示しているブロックだけ見て探していた。掲示板だけ見て、誰が書いたか探してたみたい。"
+        text: "得点が2になる原因を、表示しているブロックだけ見て探してた。掲示板だけ見て、誰が書いたか探してたみたい。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 必要なのは得点を表示する場所より、得点を書き換える場所を探すことかな？
+        text: "よいところに気づきましたね。探したいのは、得点を表示する場所より、得点を書き換える場所でしょうか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: うん。誰が何回足しているのかを知りたい。
+        text: "うん。誰が何回足してるのか知りたい。犯人さがし！"
         waitFor: advance
     - goto: feature
   feature:
@@ -58,22 +58,22 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: capability
-        text: 得点を読む処理と書き換える処理を区別し、同じメッセージから始まる加点を探せます。
+        text: "ここでは、得点を読む処理と書き換える処理を区別し、同じメッセージから始まる加点を探せるようになります。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: feature-0
-        text: 得点のブロックが多いから、全部に「容疑者」と書こう。
+        text: "得点のブロック、多すぎ。めんどくさいから、全部に「容疑者」って書いとこう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: feature-1
         text:
-          - "今回は得点が多くなるので、まず「"
+          - "全員を疑わなくても大丈夫ですよ。今回は得点が多くなるので、まず「"
           - span: {text: "得点を変える", style: keyword}
-          - "」処理から探す。"
+          - "」処理から探しましょう。"
           - span: {text: "値を表示するだけ", style: keyword}
-          - "の処理は別の役割だよ。"
+          - "の処理は別の役割です。"
         figure:
           asset: figure_debugging_find
           alt: "「得点」の検索結果を、読む処理と書き換える処理に分ける。書き換えるのは0にする初期化と、採点係A・Bの＋1。AとBが同じ合図で両方動くことが二重加点の候補。"
@@ -82,12 +82,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-2
-        text: 検索結果から講座用スプライトの右上と右下の受信処理を開こう。採点係A・Bの両方が同じ「星を取った」を受け取り、得点に1を足す。
+        text: "検索結果から、講座用スプライトの右上と右下の受信処理を開いてください。採点係A・Bの両方が同じ「星を取った」を受け取り、得点に1を足しています。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 「得点を書き換える場所」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        text: "「得点を書き換える場所」、ぼくも探してみたい。どこを触って、何を見ればいいの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -101,19 +101,19 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: code.workspace
-        text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。
+        text: "講座用スプライトのコード画面で、練習に使うブロックを確認しましょう。念のため、別の作品で試すときは、その作品を先に保存してください。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現します。DとTのかたまりをコード画面でクリックして試しましょう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-0
         point: project.search
-        text: エディタ上部の検索欄に「得点」を入力し、講座用スプライトにある使用箇所を探そう。
+        text: "エディタ上部の検索欄に「得点」を入力し、講座用スプライトにある使用箇所を探してください。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-1
         point: {block: addA}
-        text: 検索結果から「得点を1ずつ変える」を開くね。右上の受信スクリプトが採点係A、右下が採点係Bだよ。
+        text: "検索結果から「得点を1ずつ変える」を開くね。右上の受信スクリプトが採点係A、右下が採点係Bか。"
         figure:
           asset: blocks_find_change
           alt: "「星を取ったを受け取ったとき」の台本が二つ並んでいます。上が採点係A、下が採点係Bで、どちらの「得点を1ずつ変える」も赤い枠で囲まれています。"
@@ -122,7 +122,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-2
-        text: 二つの帽子にあるメッセージ名を見比べよう。同じ「星を取った（講座…）」から、それぞれ1点を加えている。
+        text: "二つの帽子にあるメッセージ名を見比べましょう。同じ「星を取った（講座…）」から、それぞれ1点を加えています。"
         figure:
           asset: blocks_find_hats
           alt: "採点係Aと採点係Bの台本が上下に並んでいます。どちらの帽子ブロックも同じ「星を取った」を選んでいて、二つの帽子が赤い枠で囲まれています。"
@@ -131,7 +131,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: practice-3
-        text: 「得点を0にする」初期化と、「得点と言う」読み取りは役割が違うね。二重加点の候補を、二つの変更ブロックに絞ろう。
+        text: "「得点を0にする」は初期化、「得点と言う」は読み取り。この二つは無実！ 二重加点の容疑者は、変更ブロック二つだけだ。"
         figure:
           asset: blocks_find_candidates
           alt: "上はDキーの台本で、「得点を0にする」と「得点と言う」は枠なしです。下の二つの受信スクリプトにある「得点を1ずつ変える」だけが赤い枠で囲まれています。"
@@ -150,33 +150,33 @@ scenes:
         styles: [pura]
         anchor: question
         text: |-
-          この場面で試すなら、どちら？
+          この場面で試すなら、どちらでしょうか？
           A：変数を表示するブロックだけ調べる
           B：値を更新するブロックを探す
-          自分の答えを考えてから、ステージをクリックして説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読んでくださいね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: explanation
-        text: B。値の読み取りと書き換えを区別すれば、見るべきスクリプトを絞れる。
+        text: "答えはBです。値の読み取りと書き換えを区別すれば、見るべきスクリプトを絞れます。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: caution-0
-        text: 検索結果の数だけでは実行回数は分からない。帽子の条件と前後の流れを読む。
+        text: "ちなみに、検索結果の数だけでは実行回数は分かりません。帽子の条件と前後の流れも読んでくださいね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: caution-1
-        text: この教材では採点係A・Bは一つのスプライト内の二つの処理。別スプライトを探す必要はない。
+        text: "ここの採点係A・Bは、一つのスプライトの中の二つの処理だよね。別スプライトまで探さなくていいの、助かる。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: takeaway
         text: |-
-          操作した場所と結果を自分で確かめるね。
-          値の読み取りと書き換えを区別すれば、見るべきスクリプトを絞れる。
+          ぼくも動かして確かめるね。
+          値を読むだけのやつと、書き換えるやつを分ける。そしたら、見るスクリプトがぐっと減る！
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

@@ -9,24 +9,24 @@ strings:
     en: Separate the expected result from the actual one, and reproduce a bug from the same starting state every time.
 lines:
   want:
-    ja: 星を一個取っただけなのに得点が2になった。確実に再現したい。星にボーナスを頼んだ覚えはないんだけど。
-    en: I collected just one star, but the score became 2. I want to be able to make it happen every time. I don't remember asking the star for a bonus.
+    ja: 星を一個取っただけなのに、得点が2になった。なんで？ 大盛りを頼んだ覚えはないんだけど。
+    en: I collected just one star, but the score became 2. Why? I don't remember ordering a large.
   clarify:
-    ja: 本来の得点は1で、同じ操作をやり直しても2になるかを調べたいのかな？
-    en: So the score should be 1, and you want to find out whether it becomes 2 again when you do the same thing again?
+    ja: 本来の得点は1ですよね。同じ操作をやり直しても2になるか、調べてみたいですか？
+    en: The score should be 1. Would you like to find out whether it becomes 2 again when you do the same thing again?
   answer:
-    ja: そう。最初の得点をそろえて、操作と結果を残したい。
-    en: Yes. I want to start from the same score each time, and keep a record of what I did and what happened.
+    ja: 調べたい。最初の得点をそろえて、やったことと結果をメモする。
+    en: Yeah. I'll start from the same score each time, and note what I did and what happened.
   capability:
-    ja: 期待した結果と実際の結果を分け、毎回同じ初期状態から不具合を再現できます。
-    en: You can separate the expected result from the actual one, and reproduce a bug from the same starting state every time.
+    ja: ここでは、期待した結果と実際の結果を分け、毎回同じ初期状態から不具合を再現できるようになります。
+    en: Here you will learn to separate the expected result from the actual one, and to reproduce a bug from the same starting state every time.
   feature-0:
-    ja: 星一つで2点！ サービス精神の旺盛なバグだ。
-    en: Two points for one star! What a generous bug.
+    ja: 星一つで2点！ 太っ腹なバグだ。このままでもいいかも？
+    en: Two points for one star! What a generous bug. Maybe we can keep it?
   feature-1:
-    ja: まず何を期待したかと、実際に何が起きたかを言おう。Dキーは得点を0にして星を1個取ったことを再現する。
+    ja: お得ですが、直しましょう。まず何を期待したかと、実際に何が起きたかを言葉にします。Dキーは得点を0にして、星を1個取ったことを再現します。
     en:
-      - "First, say "
+      - "It is a bargain, but let us fix it. First, put into words "
       - span:
           text: what you expected
           style: keyword
@@ -43,17 +43,17 @@ lines:
         ja: 同じ手順で再現する
         en: Reproduce it with the same steps
   feature-2:
-    ja: 同じ入力で何度も2点になるなら、他の人にも再現してもらえる。作品をいきなり書き換えず、調べる状態を残しておこう。
-    en: If the same input gives 2 points every time, other people can reproduce it too. Don't start changing the project yet. Keep it in the state you want to investigate.
+    ja: 同じ入力で何度も2点になるなら、他の人にも再現してもらえます。作品をいきなり書き換えず、調べる状態を残しておいてくださいね。
+    en: If the same input gives 2 points every time, other people can reproduce it too. Please do not start changing the project yet. Keep it in the state you want to investigate.
   feature-3:
-    ja: D キーを一度押せば、得点を初期化して星を一個取るところまで再現できる。期待は1点、表示は2点だね。
-    en: One press of D resets the score and collects one star. We expect 1 point, but it shows 2.
+    ja: D キーを一回押すだけで、得点を初期化して星を一個取るとこまでやってくれるの？ 楽ちん！ 期待は1点、表示は2点だ。
+    en: One press of D resets the score and collects one star for me? So easy! We expect 1 point, but it shows 2.
   how:
-    ja: 「同じ手順で再現する」を自分でも試したいな。どこを操作して、何を確かめればいいの？
-    en: I want to try "Reproduce it with the same steps" for myself. What do I use, and what should I check?
+    ja: 「同じ手順で再現する」、ぼくもやってみる。どこを触って、何を見ればいいの？
+    en: I'll try "Reproduce it with the same steps", too. What do I touch, and what do I look at?
   practice-0:
-    ja: Dのかたまりをクリックし、変数「得点」を確認しよう。0に初期化してから「星を取った」を送るので、結果は2になる。
-    en: Click the D script, then check the "score" variable. The script resets it to 0 and then sends "star collected", so the result is 2.
+    ja: Dのかたまりをクリックし、変数「得点」を確認してください。0に初期化してから「星を取った」を送るので、結果は2になります。
+    en: Please click the D script, then check the "score" variable. The script resets it to 0 and then sends "star collected", so the result is 2.
     figure:
       alt:
         ja: 上はDキーの台本で「得点を0にする」と「星を取ったを送って待つ」が赤い枠です。その下に「星を取ったを受け取ったとき」の台本が二つあり、どちらの「得点を1ずつ変える」も赤い枠で囲まれています。
@@ -62,8 +62,8 @@ lines:
         ja: Dのかたまり（赤い枠：得点を0にする・星を取ったを送って待つ）と、受け取って足す二か所（赤い枠）
         en: The D script ("set score to 0" and "broadcast star collected and wait") and the two places that receive the message and add, outlined in red
   practice-1:
-    ja: 同じDのかたまりをもう一度クリックするね。前の2を引き継がず、また0から2になるかを見る。
-    en: I'll click the same D script again, and see whether it goes from 0 to 2 again instead of carrying on from the last 2.
+    ja: 同じDのかたまりを、もう一回クリック。前の2に足されないで、また0から2になるかな？
+    en: I click the same D script again. Does it go from 0 to 2 again, instead of carrying on from the last 2?
     figure:
       alt:
         ja: Dを1回実行した後も、もう一度実行した後も、得点は2。
@@ -72,38 +72,38 @@ lines:
         ja: 何度実行しても2点（期待は1点）
         en: 2 points every time (1 expected)
   practice-2:
-    ja: 「得点0から星を一つ取る、期待1、実際2」と、入力・期待・観測を一行ずつ書こう。
-    en: 'Write one line each for the input, what you expected and what you saw: "Collect one star from score 0; expected 1; actual 2".'
+    ja: では記録しましょう。「得点0から星を一つ取る、期待1、実際2」と、入力・期待・観測を一行ずつ書いてください。
+    en: 'Now let us record it. Please write one line each for the input, what you expected and what you saw: "Collect one star from score 0; expected 1; actual 2".'
   practice-3:
-    ja: 作品全体からのキーワード検索で「得点」を探し、どこが得点を書いているかを次の単元で調べるね。
-    en: In the next unit, I'll search the whole project for "score" and find out what is changing it.
+    ja: 次の単元では、作品全体からのキーワード検索で「得点」を探すんだって。誰が書き換えてるのか、気になる！
+    en: In the next unit, we search the whole project for "score". I want to know who's changing it!
   question:
     ja: |-
-      この場面で試すなら、どちら？
+      この場面で試すなら、どちらでしょうか？
       A：Dを一度押すと期待1点、実際2点
       B：なんとなく得点がおかしい
-      自分の答えを考えてから、ステージをクリックして説明を読もう。
+      自分の答えを考えてから、ステージをクリックして説明を読んでくださいね。
     en: |-
       Which would you try here?
       A: Press D once: expected 1 point, got 2
       B: The score seems wrong somehow
-      Decide on your answer, then click the stage to read the explanation.
+      Please decide on your answer, then click the stage to read the explanation.
   explanation:
-    ja: A。キー、初期値、期待値と実際の値がそろうと、原因を調べる出発点が決まる。
-    en: A. Once you have the key, the starting value, the expected value and the actual value, you have a starting point for finding the cause.
+    ja: 答えはAです。キー、初期値、期待値と実際の値がそろうと、原因を調べる出発点が決まります。
+    en: The answer is A. Once you have the key, the starting value, the expected value and the actual value, you have a starting point for finding the cause.
   caution-0:
-    ja: 再現のための初期化と、本来直す処理を区別しよう。得点を毎回0にするだけでは二重加点の原因は直らない。
-    en: Don't mix up the reset you use to reproduce the bug with the script you need to fix. Setting the score to 0 every time doesn't remove the cause of the double points.
+    ja: 念のため、再現のための初期化と、本来直す処理は区別してください。得点を毎回0にするだけでは、二重加点の原因は直りませんよ。
+    en: To be safe, please do not mix up the reset you use to reproduce the bug with the script you need to fix. Setting the score to 0 every time does not remove the cause of the double points.
   caution-1:
-    ja: 画面表示が遅れているだけか、変数そのものが2なのかを区別するため、選択したスプライトの変数も確認する。
-    en: The display might just be late, or the variable itself might be 2. To tell which, I'll also check the variable in the selected sprite.
+    ja: 画面が遅れてるだけかもしれないし、変数がほんとに2かもしれない。選択したスプライトの変数も見とくね。
+    en: The display might just be late, or the variable might really be 2. I'll look at the variable in the selected sprite, too.
   takeaway:
     ja: |-
-      操作した場所と結果を自分で確かめるね。
-      キー、初期値、期待値と実際の値がそろうと、原因を調べる出発点が決まる。
+      ぼくも動かして確かめるね。
+      キー、初期値、期待値、実際の値。この四つをメモしたら、調査スタート！
     en: |-
-      I'll check for myself what I used and what happened.
-      Once I have the key, the starting value, the expected value and the actual value, I have a starting point for finding the cause.
+      I'll run it and check for myself.
+      The key, the starting value, the expected value and the actual value. Once I've noted those four, the investigation begins!
 figures:
   figures/reproduce.svg:
     - ja: 同じ手順で再現する

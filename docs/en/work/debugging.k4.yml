@@ -46,19 +46,19 @@ scenes:
         styles:
           - moko
         anchor: debugging-reproduce__want
-        text: I collected just one star, but the score became 2. I want to be able to make it happen every time. I don't remember asking the star for a bonus.
+        text: I collected just one star, but the score became 2. Why? I don't remember ordering a large.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: debugging-reproduce__clarify
-        text: So the score should be 1, and you want to find out whether it becomes 2 again when you do the same thing again?
+        text: The score should be 1. Would you like to find out whether it becomes 2 again when you do the same thing again?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: debugging-reproduce__answer
-        text: Yes. I want to start from the same score each time, and keep a record of what I did and what happened.
+        text: Yeah. I'll start from the same score each time, and note what I did and what happened.
         waitFor: advance
     - goto: debugging-reproduce__feature
   debugging-reproduce__feature:
@@ -87,20 +87,20 @@ scenes:
         styles:
           - pura
         anchor: debugging-reproduce__capability
-        text: You can separate the expected result from the actual one, and reproduce a bug from the same starting state every time.
+        text: Here you will learn to separate the expected result from the actual one, and to reproduce a bug from the same starting state every time.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: debugging-reproduce__feature-0
-        text: Two points for one star! What a generous bug.
+        text: Two points for one star! What a generous bug. Maybe we can keep it?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: debugging-reproduce__feature-1
         text:
-          - "First, say "
+          - "It is a bargain, but let us fix it. First, put into words "
           - span:
               text: what you expected
               style: keyword
@@ -118,19 +118,19 @@ scenes:
         styles:
           - pura
         anchor: debugging-reproduce__feature-2
-        text: If the same input gives 2 points every time, other people can reproduce it too. Don't start changing the project yet. Keep it in the state you want to investigate.
+        text: If the same input gives 2 points every time, other people can reproduce it too. Please do not start changing the project yet. Keep it in the state you want to investigate.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: debugging-reproduce__feature-3
-        text: One press of D resets the score and collects one star. We expect 1 point, but it shows 2.
+        text: One press of D resets the score and collects one star for me? So easy! We expect 1 point, but it shows 2.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: debugging-reproduce__how
-        text: I want to try "Reproduce it with the same steps" for myself. What do I use, and what should I check?
+        text: I'll try "Reproduce it with the same steps", too. What do I touch, and what do I look at?
         waitFor: advance
     - goto: debugging-reproduce__practice
   debugging-reproduce__practice:
@@ -160,7 +160,7 @@ scenes:
           - pura
         anchor: debugging-reproduce__prepare
         point: code.workspace
-        text: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. Here, one sprite holds two receiving scripts, Scorers A and B, which reproduce the bug. Click the D and T scripts in the code area to try them.
+        text: Please look at the practice blocks in the lesson sprite's code. If you want to try this in another project, please save that project first. Here, one sprite holds two receiving scripts, Scorers A and B, which reproduce the bug. Click the D and T scripts in the code area to try them.
         waitFor: advance
     - Pura.say:
         styles:
@@ -168,7 +168,7 @@ scenes:
         anchor: debugging-reproduce__practice-0
         point:
           block: key
-        text: Click the D script, then check the "score" variable. The script resets it to 0 and then sends "star collected", so the result is 2.
+        text: Please click the D script, then check the "score" variable. The script resets it to 0 and then sends "star collected", so the result is 2.
         figure:
           asset: blocks_reproduce_d
           alt: The D key script is at the top, with "set score to 0" and "broadcast star collected and wait" outlined in red. Below it are two "when I receive star collected" scripts, with "change score by 1" outlined in red in both.
@@ -180,7 +180,7 @@ scenes:
         anchor: debugging-reproduce__practice-1
         point:
           block: key
-        text: I'll click the same D script again, and see whether it goes from 0 to 2 again instead of carrying on from the last 2.
+        text: I click the same D script again. Does it go from 0 to 2 again, instead of carrying on from the last 2?
         figure:
           asset: result_reproduce_practice_1
           alt: The score is 2 after running D once, and still 2 after running it again.
@@ -190,14 +190,14 @@ scenes:
         styles:
           - pura
         anchor: debugging-reproduce__practice-2
-        text: 'Write one line each for the input, what you expected and what you saw: "Collect one star from score 0; expected 1; actual 2".'
+        text: 'Now let us record it. Please write one line each for the input, what you expected and what you saw: "Collect one star from score 0; expected 1; actual 2".'
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: debugging-reproduce__practice-3
         point: project.search
-        text: In the next unit, I'll search the whole project for "score" and find out what is changing it.
+        text: In the next unit, we search the whole project for "score". I want to know who's changing it!
         waitFor: advance
     - goto: debugging-reproduce__more
   debugging-reproduce__more:
@@ -230,25 +230,25 @@ scenes:
           Which would you try here?
           A: Press D once: expected 1 point, got 2
           B: The score seems wrong somehow
-          Decide on your answer, then click the stage to read the explanation.
+          Please decide on your answer, then click the stage to read the explanation.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: debugging-reproduce__explanation
-        text: A. Once you have the key, the starting value, the expected value and the actual value, you have a starting point for finding the cause.
+        text: The answer is A. Once you have the key, the starting value, the expected value and the actual value, you have a starting point for finding the cause.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: debugging-reproduce__caution-0
-        text: Don't mix up the reset you use to reproduce the bug with the script you need to fix. Setting the score to 0 every time doesn't remove the cause of the double points.
+        text: To be safe, please do not mix up the reset you use to reproduce the bug with the script you need to fix. Setting the score to 0 every time does not remove the cause of the double points.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: debugging-reproduce__caution-1
-        text: The display might just be late, or the variable itself might be 2. To tell which, I'll also check the variable in the selected sprite.
+        text: The display might just be late, or the variable might really be 2. I'll look at the variable in the selected sprite, too.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -256,8 +256,8 @@ scenes:
           - moko
         anchor: debugging-reproduce__takeaway
         text: |-
-          I'll check for myself what I used and what happened.
-          Once I have the key, the starting value, the expected value and the actual value, I have a starting point for finding the cause.
+          I'll run it and check for myself.
+          The key, the starting value, the expected value and the actual value. Once I've noted those four, the investigation begins!
         waitFor: advance
     - goto: debugging-find__motivation
   debugging-find__motivation:
@@ -292,13 +292,13 @@ scenes:
         styles:
           - pura
         anchor: debugging-find__clarify
-        text: So what you need to find isn't where the score is shown, but where it gets changed?
+        text: You noticed something important. So what you need to find is not where the score is shown, but where it gets changed?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: debugging-find__answer
-        text: Yes. I want to know who is adding to it, and how many times.
+        text: Yeah. I want to know who's adding to it, and how many times. Let's catch the culprit!
         waitFor: advance
     - goto: debugging-find__feature
   debugging-find__feature:
@@ -327,20 +327,20 @@ scenes:
         styles:
           - pura
         anchor: debugging-find__capability
-        text: You can tell scripts that read the score from scripts that change it, and find every place that adds points for the same message.
+        text: Here you will learn to tell scripts that read the score from scripts that change it, and to find every place that adds points for the same message.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: debugging-find__feature-0
-        text: There are so many score blocks. I'll label every one of them "suspect".
+        text: There are way too many score blocks. I can't be bothered, so I'll label every one of them "suspect".
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: debugging-find__feature-1
         text:
-          - "This time the score is too high, so first look for scripts that "
+          - "You do not have to suspect them all. This time the score is too high, so first let us look for scripts that "
           - span:
               text: change the score
               style: keyword
@@ -358,13 +358,13 @@ scenes:
         styles:
           - pura
         anchor: debugging-find__feature-2
-        text: From the search results, open the receiving scripts at the upper right and lower right of the lesson sprite. Scorers A and B both receive the same "star collected" message, and each adds 1 to the score.
+        text: From the search results, please open the receiving scripts at the upper right and lower right of the lesson sprite. Scorers A and B both receive the same "star collected" message, and each adds 1 to the score.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: debugging-find__how
-        text: I want to find where the score changes for myself. What do I use, and what should I check?
+        text: I want to find where the score changes, too. What do I touch, and what do I look at?
         waitFor: advance
     - goto: debugging-find__practice
   debugging-find__practice:
@@ -394,14 +394,14 @@ scenes:
           - pura
         anchor: debugging-find__prepare
         point: code.workspace
-        text: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. Here, one sprite holds two receiving scripts, Scorers A and B, which reproduce the bug. Click the D and T scripts in the code area to try them.
+        text: Please look at the practice blocks in the lesson sprite's code. If you want to try this in another project, please save that project first. Here, one sprite holds two receiving scripts, Scorers A and B, which reproduce the bug. Click the D and T scripts in the code area to try them.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: debugging-find__practice-0
         point: project.search
-        text: Type "score" in the search box at the top of the editor, and find where the lesson sprite uses it.
+        text: Please type "score" in the search box at the top of the editor, and find where the lesson sprite uses it.
         waitFor: advance
     - Moko.say:
         styles:
@@ -419,7 +419,7 @@ scenes:
         styles:
           - pura
         anchor: debugging-find__practice-2
-        text: Compare the message names in the two hat blocks. Both start from the same "star collected" message, and each adds 1 point.
+        text: Let us compare the message names in the two hat blocks. Both start from the same "star collected" message, and each adds 1 point.
         figure:
           asset: blocks_find_hats
           alt: The scripts of Scorer A and Scorer B, one above the other. Both hat blocks have the same "star collected" message selected, and both are outlined in red.
@@ -429,7 +429,7 @@ scenes:
         styles:
           - moko
         anchor: debugging-find__practice-3
-        text: '"set score to 0" resets the score and "say score" only reads it, so they have different jobs. That narrows the suspects for the double points to the two change blocks.'
+        text: '"set score to 0" resets it, and "say score" only reads it. Those two are innocent! The only suspects for the double points are the two change blocks.'
         figure:
           asset: blocks_find_candidates
           alt: The D key script is at the top, with no outline on "set score to 0" or "say score". Only "change score by 1" in the two receiving scripts below is outlined in red.
@@ -467,25 +467,25 @@ scenes:
           Which would you try here?
           A: Check only the blocks that show the variable
           B: Look for the blocks that update the value
-          Decide on your answer, then click the stage to read the explanation.
+          Please decide on your answer, then click the stage to read the explanation.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: debugging-find__explanation
-        text: B. Telling reads from changes narrows down which scripts you need to look at.
+        text: The answer is B. Telling reads from changes narrows down which scripts you need to look at.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: debugging-find__caution-0
-        text: The number of search results doesn't tell you how many times something runs. Read the hat's condition and the blocks before and after.
+        text: By the way, the number of search results does not tell you how many times something runs. Please read the hat's condition and the blocks before and after as well.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: debugging-find__caution-1
-        text: In this lesson, Scorers A and B are two scripts in one sprite. You don't need to look in other sprites.
+        text: Here, Scorers A and B are two scripts in one sprite. I don't have to look in other sprites. Phew.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -493,8 +493,8 @@ scenes:
           - moko
         anchor: debugging-find__takeaway
         text: |-
-          I'll check for myself what I used and what happened.
-          Telling reads from changes narrows down which scripts to look at.
+          I'll run it and check for myself.
+          Sort the ones that only read from the ones that change. Then there are far fewer scripts to look at!
         waitFor: advance
     - goto: debugging-pause__motivation
   debugging-pause__motivation:
@@ -523,19 +523,19 @@ scenes:
         styles:
           - moko
         anchor: debugging-pause__want
-        text: I don't want to just imagine that both scripts added points. When I say it "probably ran", that's about as reliable as when I say I "probably did my homework".
+        text: I don't want to just imagine that both scripts added points. "It probably ran" is about as reliable as me saying I "probably did my homework".
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: debugging-pause__clarify
-        text: So you want to choose where to pause, and watch the score go from 0 to 1 and then to 2?
+        text: That does need checking. Would you like to choose where to pause, and watch the score go from 0 to 1 and then to 2?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: debugging-pause__answer
-        text: Yes. I want to record which block ran and what the value was at that point.
+        text: That's it. I want to note which block ran and what the value was, as a pair.
         waitFor: advance
     - goto: debugging-pause__feature
   debugging-pause__feature:
@@ -564,20 +564,20 @@ scenes:
         styles:
           - pura
         anchor: debugging-pause__capability
-        text: You can choose where to pause, and watch which blocks ran and how the variables changed.
+        text: Please leave it to me. I will show you how to choose where to pause, and watch which blocks ran and how the variables changed.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: debugging-pause__feature-0
-        text: Pura, did the blocks confess when you got out the magnifying glass?
+        text: Pura, why the magnifying glass? Do the blocks confess when you look through it?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: debugging-pause__feature-1
         text:
-          - "Let's pause just before a block runs. Turn on the debugger, then right-click a command block that adds points and set a "
+          - "They do not confess, but you can pause just before one runs and observe it. Please turn on the debugger, then right-click a command block that adds points and set a "
           - span:
               text: breakpoint
               style: keyword
@@ -591,13 +591,13 @@ scenes:
         styles:
           - pura
         anchor: debugging-pause__feature-2
-        text: Press D. When it pauses, read the thread and the score. Resume, and check whether the other scoring script runs too. You don't need to assume which one goes first.
+        text: Press D. When it pauses, read the thread and the score. Resume, and check whether the other scoring script runs too. To be safe, please do not assume which one goes first.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: debugging-pause__how
-        text: I want to try "Pause and follow the path" for myself. What do I use, and what should I check?
+        text: I want to try "Pause and follow the path", too. What do I touch, and what do I look at?
         waitFor: advance
     - goto: debugging-pause__practice
   debugging-pause__practice:
@@ -627,7 +627,7 @@ scenes:
           - pura
         anchor: debugging-pause__prepare
         point: code.workspace
-        text: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. Here, one sprite holds two receiving scripts, Scorers A and B, which reproduce the bug. Click the D and T scripts in the code area to try them.
+        text: Please look at the practice blocks in the lesson sprite's code. If you want to try this in another project, please save that project first. Here, one sprite holds two receiving scripts, Scorers A and B, which reproduce the bug. Click the D and T scripts in the code area to try them.
         waitFor: advance
     - Pura.say:
         styles:
@@ -635,13 +635,13 @@ scenes:
         anchor: debugging-pause__practice-0
         point:
           block: key
-        text: First check that D gives 2 points. Then open the debugger and show the scripts in the lesson sprite that add points.
+        text: First, please check that D gives 2 points. Then open the debugger and show the scripts in the lesson sprite that add points.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: debugging-pause__practice-1
-        text: When the debugger is on, I'll open the menu of the command block that adds points and choose to set a breakpoint. When I run D, it pauses just before that block, so I can read the score.
+        text: If the debugger is on, I open the menu of the block that adds points and choose to set a breakpoint. When I run D, it pauses just before that block, so I read the score.
         figure:
           asset: blocks_pause_breakpoint
           alt: The receiving scripts of Scorer A (top) and Scorer B (bottom). "change score by 1", where you set a breakpoint from the menu, is outlined in red in both.
@@ -653,7 +653,7 @@ scenes:
         anchor: debugging-pause__practice-2
         point:
           block: addB
-        text: If you can't use the pause feature, put a temporary "wait 1 seconds" before the block that adds points in Scorer B, and watch the score go from 1 to 2. When you've finished investigating, take out the wait, and remove any breakpoints you set from the same menu.
+        text: If you cannot use the pause feature, put a temporary "wait 1 seconds" before the block that adds points in Scorer B, and watch the score go from 1 to 2. When you have finished investigating, please take out the wait, and remove any breakpoints you set from the same menu.
         figure:
           asset: blocks_pause_wait
           alt: Scorer B's script. "change score by 1" under "when I receive star collected" is outlined in red. "wait 1 seconds" goes between the hat and this block.
@@ -663,7 +663,7 @@ scenes:
         styles:
           - moko
         anchor: debugging-pause__practice-3
-        text: I'll write down the value next to each receiving script, A and B, and check that the final value is 2 whichever one adds first.
+        text: Is it 2 in the end, whichever one goes first? I'll write the value next to each receiving script, A and B.
         figure:
           asset: result_pause_practice_3
           alt: "\"wait 1 seconds\" is outlined in red under Scorer B's hat. The score is 1 right after D, and 2 one second later."
@@ -700,25 +700,25 @@ scenes:
           Which would you try here?
           A: Pause before the scoring scripts
           B: Only compare how the stage looks
-          Decide on your answer, then click the stage to read the explanation.
+          Please decide on your answer, then click the stage to read the explanation.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: debugging-pause__explanation
-        text: A. Check a suspected cause against the blocks that ran and how the values changed, and only then fix it.
+        text: The answer is A. Please check a suspected cause against the blocks that ran and how the values changed, and only then fix it.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: debugging-pause__caution-0
-        text: With concurrency, the order isn't always fixed. Don't assume that "A always goes first". Look at which script changed what.
+        text: With concurrency, the order is not always fixed. How threads take turns is a deep subject, and... in any case, please do not assume that "A always goes first". Look at which script changed what.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: debugging-pause__caution-1
-        text: Temporary waits and pauses are for investigating. They don't fix the bug. I'll put everything back as it was and then check again.
+        text: That sounds like a long story. So, waits and pauses are tools for looking. They don't fix the bug. I put everything back as it was, and check again!
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -726,8 +726,8 @@ scenes:
           - moko
         anchor: debugging-pause__takeaway
         text: |-
-          I'll check for myself what I used and what happened.
-          I'll check a suspected cause against the blocks that ran and how the values changed before I fix it.
+          I'll run it and check for myself.
+          Even if something looks fishy, I don't fix it straight away. First I look at the blocks that ran and the values!
         waitFor: advance
     - goto: debugging-repair__motivation
   debugging-repair__motivation:
@@ -756,19 +756,19 @@ scenes:
         styles:
           - moko
         anchor: debugging-repair__want
-        text: I want to make one small change to see whether stopping one of the two adds brings the score to 1. If I fixed everything at once, I couldn't tell which change worked.
+        text: If I stop one of the two adds, does the score come to 1? It's like seasoning. Change everything at once, and you can't tell which one worked.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: debugging-repair__clarify
-        text: So you'll change only the points Scorer B adds, and leave the reset and Scorer A as they are?
+        text: That is a good example. So you will change only the points Scorer B adds, and leave the reset and Scorer A as they are. Is that right?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: debugging-repair__answer
-        text: Yes. I want to change B's 1 to 0 and compare before and after.
+        text: Yeah. I want to change B's 1 to 0 and compare before and after.
         waitFor: advance
     - goto: debugging-repair__feature
   debugging-repair__feature:
@@ -797,20 +797,20 @@ scenes:
         styles:
           - pura
         anchor: debugging-repair__capability
-        text: You can change just one suspected cause, then follow the same steps to see whether the result changes.
+        text: Certainly. Here we change just one suspected cause, then follow the same steps to see whether the result changes.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: debugging-repair__feature-0
-        text: I changed A and B, and the color of the score while I was at it.
+        text: ...And while I was saying that, I changed A and B, and the color of the score while I was at it.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: debugging-repair__feature-1
         text:
-          - "While you're checking the cause, "
+          - "Oh dear. While you are checking the cause, please "
           - span:
               text: take away only one of the two adds
               style: keyword
@@ -824,13 +824,13 @@ scenes:
         styles:
           - pura
         anchor: debugging-repair__feature-2
-        text: Follow the same steps again with D. If you get 1 point, your suspicion was right. In a real project, tidy up so that only one script is in charge of scoring.
+        text: Please follow the same steps again with D. If you get 1 point, your suspicion was right. In a real project, tidy up so that only one script is in charge of scoring.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: debugging-repair__how
-        text: I want to try "Fix just one place" for myself. What do I use, and what should I check?
+        text: "\"Fix just one place\". I'll do it properly this time. What do I touch, and what do I look at?"
         waitFor: advance
     - goto: debugging-repair__practice
   debugging-repair__practice:
@@ -860,7 +860,7 @@ scenes:
           - pura
         anchor: debugging-repair__prepare
         point: code.workspace
-        text: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. Here, one sprite holds two receiving scripts, Scorers A and B, which reproduce the bug. Click the D and T scripts in the code area to try them.
+        text: Please look at the practice blocks in the lesson sprite's code. If you want to try this in another project, please save that project first. Here, one sprite holds two receiving scripts, Scorers A and B, which reproduce the bug. Click the D and T scripts in the code area to try them.
         waitFor: advance
     - Pura.say:
         styles:
@@ -869,7 +869,7 @@ scenes:
         point:
           block: addB
           input: VALUE
-        text: In Scorer B at the lower right, change only the 1 in "change score by 1" to 0.
+        text: In Scorer B at the lower right, please change only the 1 in "change score by 1" to 0.
         figure:
           asset: blocks_repair_b
           alt: The receiving scripts of Scorer A (top) and Scorer B (bottom). Only "change score by 1" in Scorer B is outlined in red. Scorer A stays as it is.
@@ -881,7 +881,7 @@ scenes:
         anchor: debugging-repair__practice-1
         point:
           block: key
-        text: I'll leave Scorer A at the upper right and the reset under D as they are, and click the D script. Then I'll check that the score is 1.
+        text: Hands off Scorer A at the upper right and the reset under D... hands off... Then click the D script. Is the score 1?
         figure:
           asset: result_repair_practice_1
           alt: '"change score by 0" in Scorer B is outlined in red. The score after running D is 1.'
@@ -891,7 +891,7 @@ scenes:
         styles:
           - pura
         anchor: debugging-repair__practice-2
-        text: Run D again and make sure it gives 1 every time. When you run T too, "check result" becomes pass.
+        text: Please run D again and make sure it gives 1 every time. When you run T as well, just to be safe, "check result" becomes pass.
         figure:
           asset: blocks_repair_run
           alt: The D key script is at the top and the T key check script is below. The hats of these two scripts, which you click to run, are outlined in red.
@@ -901,7 +901,7 @@ scenes:
         styles:
           - moko
         anchor: debugging-repair__practice-3
-        text: When I fix a real project, I'll first read both scripts to see whether they do any other jobs. Then I'll put just one of them in charge of adding points.
+        text: When I fix a real project, I'll first read both scripts to see whether they do any other jobs. Then just one of them adds points.
         waitFor: advance
     - goto: debugging-repair__more
   debugging-repair__more:
@@ -934,25 +934,25 @@ scenes:
           Which would you try here?
           A: Delete both adds at once
           B: Adjust just one of the adds
-          Decide on your answer, then click the stage to read the explanation.
+          Please decide on your answer, then click the stage to read the explanation.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: debugging-repair__explanation
-        text: B. If you change just one place, you can link the difference in the result to that change.
+        text: The answer is B. If you change just one place, you can link the difference in the result to that change. Controlled experiments in science use the same idea, and... it is a long story, so let us go on.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: debugging-repair__caution-0
-        text: Setting B to 0 is practice for narrowing down the cause. Don't automatically delete effects or notifications that go with it.
+        text: Setting B to 0 is practice for narrowing down the cause. Please do not automatically delete effects or notifications that go with it.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: debugging-repair__caution-1
-        text: This unit starts from the original code with the bug. I won't assume that my edits from the last unit carried over. I'll check the starting values.
+        text: This unit starts from the original code with the bug, right? I won't assume that my fix from the last unit is still there. I'll look at the starting values.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -960,8 +960,8 @@ scenes:
           - moko
         anchor: debugging-repair__takeaway
         text: |-
-          I'll check for myself what I used and what happened.
-          If I change just one place, I can link the difference in the result to that change.
+          I'll run it and check for myself.
+          Change just one place. Then I can see right away what worked!
         waitFor: advance
     - goto: debugging-regression__motivation
   debugging-regression__motivation:
@@ -996,13 +996,13 @@ scenes:
         styles:
           - pura
         anchor: debugging-regression__clarify
-        text: So you want a check script for the promise that collecting one star from score 0 gives 1?
+        text: That is a wonderful attitude. How about writing a check script for the promise that collecting one star from score 0 gives 1?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: debugging-regression__answer
-        text: Yes. And first I want to make sure it fails on the version with the bug.
+        text: Nice. But first I want to see it really fail on the version with the bug. It's no use if it says everything passes.
         waitFor: advance
     - goto: debugging-regression__feature
   debugging-regression__feature:
@@ -1031,24 +1031,24 @@ scenes:
         styles:
           - pura
         anchor: debugging-regression__capability
-        text: You can keep a check that fails before the fix and passes after it, so you notice if the same bug comes back.
+        text: That is exactly what matters. If you keep a check that fails before the fix and passes after it, you notice when the same bug comes back.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: debugging-regression__feature-0
-        text: It works today, so let's just say it'll still work tomorrow.
+        text: But hey, it works today, so can't we just say it'll still work tomorrow?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: debugging-regression__feature-1
         text:
-          - "Projects change over time. The check script on the T key collects one star from score 0, then checks whether "
+          - "Unfortunately, projects change over time. The check script on the T key collects one star from score 0, then checks whether "
           - span:
               text: the score is 1
               style: keyword
-          - .
+          - " for you."
         figure:
           asset: figure_debugging_regression
           alt: "Keep the promise with a test. The three parts of a test. Set up: score = 0. Do: collect one star. Expect: if score = 1, T shows pass."
@@ -1064,7 +1064,7 @@ scenes:
         styles:
           - moko
         anchor: debugging-regression__how
-        text: I want to try "Keep the promise with a test" for myself. What do I use, and what should I check?
+        text: I'll try "Keep the promise with a test", too. What do I touch, and what do I look at?
         waitFor: advance
     - goto: debugging-regression__practice
   debugging-regression__practice:
@@ -1094,7 +1094,7 @@ scenes:
           - pura
         anchor: debugging-regression__prepare
         point: code.workspace
-        text: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. Here, one sprite holds two receiving scripts, Scorers A and B, which reproduce the bug. Click the D and T scripts in the code area to try them.
+        text: Please look at the practice blocks in the lesson sprite's code. If you want to try this in another project, please save that project first. Here, one sprite holds two receiving scripts, Scorers A and B, which reproduce the bug. Click the D and T scripts in the code area to try them.
         waitFor: advance
     - Pura.say:
         styles:
@@ -1102,7 +1102,7 @@ scenes:
         anchor: debugging-regression__practice-0
         point:
           block: tkey
-        text: While B is still 1, click the T script. "check result" becomes fail.
+        text: While B is still 1, please click the T script. "check result" becomes fail.
         figure:
           asset: blocks_regression_t
           alt: The check script on the T key. The hat, and "set check result to fail" under "else", are outlined in red.
@@ -1112,7 +1112,7 @@ scenes:
         styles:
           - moko
         anchor: debugging-regression__practice-1
-        text: T sets the score to 0, sends the message and waits for the receivers to finish, then checks whether the score is 1. I'll read what's inside the check too.
+        text: It really fails. T sets the score to 0, sends the message, waits for the receivers to finish, and checks whether the score is 1. I read what's inside the check, too.
         figure:
           asset: blocks_regression_check
           alt: The check script on the T key. "set score to 0", "broadcast star collected and wait", and the "score = 1" condition of the if block are outlined in red.
@@ -1125,7 +1125,7 @@ scenes:
         point:
           block: addB
           input: VALUE
-        text: Change the points B adds from 1 to 0, then run the same T again. Make sure it passes this time.
+        text: Now please change the points B adds from 1 to 0, and run the same T again. Make sure it passes this time.
         figure:
           asset: blocks_regression_b
           alt: Scorer B's receiving script. "change score by 1" is outlined in red. Change this 1 to 0, then run T again.
@@ -1135,7 +1135,7 @@ scenes:
         styles:
           - moko
         anchor: debugging-regression__practice-3
-        text: I'll record that the check could tell fail from pass, not just what the score showed. For other promises, such as collecting two stars, let's add separate checks.
+        text: I'll note that the check could tell fail from pass, not just what the score showed. For things like collecting two stars, I can add separate checks.
         figure:
           asset: result_regression_practice_3
           alt: '"change score by 0" in Scorer B is outlined in red. After running T, the score is 1 and the check result is pass.'
@@ -1172,25 +1172,25 @@ scenes:
           Which would you try here?
           A: It fails before the fix and passes after it
           B: Record a pass without looking at the result
-          Decide on your answer, then click the stage to read the explanation.
+          Please decide on your answer, then click the stage to read the explanation.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: debugging-regression__explanation
-        text: A. If you keep the steps and the expected value in a check, it's easier to find the same bug later.
+        text: The answer is A. If you keep the steps and the expected value in a check, it is easier to find the same bug later.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: debugging-regression__caution-0
-        text: "T checks just one case: collecting one star gives 1 point. It doesn't guarantee that every rule is right."
+        text: "Please note that T checks just one case: collecting one star gives 1 point. It does not guarantee that every rule is right."
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: debugging-regression__caution-1
-        text: If the expected value were taken automatically from the current score, the check would miss the same mistake. I'll decide on 1 first, from the rules.
+        text: Wouldn't it be easier to take the expected value automatically from the current score? ...Oh, that copies the mistake too. Then I decide on 1 first, from the rules.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -1198,8 +1198,8 @@ scenes:
           - moko
         anchor: debugging-regression__takeaway
         text: |-
-          I'll check for myself what I used and what happened.
-          If I keep the steps and the expected value in a check, it's easier to find the same bug later.
+          I'll run it and check for myself.
+          I keep the steps and the expected value in a check. Then if the same bug comes back, I notice right away!
         waitFor: advance
     - goto: debugging-handoff__motivation
   debugging-handoff__motivation:
@@ -1228,19 +1228,19 @@ scenes:
         styles:
           - moko
         anchor: debugging-handoff__want
-        text: I just told someone "it's fixed", and they didn't know what to check. On its own, "it's fixed" is about as convincing as me saying "I tidied up".
+        text: I told someone "it's fixed", and they said they didn't know what to check. On its own, "it's fixed" is about as convincing as me saying "I tidied up".
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: debugging-handoff__clarify
-        text: So you want a record that lets the other person do the same things and check the result again?
+        text: So you want a record that lets the other person do the same things and check the result again. Is that right?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: debugging-handoff__answer
-        text: Yes. I want to tell them what I changed, what D and T gave, and what I haven't tried yet.
+        text: Yeah. What I changed, what D and T gave, and what I haven't tried yet. That's all they need.
         waitFor: advance
     - goto: debugging-handoff__feature
   debugging-handoff__feature:
@@ -1269,20 +1269,20 @@ scenes:
         styles:
           - pura
         anchor: debugging-handoff__capability
-        text: You can hand your work on with separate notes on what you fixed, what you checked, and what still needs checking.
+        text: That is plenty. Here I will show you how to hand your work on with separate notes on what you fixed, what you checked, and what still needs checking.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: debugging-handoff__feature-0
-        text: My note will say, "I've been working hard since this morning."
+        text: "Here's my note: \"I've been working hard since this morning.\" Done!"
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: debugging-handoff__feature-1
         text:
-          - 'Write something the reader can check. For example: "Two receiving scripts were adding points; now only one does. Check the results with D and T." '
+          - 'Well done for working hard. But please write something the reader can check. For example: "Two receiving scripts were adding points; now only one does. Check the results with D and T." '
           - span:
               text: Keep the change and the checks separate
               style: keyword
@@ -1296,13 +1296,13 @@ scenes:
         styles:
           - pura
         anchor: debugging-handoff__feature-2
-        text: If you need to, also try collecting a different star, or what happens after a reset. With the test feature of the extension, you can write the same promise as a test that runs on its own.
+        text: If you need to, please also try collecting a different star, or what happens after a reset. With the test feature of the extension, you can write the same promise as a test that runs on its own, and it is so handy that... excuse me, let us move on.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: debugging-handoff__how
-        text: I want to try "Write down why you fixed it" for myself. What do I use, and what should I check?
+        text: I want to try "Write down why you fixed it", too. What do I touch, and what do I look at?
         waitFor: advance
     - goto: debugging-handoff__practice
   debugging-handoff__practice:
@@ -1332,7 +1332,7 @@ scenes:
           - pura
         anchor: debugging-handoff__prepare
         point: code.workspace
-        text: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. Here, one sprite holds two receiving scripts, Scorers A and B, which reproduce the bug. Click the D and T scripts in the code area to try them.
+        text: Please look at the practice blocks in the lesson sprite's code. If you want to try this in another project, please save that project first. Here, one sprite holds two receiving scripts, Scorers A and B, which reproduce the bug. Click the D and T scripts in the code area to try them.
         waitFor: advance
     - Pura.say:
         styles:
@@ -1341,7 +1341,7 @@ scenes:
         point:
           block: addB
           input: VALUE
-        text: In this unit too, change the 1 in the buggy Scorer B to 0, and check that D gives 1 point and T passes.
+        text: In this unit too, please change the 1 in the buggy Scorer B to 0, and check that D gives 1 point and T passes.
         figure:
           asset: blocks_handoff_fix
           alt: Scorer B's receiving script is at the top, with "change score by 1" outlined in red. Below are the D key and T key scripts, with both hats outlined in red.
@@ -1351,7 +1351,7 @@ scenes:
         styles:
           - moko
         anchor: debugging-handoff__practice-1
-        text: "I'll write the reason for the change: \"Two scripts were each adding 1 point for the same message. I stopped B from adding points.\""
+        text: "Here's how I'll write the reason: \"Two scripts were each adding 1 point for the same message. I stopped B from adding points.\""
         figure:
           asset: result_handoff_practice_1
           alt: '"change score by 0" in Scorer B is outlined in red. After D the score is 1, and after T the check result is pass.'
@@ -1361,13 +1361,13 @@ scenes:
         styles:
           - pura
         anchor: debugging-handoff__practice-2
-        text: "Under what you checked, write: starting value 0, one star collected, expected 1, D gave 1, T passed."
+        text: "That is very clear. Under what you checked, please write: starting value 0, one star collected, expected 1, D gave 1, T passed."
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: debugging-handoff__practice-3
-        text: If I haven't tried collecting stars in a row or the other scoring rules, I'll list them as not checked yet. If we use Git, we'll review the diff together with this record.
+        text: I haven't tried collecting stars in a row or the other scoring rules. So I'll be honest and list them as not checked yet. If we use Git, we'll review the diff together with this record.
         waitFor: advance
     - goto: debugging-handoff__more
   debugging-handoff__more:
@@ -1400,25 +1400,25 @@ scenes:
           Which would you try here?
           A: Just write that it's fixed for now
           B: Write that D gives 1 point and T passes
-          Decide on your answer, then click the stage to read the explanation.
+          Please decide on your answer, then click the stage to read the explanation.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: debugging-handoff__explanation
-        text: B. When people know what you tried, the next person can repeat the same checks.
+        text: The answer is B. When people know what you tried, the next person can repeat the same checks.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: debugging-handoff__caution-0
-        text: Don't write that a check passed if you didn't run it. Reading this conversation to the end isn't the same as completing the task.
+        text: One more important thing. Please do not write that a check passed if you did not run it. Reading this conversation to the end is not the same as completing the task, either.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: debugging-handoff__caution-1
-        text: Even if I ask an AI for help with the fix, I'll check the files it affects, the expected value, the diff and the results of running it again for myself before I hand it on.
+        text: Even if I ask an AI for help with the fix, I look at the files it affects, the expected value, the diff and the results of running it again before I hand it on. No skipping that.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -1426,8 +1426,8 @@ scenes:
           - moko
         anchor: debugging-handoff__takeaway
         text: |-
-          I'll check for myself what I used and what happened.
-          When people know what I tried, the next person can repeat the same checks.
+          I'll run it and check for myself.
+          If I write down what I tried, the next person can do the same. Just like a recipe!
         waitFor: advance
 bubbleStyles:
   pura:

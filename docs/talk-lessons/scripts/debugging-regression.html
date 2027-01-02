@@ -35,17 +35,17 @@
 <div class="action" id="want"><a class="say" href="../../talk-lessons/index.html#debugging-regression--want">会話で読む</a><span class="ln" id="L35">35</span>    - Moko.say:
 <span class="ln" id="L36">36</span>        styles: [moko]
 <span class="ln" id="L37">37</span>        anchor: want
-<span class="ln" id="L38">38</span>        text: &quot;直した後も、また二重に点が入ったら気づけるようにしたい。同じ穴に二回落ちないように、目印を立てておくんだね。&quot;
+<span class="ln" id="L38">38</span>        text: &quot;直した後も、また二重に点が入ったら気づきたいな。同じ穴に二回落ちないように、目印を立てとく感じ。&quot;
 <span class="ln" id="L39">39</span>        waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../../talk-lessons/index.html#debugging-regression--clarify">会話で読む</a><span class="ln" id="L40">40</span>    - Pura.say:
 <span class="ln" id="L41">41</span>        styles: [pura]
 <span class="ln" id="L42">42</span>        anchor: clarify
-<span class="ln" id="L43">43</span>        text: 得点0から星を一つ取ったときに1になる、という約束を確認コードにしたいのかな？
+<span class="ln" id="L43">43</span>        text: &quot;すばらしい心がけです。得点0から星を一つ取ったときに1になる、という約束を確認コードにするのはいかがですか？&quot;
 <span class="ln" id="L44">44</span>        waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../../talk-lessons/index.html#debugging-regression--answer">会話で読む</a><span class="ln" id="L45">45</span>    - Moko.say:
 <span class="ln" id="L46">46</span>        styles: [moko]
 <span class="ln" id="L47">47</span>        anchor: answer
-<span class="ln" id="L48">48</span>        text: そう。故障している版で失敗することも先に確かめたい。
+<span class="ln" id="L48">48</span>        text: &quot;いいね。でも、故障してるやつでちゃんと失敗するかも先に見たい。なんでも成功って言われたら困るもん。&quot;
 <span class="ln" id="L49">49</span>        waitFor: advance
 </div><span class="ln" id="L50">50</span>    - goto: feature
 <span class="ln" id="L51">51</span><span id="scene-feature"></span>  feature:
@@ -58,20 +58,20 @@
 <div class="action" id="capability"><a class="say" href="../../talk-lessons/index.html#debugging-regression--capability">会話で読む</a><span class="ln" id="L58">58</span>    - Pura.say:
 <span class="ln" id="L59">59</span>        styles: [pura]
 <span class="ln" id="L60">60</span>        anchor: capability
-<span class="ln" id="L61">61</span>        text: 修正前は失敗し、修正後は成功する確認を残して、同じ不具合の再発を検出できます。
+<span class="ln" id="L61">61</span>        text: &quot;まさにそこが大切なんです。修正前は失敗し、修正後は成功する確認を残すと、同じ不具合の再発を検出できます。&quot;
 <span class="ln" id="L62">62</span>        waitFor: advance
 </div><div class="action" id="feature-0"><a class="say" href="../../talk-lessons/index.html#debugging-regression--feature-0">会話で読む</a><span class="ln" id="L63">63</span>    - Moko.say:
 <span class="ln" id="L64">64</span>        styles: [moko]
 <span class="ln" id="L65">65</span>        anchor: feature-0
-<span class="ln" id="L66">66</span>        text: 今日直ったから、明日も直っていることにしよう。
+<span class="ln" id="L66">66</span>        text: &quot;でもさ、今日直ったんだから、明日も直ってることにしない？&quot;
 <span class="ln" id="L67">67</span>        waitFor: advance
 </div><div class="action" id="feature-1"><a class="say" href="../../talk-lessons/index.html#debugging-regression--feature-1">会話で読む</a><span class="ln" id="L68">68</span>    - Pura.say:
 <span class="ln" id="L69">69</span>        styles: [pura]
 <span class="ln" id="L70">70</span>        anchor: feature-1
 <span class="ln" id="L71">71</span>        text:
-<span class="ln" id="L72">72</span>          - &quot;作品はあとから変わるよ。Tキーの確認スクリプトは得点0から星を一つ取り、「&quot;
+<span class="ln" id="L72">72</span>          - &quot;残念ながら、作品はあとから変わります。Tキーの確認スクリプトは得点0から星を一つ取り、「&quot;
 <span class="ln" id="L73">73</span>          - span: {text: &quot;得点が1か&quot;, style: keyword}
-<span class="ln" id="L74">74</span>          - &quot;」を調べる。&quot;
+<span class="ln" id="L74">74</span>          - &quot;」を調べてくれるんです。&quot;
 <span class="ln" id="L75">75</span>        figure:
 <span class="ln" id="L76">76</span>          asset: figure_debugging_regression
 <span class="ln" id="L77">77</span>          alt: &quot;テストで約束を残す。テストの三つの部分：準備＝得点 = 0、操作＝加点処理を 1 回、期待＝得点 = 1 なら T で成功を表示&quot;
@@ -80,12 +80,12 @@
 </div><div class="action" id="feature-2"><a class="say" href="../../talk-lessons/index.html#debugging-regression--feature-2">会話で読む</a><span class="ln" id="L80">80</span>    - Pura.say:
 <span class="ln" id="L81">81</span>        styles: [pura]
 <span class="ln" id="L82">82</span>        anchor: feature-2
-<span class="ln" id="L83">83</span>        text: 配布する練習SB3は故障入りなので先にTが失敗する。Bを0にすると成功する。この差が出ると、確認がバグを見つけられると分かるよ。
+<span class="ln" id="L83">83</span>        text: &quot;配布する練習SB3は故障入りなので、先にTが失敗します。Bを0にすると成功します。この差が出ると、確認がバグを見つけられると分かるんですよ。&quot;
 <span class="ln" id="L84">84</span>        waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../../talk-lessons/index.html#debugging-regression--how">会話で読む</a><span class="ln" id="L85">85</span>    - Moko.say:
 <span class="ln" id="L86">86</span>        styles: [moko]
 <span class="ln" id="L87">87</span>        anchor: how
-<span class="ln" id="L88">88</span>        text: 「テストで約束を残す」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+<span class="ln" id="L88">88</span>        text: &quot;「テストで約束を残す」、ぼくもやってみる。どこを触って、何を見ればいいの？&quot;
 <span class="ln" id="L89">89</span>        waitFor: advance
 </div><span class="ln" id="L90">90</span>    - goto: practice
 <span class="ln" id="L91">91</span><span id="scene-practice"></span>  practice:
@@ -99,13 +99,13 @@
 <span class="ln" id="L99">99</span>        styles: [pura]
 <span class="ln" id="L100">100</span>        anchor: prepare
 <span class="ln" id="L101">101</span>        point: code.workspace
-<span class="ln" id="L102">102</span>        text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。
+<span class="ln" id="L102">102</span>        text: &quot;講座用スプライトのコード画面で、練習に使うブロックを確認しましょう。念のため、別の作品で試すときは、その作品を先に保存してください。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現します。DとTのかたまりをコード画面でクリックして試しましょう。&quot;
 <span class="ln" id="L103">103</span>        waitFor: advance
 </div><div class="action" id="practice-0"><a class="say" href="../../talk-lessons/index.html#debugging-regression--practice-0">会話で読む</a><span class="ln" id="L104">104</span>    - Pura.say:
 <span class="ln" id="L105">105</span>        styles: [pura]
 <span class="ln" id="L106">106</span>        anchor: practice-0
 <span class="ln" id="L107">107</span>        point: {block: tkey}
-<span class="ln" id="L108">108</span>        text: まだBが1の状態でTのかたまりをクリックしよう。「確認結果」は失敗になる。
+<span class="ln" id="L108">108</span>        text: &quot;まだBが1の状態で、Tのかたまりをクリックしてください。「確認結果」は失敗になります。&quot;
 <span class="ln" id="L109">109</span>        figure:
 <span class="ln" id="L110">110</span>          asset: blocks_regression_t
 <span class="ln" id="L111">111</span>          alt: &quot;Tキーの確認の台本。帽子と、もし…でなければの下にある「確認結果を失敗にする」が赤い枠で囲まれています。&quot;
@@ -114,7 +114,7 @@
 </div><div class="action" id="practice-1"><a class="say" href="../../talk-lessons/index.html#debugging-regression--practice-1">会話で読む</a><span class="ln" id="L114">114</span>    - Moko.say:
 <span class="ln" id="L115">115</span>        styles: [moko]
 <span class="ln" id="L116">116</span>        anchor: practice-1
-<span class="ln" id="L117">117</span>        text: Tは得点を0にしてからメッセージの受信完了を待ち、得点が1かを調べているね。確認の中身も読む。
+<span class="ln" id="L117">117</span>        text: &quot;ほんとだ、失敗。Tは得点を0にして、メッセージの受信完了を待って、得点が1か調べてるね。確認の中身も読んだよ。&quot;
 <span class="ln" id="L118">118</span>        figure:
 <span class="ln" id="L119">119</span>          asset: blocks_regression_check
 <span class="ln" id="L120">120</span>          alt: &quot;Tキーの確認の台本。「得点を0にする」「星を取ったを送って待つ」と、もしの条件「得点＝1」が赤い枠で囲まれています。&quot;
@@ -124,7 +124,7 @@
 <span class="ln" id="L124">124</span>        styles: [pura]
 <span class="ln" id="L125">125</span>        anchor: practice-2
 <span class="ln" id="L126">126</span>        point: {block: addB, input: VALUE}
-<span class="ln" id="L127">127</span>        text: Bの加点を1から0へ変更して、同じTを再実行しよう。今度は成功になることを確かめる。
+<span class="ln" id="L127">127</span>        text: &quot;では、Bの加点を1から0へ変更して、同じTを再実行してください。今度は成功になることを確かめましょう。&quot;
 <span class="ln" id="L128">128</span>        figure:
 <span class="ln" id="L129">129</span>          asset: blocks_regression_b
 <span class="ln" id="L130">130</span>          alt: &quot;採点係Bの受信スクリプト。「得点を1ずつ変える」が赤い枠で囲まれています。この1を0に変えてからTを再実行します。&quot;
@@ -133,7 +133,7 @@
 </div><div class="action" id="practice-3"><a class="say" href="../../talk-lessons/index.html#debugging-regression--practice-3">会話で読む</a><span class="ln" id="L133">133</span>    - Moko.say:
 <span class="ln" id="L134">134</span>        styles: [moko]
 <span class="ln" id="L135">135</span>        anchor: practice-3
-<span class="ln" id="L136">136</span>        text: 得点の表示だけでなく、確認コードが失敗と成功を区別できたことを記録するね。二回取る場合など、別の約束は別の確認を追加しよう。
+<span class="ln" id="L136">136</span>        text: &quot;得点の表示だけじゃなくて、確認コードが失敗と成功を見分けたってメモするね。二回取る場合とかは、別の確認を足せばいいんだ。&quot;
 <span class="ln" id="L137">137</span>        figure:
 <span class="ln" id="L138">138</span>          asset: result_regression_practice_3
 <span class="ln" id="L139">139</span>          alt: &quot;採点係Bの「得点を0ずつ変える」が赤い枠。Tを実行した後、得点は1、確認結果は成功。&quot;
@@ -151,33 +151,33 @@
 <span class="ln" id="L151">151</span>        styles: [pura]
 <span class="ln" id="L152">152</span>        anchor: question
 <span class="ln" id="L153">153</span>        text: |-
-<span class="ln" id="L154">154</span>          この場面で試すなら、どちら？
+<span class="ln" id="L154">154</span>          この場面で試すなら、どちらでしょうか？
 <span class="ln" id="L155">155</span>          A：修正前は失敗し、修正後は成功
 <span class="ln" id="L156">156</span>          B：結果を見ずに成功と記録する
-<span class="ln" id="L157">157</span>          自分の答えを考えてから、ステージをクリックして説明を読もう。
+<span class="ln" id="L157">157</span>          自分の答えを考えてから、ステージをクリックして説明を読んでくださいね。
 <span class="ln" id="L158">158</span>        waitFor: advance
 </div><div class="action" id="explanation"><a class="say" href="../../talk-lessons/index.html#debugging-regression--explanation">会話で読む</a><span class="ln" id="L159">159</span>    - Pura.say:
 <span class="ln" id="L160">160</span>        styles: [pura]
 <span class="ln" id="L161">161</span>        anchor: explanation
-<span class="ln" id="L162">162</span>        text: A。再現手順と期待値を確認に残せば、あとで同じ不具合を見つけやすい。
+<span class="ln" id="L162">162</span>        text: &quot;答えはAです。再現手順と期待値を確認に残せば、あとで同じ不具合を見つけやすくなります。&quot;
 <span class="ln" id="L163">163</span>        waitFor: advance
 </div><div class="action" id="caution-0"><a class="say" href="../../talk-lessons/index.html#debugging-regression--caution-0">会話で読む</a><span class="ln" id="L164">164</span>    - Pura.say:
 <span class="ln" id="L165">165</span>        styles: [pura]
 <span class="ln" id="L166">166</span>        anchor: caution-0
-<span class="ln" id="L167">167</span>        text: Tは「一回取ると1点」の一件だけを確認する。全ルールの正しさを保証するわけではない。
+<span class="ln" id="L167">167</span>        text: &quot;念のため、Tが確認するのは「一回取ると1点」の一件だけです。全ルールの正しさを保証するわけではありませんよ。&quot;
 <span class="ln" id="L168">168</span>        waitFor: advance
 </div><div class="action" id="caution-1"><a class="say" href="../../talk-lessons/index.html#debugging-regression--caution-1">会話で読む</a><span class="ln" id="L169">169</span>    - Moko.say:
 <span class="ln" id="L170">170</span>        styles: [moko]
 <span class="ln" id="L171">171</span>        anchor: caution-1
-<span class="ln" id="L172">172</span>        text: 期待値を現在の得点から自動で作ると、同じ誤りを見逃す。仕様から先に1と決める。
+<span class="ln" id="L172">172</span>        text: &quot;期待値を今の得点から自動で作ったら楽じゃない？ ……あ、まちがいごと写しちゃうのか。じゃあ、仕様を見て先に1って決める。&quot;
 <span class="ln" id="L173">173</span>        waitFor: advance
 </div><span class="ln" id="L174">174</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="takeaway"><a class="say" href="../../talk-lessons/index.html#debugging-regression--takeaway">会話で読む</a><span class="ln" id="L175">175</span>    - Moko.say:
 <span class="ln" id="L176">176</span>        styles: [moko]
 <span class="ln" id="L177">177</span>        anchor: takeaway
 <span class="ln" id="L178">178</span>        text: |-
-<span class="ln" id="L179">179</span>          操作した場所と結果を自分で確かめるね。
-<span class="ln" id="L180">180</span>          再現手順と期待値を確認に残せば、あとで同じ不具合を見つけやすい。
+<span class="ln" id="L179">179</span>          ぼくも動かして確かめるね。
+<span class="ln" id="L180">180</span>          やり方と期待値を確認に残しとく。そしたら、同じバグが帰ってきてもすぐ気づく！
 <span class="ln" id="L181">181</span>        waitFor: advance
 </div><span class="ln" id="L182">182</span>bubbleStyles:
 <span class="ln" id="L183">183</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

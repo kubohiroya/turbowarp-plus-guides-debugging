@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: "星を一個取っただけなのに得点が2になった。確実に再現したい。星にボーナスを頼んだ覚えはないんだけど。"
+        text: "星を一個取っただけなのに、得点が2になった。なんで？ 大盛りを頼んだ覚えはないんだけど。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 本来の得点は1で、同じ操作をやり直しても2になるかを調べたいのかな？
+        text: "本来の得点は1ですよね。同じ操作をやり直しても2になるか、調べてみたいですか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: そう。最初の得点をそろえて、操作と結果を残したい。
+        text: "調べたい。最初の得点をそろえて、やったことと結果をメモする。"
         waitFor: advance
     - goto: feature
   feature:
@@ -58,22 +58,22 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: capability
-        text: 期待した結果と実際の結果を分け、毎回同じ初期状態から不具合を再現できます。
+        text: "ここでは、期待した結果と実際の結果を分け、毎回同じ初期状態から不具合を再現できるようになります。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: feature-0
-        text: 星一つで2点！ サービス精神の旺盛なバグだ。
+        text: "星一つで2点！ 太っ腹なバグだ。このままでもいいかも？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: feature-1
         text:
-          - "まず"
+          - "お得ですが、直しましょう。まず"
           - span: {text: "何を期待したか", style: keyword}
           - "と、"
           - span: {text: "実際に何が起きたか", style: keyword}
-          - "を言おう。Dキーは得点を0にして星を1個取ったことを再現する。"
+          - "を言葉にします。Dキーは得点を0にして、星を1個取ったことを再現します。"
         figure:
           asset: figure_debugging_reproduce
           alt: "同じ手順で再現する。一つの入力から調べる：操作＝D キーを 1 回押す、再現＝得点が 0 になり、星を 1 個取得、観察＝期待 1 点／実際 2 点"
@@ -82,17 +82,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-2
-        text: 同じ入力で何度も2点になるなら、他の人にも再現してもらえる。作品をいきなり書き換えず、調べる状態を残しておこう。
+        text: "同じ入力で何度も2点になるなら、他の人にも再現してもらえます。作品をいきなり書き換えず、調べる状態を残しておいてくださいね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: feature-3
-        text: D キーを一度押せば、得点を初期化して星を一個取るところまで再現できる。期待は1点、表示は2点だね。
+        text: "D キーを一回押すだけで、得点を初期化して星を一個取るとこまでやってくれるの？ 楽ちん！ 期待は1点、表示は2点だ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 「同じ手順で再現する」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        text: "「同じ手順で再現する」、ぼくもやってみる。どこを触って、何を見ればいいの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -106,13 +106,13 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: code.workspace
-        text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。
+        text: "講座用スプライトのコード画面で、練習に使うブロックを確認しましょう。念のため、別の作品で試すときは、その作品を先に保存してください。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現します。DとTのかたまりをコード画面でクリックして試しましょう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-0
         point: {block: key}
-        text: Dのかたまりをクリックし、変数「得点」を確認しよう。0に初期化してから「星を取った」を送るので、結果は2になる。
+        text: "Dのかたまりをクリックし、変数「得点」を確認してください。0に初期化してから「星を取った」を送るので、結果は2になります。"
         figure:
           asset: blocks_reproduce_d
           alt: "上はDキーの台本で「得点を0にする」と「星を取ったを送って待つ」が赤い枠です。その下に「星を取ったを受け取ったとき」の台本が二つあり、どちらの「得点を1ずつ変える」も赤い枠で囲まれています。"
@@ -122,7 +122,7 @@ scenes:
         styles: [moko]
         anchor: practice-1
         point: {block: key}
-        text: 同じDのかたまりをもう一度クリックするね。前の2を引き継がず、また0から2になるかを見る。
+        text: "同じDのかたまりを、もう一回クリック。前の2に足されないで、また0から2になるかな？"
         figure:
           asset: result_reproduce_practice_1
           alt: "Dを1回実行した後も、もう一度実行した後も、得点は2。"
@@ -131,13 +131,13 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-2
-        text: 「得点0から星を一つ取る、期待1、実際2」と、入力・期待・観測を一行ずつ書こう。
+        text: "では記録しましょう。「得点0から星を一つ取る、期待1、実際2」と、入力・期待・観測を一行ずつ書いてください。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-3
         point: project.search
-        text: 作品全体からのキーワード検索で「得点」を探し、どこが得点を書いているかを次の単元で調べるね。
+        text: "次の単元では、作品全体からのキーワード検索で「得点」を探すんだって。誰が書き換えてるのか、気になる！"
         waitFor: advance
     - goto: more
   more:
@@ -151,33 +151,33 @@ scenes:
         styles: [pura]
         anchor: question
         text: |-
-          この場面で試すなら、どちら？
+          この場面で試すなら、どちらでしょうか？
           A：Dを一度押すと期待1点、実際2点
           B：なんとなく得点がおかしい
-          自分の答えを考えてから、ステージをクリックして説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読んでくださいね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: explanation
-        text: A。キー、初期値、期待値と実際の値がそろうと、原因を調べる出発点が決まる。
+        text: "答えはAです。キー、初期値、期待値と実際の値がそろうと、原因を調べる出発点が決まります。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: caution-0
-        text: 再現のための初期化と、本来直す処理を区別しよう。得点を毎回0にするだけでは二重加点の原因は直らない。
+        text: "念のため、再現のための初期化と、本来直す処理は区別してください。得点を毎回0にするだけでは、二重加点の原因は直りませんよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: caution-1
-        text: 画面表示が遅れているだけか、変数そのものが2なのかを区別するため、選択したスプライトの変数も確認する。
+        text: "画面が遅れてるだけかもしれないし、変数がほんとに2かもしれない。選択したスプライトの変数も見とくね。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: takeaway
         text: |-
-          操作した場所と結果を自分で確かめるね。
-          キー、初期値、期待値と実際の値がそろうと、原因を調べる出発点が決まる。
+          ぼくも動かして確かめるね。
+          キー、初期値、期待値、実際の値。この四つをメモしたら、調査スタート！
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

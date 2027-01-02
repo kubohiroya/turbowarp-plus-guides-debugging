@@ -9,24 +9,24 @@ strings:
     en: Choose where to pause, and watch which blocks ran and how the variables changed.
 lines:
   want:
-    ja: 二つの加点が本当に両方動いたか、想像だけで決めたくない。「たぶん動いた」は、ぼくの「たぶん宿題やった」と同じくらいあやしい。
-    en: I don't want to just imagine that both scripts added points. When I say it "probably ran", that's about as reliable as when I say I "probably did my homework".
+    ja: 二つの加点がほんとに両方動いたか、想像だけで決めるのはやだな。「たぶん動いた」は、ぼくの「たぶん宿題やった」と同じくらいあやしい。
+    en: I don't want to just imagine that both scripts added points. "It probably ran" is about as reliable as me saying I "probably did my homework".
   clarify:
-    ja: 止める場所を決めて、得点が0から1、さらに2へ変わる通り道を見たいのかな？
-    en: So you want to choose where to pause, and watch the score go from 0 to 1 and then to 2?
+    ja: それは確かめたくなりますね。止める場所を決めて、得点が0から1、さらに2へ変わる通り道を見たいのでしょうか？
+    en: That does need checking. Would you like to choose where to pause, and watch the score go from 0 to 1 and then to 2?
   answer:
-    ja: そう。動いたブロックと値を対応させて記録したい。
-    en: Yes. I want to record which block ran and what the value was at that point.
+    ja: それそれ。どのブロックが動いて、値がいくつになったか、セットでメモしたい。
+    en: That's it. I want to note which block ran and what the value was, as a pair.
   capability:
-    ja: 実行された処理と変数の変化を、止める場所を決めて観察できます。
-    en: You can choose where to pause, and watch which blocks ran and how the variables changed.
+    ja: お任せください。実行された処理と変数の変化を、止める場所を決めて観察する方法をご紹介します。
+    en: Please leave it to me. I will show you how to choose where to pause, and watch which blocks ran and how the variables changed.
   feature-0:
-    ja: プラ、虫眼鏡を持ったらブロックが自白した？
-    en: Pura, did the blocks confess when you got out the magnifying glass?
+    ja: プラ、なんで虫眼鏡？ それで見たら、ブロックが自白するの？
+    en: Pura, why the magnifying glass? Do the blocks confess when you look through it?
   feature-1:
-    ja: ブロックが動く直前に止めて見よう。デバッガーを有効にし、採点するコマンドの右クリックからブレークポイントを置く。
+    ja: 自白はしませんが、動く直前に止めて観察できます。デバッガーを有効にし、採点するコマンドの右クリックからブレークポイントを置いてください。
     en:
-      - "Let's pause just before a block runs. Turn on the debugger, then right-click a command block that adds points and set a "
+      - "They do not confess, but you can pause just before one runs and observe it. Please turn on the debugger, then right-click a command block that adds points and set a "
       - span:
           text: breakpoint
           style: keyword
@@ -39,17 +39,17 @@ lines:
         ja: 止めて通り道を見る
         en: Pause and follow the path
   feature-2:
-    ja: Dを押し、止まったらスレッドと得点を読む。再開して、もう一方の採点処理も実行されるか確かめる。順番を決めつける必要はないよ。
-    en: Press D. When it pauses, read the thread and the score. Resume, and check whether the other scoring script runs too. You don't need to assume which one goes first.
+    ja: Dを押し、止まったらスレッドと得点を読みます。再開して、もう一方の採点処理も実行されるか確かめましょう。念のため、どちらが先かは決めつけないでくださいね。
+    en: Press D. When it pauses, read the thread and the score. Resume, and check whether the other scoring script runs too. To be safe, please do not assume which one goes first.
   how:
-    ja: 「止めて通り道を見る」を自分でも試したいな。どこを操作して、何を確かめればいいの？
-    en: I want to try "Pause and follow the path" for myself. What do I use, and what should I check?
+    ja: 「止めて通り道を見る」、ぼくもやりたい。どこを触って、何を見ればいいの？
+    en: I want to try "Pause and follow the path", too. What do I touch, and what do I look at?
   practice-0:
-    ja: Dで2点になることを確認してから、デバッガーを開き、講座用スプライトの加点処理を表示しよう。
-    en: First check that D gives 2 points. Then open the debugger and show the scripts in the lesson sprite that add points.
+    ja: Dで2点になることを確認してから、デバッガーを開き、講座用スプライトの加点処理を表示してください。
+    en: First, please check that D gives 2 points. Then open the debugger and show the scripts in the lesson sprite that add points.
   practice-1:
-    ja: デバッガーが有効な環境では、加点するコマンドブロックのメニューで「ブレークポイントを設定」を選ぶね。Dを実行すると、そのブロックの直前で一時停止するので得点を読む。
-    en: When the debugger is on, I'll open the menu of the command block that adds points and choose to set a breakpoint. When I run D, it pauses just before that block, so I can read the score.
+    ja: デバッガーが使えるなら、加点するブロックのメニューで「ブレークポイントを設定」を選ぶ。Dを動かすと、そのブロックの直前で一時停止するから、得点を読むね。
+    en: If the debugger is on, I open the menu of the block that adds points and choose to set a breakpoint. When I run D, it pauses just before that block, so I read the score.
     figure:
       alt:
         ja: 採点係A（上）と採点係B（下）の受信スクリプトです。メニューからブレークポイントを設定する「得点を1ずつ変える」が、二つとも赤い枠で囲まれています。
@@ -58,8 +58,8 @@ lines:
         ja: ブレークポイントを置く加点のブロック（赤い枠：採点係A・Bの「得点を1ずつ変える」）
         en: 'Where to set breakpoints: "change score by 1" in Scorers A and B, outlined in red'
   practice-2:
-    ja: 停止機能を使えない場合は、採点係Bの加点の前に一時的な「1秒待つ」を置き、得点が1から2へ変わる様子を観察しよう。調査後は待ち時間を外し、設定したブレークポイントも同じメニューから解除する。
-    en: If you can't use the pause feature, put a temporary "wait 1 seconds" before the block that adds points in Scorer B, and watch the score go from 1 to 2. When you've finished investigating, take out the wait, and remove any breakpoints you set from the same menu.
+    ja: 停止機能を使えない場合は、採点係Bの加点の前に一時的な「1秒待つ」を置き、得点が1から2へ変わる様子を観察しましょう。調査後は待ち時間を外し、設定したブレークポイントも同じメニューから解除してください。
+    en: If you cannot use the pause feature, put a temporary "wait 1 seconds" before the block that adds points in Scorer B, and watch the score go from 1 to 2. When you have finished investigating, please take out the wait, and remove any breakpoints you set from the same menu.
     figure:
       alt:
         ja: 採点係Bの台本。「星を取ったを受け取ったとき」の下の「得点を1ずつ変える」が赤い枠で囲まれています。帽子とこのブロックの間に「1秒待つ」を差し込みます。
@@ -68,8 +68,8 @@ lines:
         ja: 採点係Bの加点（赤い枠）。この前に一時的な「1秒待つ」を置く
         en: Where Scorer B adds points, outlined in red. Put a temporary "wait 1 seconds" before it
   practice-3:
-    ja: どちらの順で加点されても最終値が2になるか、受信処理A・Bと値を対応させて書くね。
-    en: I'll write down the value next to each receiving script, A and B, and check that the final value is 2 whichever one adds first.
+    ja: どっちが先でも、最後は2になるのかな？ 受信処理A・Bの横に、値を書いとくね。
+    en: Is it 2 in the end, whichever one goes first? I'll write the value next to each receiving script, A and B.
     figure:
       alt:
         ja: 採点係Bの帽子の下に「1秒待つ」が赤い枠で入っている。Dの直後の得点は1、1秒後は2。
@@ -79,31 +79,31 @@ lines:
         en: With a 1-second wait before Scorer B adds, you can see the score go up one point at a time
   question:
     ja: |-
-      この場面で試すなら、どちら？
+      この場面で試すなら、どちらでしょうか？
       A：採点処理の前で止める
       B：ステージの見た目だけを比べる
-      自分の答えを考えてから、ステージをクリックして説明を読もう。
+      自分の答えを考えてから、ステージをクリックして説明を読んでくださいね。
     en: |-
       Which would you try here?
       A: Pause before the scoring scripts
       B: Only compare how the stage looks
-      Decide on your answer, then click the stage to read the explanation.
+      Please decide on your answer, then click the stage to read the explanation.
   explanation:
-    ja: A。原因の候補を、実行されたブロックと値の変化で確かめてから直そう。
-    en: A. Check a suspected cause against the blocks that ran and how the values changed, and only then fix it.
+    ja: 答えはAです。原因の候補を、実行されたブロックと値の変化で確かめてから直しましょう。
+    en: The answer is A. Please check a suspected cause against the blocks that ran and how the values changed, and only then fix it.
   caution-0:
-    ja: 並行処理では実行順が固定とは限らない。「Aがいつも先」と決めつけず、どの処理が何を変更したかを見る。
-    en: With concurrency, the order isn't always fixed. Don't assume that "A always goes first". Look at which script changed what.
+    ja: 並行処理では実行順が固定とは限りません。スレッドの切り替えは実に奥が深く……ともかく、「Aがいつも先」と決めつけず、どの処理が何を変更したかを見てください。
+    en: With concurrency, the order is not always fixed. How threads take turns is a deep subject, and... in any case, please do not assume that "A always goes first". Look at which script changed what.
   caution-1:
-    ja: 一時的な待ちや停止は調査用で、不具合の修正そのものではない。元の条件に戻してから再確認する。
-    en: Temporary waits and pauses are for investigating. They don't fix the bug. I'll put everything back as it was and then check again.
+    ja: その話、長くなりそう。えっと、待つブロックや停止は調べる道具で、直したことにはならない。元に戻して、もう一回確認！
+    en: That sounds like a long story. So, waits and pauses are tools for looking. They don't fix the bug. I put everything back as it was, and check again!
   takeaway:
     ja: |-
-      操作した場所と結果を自分で確かめるね。
-      原因の候補を、実行されたブロックと値の変化で確かめてから直そう。
+      ぼくも動かして確かめるね。
+      あやしいと思っても、すぐ直さない。動いたブロックと値を見てから！
     en: |-
-      I'll check for myself what I used and what happened.
-      I'll check a suspected cause against the blocks that ran and how the values changed before I fix it.
+      I'll run it and check for myself.
+      Even if something looks fishy, I don't fix it straight away. First I look at the blocks that ran and the values!
 figures:
   figures/pause.svg:
     - ja: 止めて通り道を見る

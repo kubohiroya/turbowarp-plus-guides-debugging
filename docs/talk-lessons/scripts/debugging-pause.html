@@ -35,17 +35,17 @@
 <div class="action" id="want"><a class="say" href="../../talk-lessons/index.html#debugging-pause--want">会話で読む</a><span class="ln" id="L35">35</span>    - Moko.say:
 <span class="ln" id="L36">36</span>        styles: [moko]
 <span class="ln" id="L37">37</span>        anchor: want
-<span class="ln" id="L38">38</span>        text: &quot;二つの加点が本当に両方動いたか、想像だけで決めたくない。「たぶん動いた」は、ぼくの「たぶん宿題やった」と同じくらいあやしい。&quot;
+<span class="ln" id="L38">38</span>        text: &quot;二つの加点がほんとに両方動いたか、想像だけで決めるのはやだな。「たぶん動いた」は、ぼくの「たぶん宿題やった」と同じくらいあやしい。&quot;
 <span class="ln" id="L39">39</span>        waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../../talk-lessons/index.html#debugging-pause--clarify">会話で読む</a><span class="ln" id="L40">40</span>    - Pura.say:
 <span class="ln" id="L41">41</span>        styles: [pura]
 <span class="ln" id="L42">42</span>        anchor: clarify
-<span class="ln" id="L43">43</span>        text: 止める場所を決めて、得点が0から1、さらに2へ変わる通り道を見たいのかな？
+<span class="ln" id="L43">43</span>        text: &quot;それは確かめたくなりますね。止める場所を決めて、得点が0から1、さらに2へ変わる通り道を見たいのでしょうか？&quot;
 <span class="ln" id="L44">44</span>        waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../../talk-lessons/index.html#debugging-pause--answer">会話で読む</a><span class="ln" id="L45">45</span>    - Moko.say:
 <span class="ln" id="L46">46</span>        styles: [moko]
 <span class="ln" id="L47">47</span>        anchor: answer
-<span class="ln" id="L48">48</span>        text: そう。動いたブロックと値を対応させて記録したい。
+<span class="ln" id="L48">48</span>        text: &quot;それそれ。どのブロックが動いて、値がいくつになったか、セットでメモしたい。&quot;
 <span class="ln" id="L49">49</span>        waitFor: advance
 </div><span class="ln" id="L50">50</span>    - goto: feature
 <span class="ln" id="L51">51</span><span id="scene-feature"></span>  feature:
@@ -58,20 +58,20 @@
 <div class="action" id="capability"><a class="say" href="../../talk-lessons/index.html#debugging-pause--capability">会話で読む</a><span class="ln" id="L58">58</span>    - Pura.say:
 <span class="ln" id="L59">59</span>        styles: [pura]
 <span class="ln" id="L60">60</span>        anchor: capability
-<span class="ln" id="L61">61</span>        text: 実行された処理と変数の変化を、止める場所を決めて観察できます。
+<span class="ln" id="L61">61</span>        text: &quot;お任せください。実行された処理と変数の変化を、止める場所を決めて観察する方法をご紹介します。&quot;
 <span class="ln" id="L62">62</span>        waitFor: advance
 </div><div class="action" id="feature-0"><a class="say" href="../../talk-lessons/index.html#debugging-pause--feature-0">会話で読む</a><span class="ln" id="L63">63</span>    - Moko.say:
 <span class="ln" id="L64">64</span>        styles: [moko]
 <span class="ln" id="L65">65</span>        anchor: feature-0
-<span class="ln" id="L66">66</span>        text: プラ、虫眼鏡を持ったらブロックが自白した？
+<span class="ln" id="L66">66</span>        text: &quot;プラ、なんで虫眼鏡？ それで見たら、ブロックが自白するの？&quot;
 <span class="ln" id="L67">67</span>        waitFor: advance
 </div><div class="action" id="feature-1"><a class="say" href="../../talk-lessons/index.html#debugging-pause--feature-1">会話で読む</a><span class="ln" id="L68">68</span>    - Pura.say:
 <span class="ln" id="L69">69</span>        styles: [pura]
 <span class="ln" id="L70">70</span>        anchor: feature-1
 <span class="ln" id="L71">71</span>        text:
-<span class="ln" id="L72">72</span>          - &quot;ブロックが動く直前に止めて見よう。デバッガーを有効にし、採点するコマンドの右クリックから&quot;
+<span class="ln" id="L72">72</span>          - &quot;自白はしませんが、動く直前に止めて観察できます。デバッガーを有効にし、採点するコマンドの右クリックから&quot;
 <span class="ln" id="L73">73</span>          - span: {text: &quot;ブレークポイント&quot;, style: keyword}
-<span class="ln" id="L74">74</span>          - &quot;を置く。&quot;
+<span class="ln" id="L74">74</span>          - &quot;を置いてください。&quot;
 <span class="ln" id="L75">75</span>        figure:
 <span class="ln" id="L76">76</span>          asset: figure_debugging_pause
 <span class="ln" id="L77">77</span>          alt: &quot;止めて通り道を見る。通過した処理を追う：D キー＝星を 1 個取った状態を再現、一つ目の加点＝得点が 0 → 1、二つ目の加点＝得点が 1 → 2&quot;
@@ -80,12 +80,12 @@
 </div><div class="action" id="feature-2"><a class="say" href="../../talk-lessons/index.html#debugging-pause--feature-2">会話で読む</a><span class="ln" id="L80">80</span>    - Pura.say:
 <span class="ln" id="L81">81</span>        styles: [pura]
 <span class="ln" id="L82">82</span>        anchor: feature-2
-<span class="ln" id="L83">83</span>        text: Dを押し、止まったらスレッドと得点を読む。再開して、もう一方の採点処理も実行されるか確かめる。順番を決めつける必要はないよ。
+<span class="ln" id="L83">83</span>        text: &quot;Dを押し、止まったらスレッドと得点を読みます。再開して、もう一方の採点処理も実行されるか確かめましょう。念のため、どちらが先かは決めつけないでくださいね。&quot;
 <span class="ln" id="L84">84</span>        waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../../talk-lessons/index.html#debugging-pause--how">会話で読む</a><span class="ln" id="L85">85</span>    - Moko.say:
 <span class="ln" id="L86">86</span>        styles: [moko]
 <span class="ln" id="L87">87</span>        anchor: how
-<span class="ln" id="L88">88</span>        text: 「止めて通り道を見る」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+<span class="ln" id="L88">88</span>        text: &quot;「止めて通り道を見る」、ぼくもやりたい。どこを触って、何を見ればいいの？&quot;
 <span class="ln" id="L89">89</span>        waitFor: advance
 </div><span class="ln" id="L90">90</span>    - goto: practice
 <span class="ln" id="L91">91</span><span id="scene-practice"></span>  practice:
@@ -99,18 +99,18 @@
 <span class="ln" id="L99">99</span>        styles: [pura]
 <span class="ln" id="L100">100</span>        anchor: prepare
 <span class="ln" id="L101">101</span>        point: code.workspace
-<span class="ln" id="L102">102</span>        text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。
+<span class="ln" id="L102">102</span>        text: &quot;講座用スプライトのコード画面で、練習に使うブロックを確認しましょう。念のため、別の作品で試すときは、その作品を先に保存してください。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現します。DとTのかたまりをコード画面でクリックして試しましょう。&quot;
 <span class="ln" id="L103">103</span>        waitFor: advance
 </div><div class="action" id="practice-0"><a class="say" href="../../talk-lessons/index.html#debugging-pause--practice-0">会話で読む</a><span class="ln" id="L104">104</span>    - Pura.say:
 <span class="ln" id="L105">105</span>        styles: [pura]
 <span class="ln" id="L106">106</span>        anchor: practice-0
 <span class="ln" id="L107">107</span>        point: {block: key}
-<span class="ln" id="L108">108</span>        text: Dで2点になることを確認してから、デバッガーを開き、講座用スプライトの加点処理を表示しよう。
+<span class="ln" id="L108">108</span>        text: &quot;Dで2点になることを確認してから、デバッガーを開き、講座用スプライトの加点処理を表示してください。&quot;
 <span class="ln" id="L109">109</span>        waitFor: advance
 </div><div class="action" id="practice-1"><a class="say" href="../../talk-lessons/index.html#debugging-pause--practice-1">会話で読む</a><span class="ln" id="L110">110</span>    - Moko.say:
 <span class="ln" id="L111">111</span>        styles: [moko]
 <span class="ln" id="L112">112</span>        anchor: practice-1
-<span class="ln" id="L113">113</span>        text: デバッガーが有効な環境では、加点するコマンドブロックのメニューで「ブレークポイントを設定」を選ぶね。Dを実行すると、そのブロックの直前で一時停止するので得点を読む。
+<span class="ln" id="L113">113</span>        text: &quot;デバッガーが使えるなら、加点するブロックのメニューで「ブレークポイントを設定」を選ぶ。Dを動かすと、そのブロックの直前で一時停止するから、得点を読むね。&quot;
 <span class="ln" id="L114">114</span>        figure:
 <span class="ln" id="L115">115</span>          asset: blocks_pause_breakpoint
 <span class="ln" id="L116">116</span>          alt: &quot;採点係A（上）と採点係B（下）の受信スクリプトです。メニューからブレークポイントを設定する「得点を1ずつ変える」が、二つとも赤い枠で囲まれています。&quot;
@@ -120,7 +120,7 @@
 <span class="ln" id="L120">120</span>        styles: [pura]
 <span class="ln" id="L121">121</span>        anchor: practice-2
 <span class="ln" id="L122">122</span>        point: {block: addB}
-<span class="ln" id="L123">123</span>        text: 停止機能を使えない場合は、採点係Bの加点の前に一時的な「1秒待つ」を置き、得点が1から2へ変わる様子を観察しよう。調査後は待ち時間を外し、設定したブレークポイントも同じメニューから解除する。
+<span class="ln" id="L123">123</span>        text: &quot;停止機能を使えない場合は、採点係Bの加点の前に一時的な「1秒待つ」を置き、得点が1から2へ変わる様子を観察しましょう。調査後は待ち時間を外し、設定したブレークポイントも同じメニューから解除してください。&quot;
 <span class="ln" id="L124">124</span>        figure:
 <span class="ln" id="L125">125</span>          asset: blocks_pause_wait
 <span class="ln" id="L126">126</span>          alt: &quot;採点係Bの台本。「星を取ったを受け取ったとき」の下の「得点を1ずつ変える」が赤い枠で囲まれています。帽子とこのブロックの間に「1秒待つ」を差し込みます。&quot;
@@ -129,7 +129,7 @@
 </div><div class="action" id="practice-3"><a class="say" href="../../talk-lessons/index.html#debugging-pause--practice-3">会話で読む</a><span class="ln" id="L129">129</span>    - Moko.say:
 <span class="ln" id="L130">130</span>        styles: [moko]
 <span class="ln" id="L131">131</span>        anchor: practice-3
-<span class="ln" id="L132">132</span>        text: どちらの順で加点されても最終値が2になるか、受信処理A・Bと値を対応させて書くね。
+<span class="ln" id="L132">132</span>        text: &quot;どっちが先でも、最後は2になるのかな？ 受信処理A・Bの横に、値を書いとくね。&quot;
 <span class="ln" id="L133">133</span>        figure:
 <span class="ln" id="L134">134</span>          asset: result_pause_practice_3
 <span class="ln" id="L135">135</span>          alt: &quot;採点係Bの帽子の下に「1秒待つ」が赤い枠で入っている。Dの直後の得点は1、1秒後は2。&quot;
@@ -147,33 +147,33 @@
 <span class="ln" id="L147">147</span>        styles: [pura]
 <span class="ln" id="L148">148</span>        anchor: question
 <span class="ln" id="L149">149</span>        text: |-
-<span class="ln" id="L150">150</span>          この場面で試すなら、どちら？
+<span class="ln" id="L150">150</span>          この場面で試すなら、どちらでしょうか？
 <span class="ln" id="L151">151</span>          A：採点処理の前で止める
 <span class="ln" id="L152">152</span>          B：ステージの見た目だけを比べる
-<span class="ln" id="L153">153</span>          自分の答えを考えてから、ステージをクリックして説明を読もう。
+<span class="ln" id="L153">153</span>          自分の答えを考えてから、ステージをクリックして説明を読んでくださいね。
 <span class="ln" id="L154">154</span>        waitFor: advance
 </div><div class="action" id="explanation"><a class="say" href="../../talk-lessons/index.html#debugging-pause--explanation">会話で読む</a><span class="ln" id="L155">155</span>    - Pura.say:
 <span class="ln" id="L156">156</span>        styles: [pura]
 <span class="ln" id="L157">157</span>        anchor: explanation
-<span class="ln" id="L158">158</span>        text: A。原因の候補を、実行されたブロックと値の変化で確かめてから直そう。
+<span class="ln" id="L158">158</span>        text: &quot;答えはAです。原因の候補を、実行されたブロックと値の変化で確かめてから直しましょう。&quot;
 <span class="ln" id="L159">159</span>        waitFor: advance
 </div><div class="action" id="caution-0"><a class="say" href="../../talk-lessons/index.html#debugging-pause--caution-0">会話で読む</a><span class="ln" id="L160">160</span>    - Pura.say:
 <span class="ln" id="L161">161</span>        styles: [pura]
 <span class="ln" id="L162">162</span>        anchor: caution-0
-<span class="ln" id="L163">163</span>        text: 並行処理では実行順が固定とは限らない。「Aがいつも先」と決めつけず、どの処理が何を変更したかを見る。
+<span class="ln" id="L163">163</span>        text: &quot;並行処理では実行順が固定とは限りません。スレッドの切り替えは実に奥が深く……ともかく、「Aがいつも先」と決めつけず、どの処理が何を変更したかを見てください。&quot;
 <span class="ln" id="L164">164</span>        waitFor: advance
 </div><div class="action" id="caution-1"><a class="say" href="../../talk-lessons/index.html#debugging-pause--caution-1">会話で読む</a><span class="ln" id="L165">165</span>    - Moko.say:
 <span class="ln" id="L166">166</span>        styles: [moko]
 <span class="ln" id="L167">167</span>        anchor: caution-1
-<span class="ln" id="L168">168</span>        text: 一時的な待ちや停止は調査用で、不具合の修正そのものではない。元の条件に戻してから再確認する。
+<span class="ln" id="L168">168</span>        text: &quot;その話、長くなりそう。えっと、待つブロックや停止は調べる道具で、直したことにはならない。元に戻して、もう一回確認！&quot;
 <span class="ln" id="L169">169</span>        waitFor: advance
 </div><span class="ln" id="L170">170</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="takeaway"><a class="say" href="../../talk-lessons/index.html#debugging-pause--takeaway">会話で読む</a><span class="ln" id="L171">171</span>    - Moko.say:
 <span class="ln" id="L172">172</span>        styles: [moko]
 <span class="ln" id="L173">173</span>        anchor: takeaway
 <span class="ln" id="L174">174</span>        text: |-
-<span class="ln" id="L175">175</span>          操作した場所と結果を自分で確かめるね。
-<span class="ln" id="L176">176</span>          原因の候補を、実行されたブロックと値の変化で確かめてから直そう。
+<span class="ln" id="L175">175</span>          ぼくも動かして確かめるね。
+<span class="ln" id="L176">176</span>          あやしいと思っても、すぐ直さない。動いたブロックと値を見てから！
 <span class="ln" id="L177">177</span>        waitFor: advance
 </div><span class="ln" id="L178">178</span>bubbleStyles:
 <span class="ln" id="L179">179</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

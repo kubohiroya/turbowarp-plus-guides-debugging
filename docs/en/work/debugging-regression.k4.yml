@@ -69,13 +69,13 @@ scenes:
         styles:
           - pura
         anchor: clarify
-        text: So you want a check script for the promise that collecting one star from score 0 gives 1?
+        text: That is a wonderful attitude. How about writing a check script for the promise that collecting one star from score 0 gives 1?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: Yes. And first I want to make sure it fails on the version with the bug.
+        text: Nice. But first I want to see it really fail on the version with the bug. It's no use if it says everything passes.
         waitFor: advance
     - goto: feature
   feature:
@@ -110,24 +110,24 @@ scenes:
         styles:
           - pura
         anchor: capability
-        text: You can keep a check that fails before the fix and passes after it, so you notice if the same bug comes back.
+        text: That is exactly what matters. If you keep a check that fails before the fix and passes after it, you notice when the same bug comes back.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: feature-0
-        text: It works today, so let's just say it'll still work tomorrow.
+        text: But hey, it works today, so can't we just say it'll still work tomorrow?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: feature-1
         text:
-          - "Projects change over time. The check script on the T key collects one star from score 0, then checks whether "
+          - "Unfortunately, projects change over time. The check script on the T key collects one star from score 0, then checks whether "
           - span:
               text: the score is 1
               style: keyword
-          - .
+          - " for you."
         figure:
           asset: figure_debugging_regression
           alt: "Keep the promise with a test. The three parts of a test. Set up: score = 0. Do: collect one star. Expect: if score = 1, T shows pass."
@@ -143,7 +143,7 @@ scenes:
         styles:
           - moko
         anchor: how
-        text: I want to try "Keep the promise with a test" for myself. What do I use, and what should I check?
+        text: I'll try "Keep the promise with a test", too. What do I touch, and what do I look at?
         waitFor: advance
     - goto: practice
   practice:
@@ -179,7 +179,7 @@ scenes:
           - pura
         anchor: prepare
         point: code.workspace
-        text: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. Here, one sprite holds two receiving scripts, Scorers A and B, which reproduce the bug. Click the D and T scripts in the code area to try them.
+        text: Please look at the practice blocks in the lesson sprite's code. If you want to try this in another project, please save that project first. Here, one sprite holds two receiving scripts, Scorers A and B, which reproduce the bug. Click the D and T scripts in the code area to try them.
         waitFor: advance
     - Pura.say:
         styles:
@@ -187,7 +187,7 @@ scenes:
         anchor: practice-0
         point:
           block: tkey
-        text: While B is still 1, click the T script. "check result" becomes fail.
+        text: While B is still 1, please click the T script. "check result" becomes fail.
         figure:
           asset: blocks_regression_t
           alt: The check script on the T key. The hat, and "set check result to fail" under "else", are outlined in red.
@@ -197,7 +197,7 @@ scenes:
         styles:
           - moko
         anchor: practice-1
-        text: T sets the score to 0, sends the message and waits for the receivers to finish, then checks whether the score is 1. I'll read what's inside the check too.
+        text: It really fails. T sets the score to 0, sends the message, waits for the receivers to finish, and checks whether the score is 1. I read what's inside the check, too.
         figure:
           asset: blocks_regression_check
           alt: The check script on the T key. "set score to 0", "broadcast star collected and wait", and the "score = 1" condition of the if block are outlined in red.
@@ -210,7 +210,7 @@ scenes:
         point:
           block: addB
           input: VALUE
-        text: Change the points B adds from 1 to 0, then run the same T again. Make sure it passes this time.
+        text: Now please change the points B adds from 1 to 0, and run the same T again. Make sure it passes this time.
         figure:
           asset: blocks_regression_b
           alt: Scorer B's receiving script. "change score by 1" is outlined in red. Change this 1 to 0, then run T again.
@@ -220,7 +220,7 @@ scenes:
         styles:
           - moko
         anchor: practice-3
-        text: I'll record that the check could tell fail from pass, not just what the score showed. For other promises, such as collecting two stars, let's add separate checks.
+        text: I'll note that the check could tell fail from pass, not just what the score showed. For things like collecting two stars, I can add separate checks.
         figure:
           asset: result_regression_practice_3
           alt: '"change score by 0" in Scorer B is outlined in red. After running T, the score is 1 and the check result is pass.'
@@ -263,25 +263,25 @@ scenes:
           Which would you try here?
           A: It fails before the fix and passes after it
           B: Record a pass without looking at the result
-          Decide on your answer, then click the stage to read the explanation.
+          Please decide on your answer, then click the stage to read the explanation.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: explanation
-        text: A. If you keep the steps and the expected value in a check, it's easier to find the same bug later.
+        text: The answer is A. If you keep the steps and the expected value in a check, it is easier to find the same bug later.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: caution-0
-        text: "T checks just one case: collecting one star gives 1 point. It doesn't guarantee that every rule is right."
+        text: "Please note that T checks just one case: collecting one star gives 1 point. It does not guarantee that every rule is right."
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: caution-1
-        text: If the expected value were taken automatically from the current score, the check would miss the same mistake. I'll decide on 1 first, from the rules.
+        text: Wouldn't it be easier to take the expected value automatically from the current score? ...Oh, that copies the mistake too. Then I decide on 1 first, from the rules.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -289,8 +289,8 @@ scenes:
           - moko
         anchor: takeaway
         text: |-
-          I'll check for myself what I used and what happened.
-          If I keep the steps and the expected value in a check, it's easier to find the same bug later.
+          I'll run it and check for myself.
+          I keep the steps and the expected value in a check. Then if the same bug comes back, I notice right away!
         waitFor: advance
 bubbleStyles:
   pura:

@@ -69,13 +69,13 @@ scenes:
         styles:
           - pura
         anchor: clarify
-        text: So what you need to find isn't where the score is shown, but where it gets changed?
+        text: You noticed something important. So what you need to find is not where the score is shown, but where it gets changed?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: Yes. I want to know who is adding to it, and how many times.
+        text: Yeah. I want to know who's adding to it, and how many times. Let's catch the culprit!
         waitFor: advance
     - goto: feature
   feature:
@@ -110,20 +110,20 @@ scenes:
         styles:
           - pura
         anchor: capability
-        text: You can tell scripts that read the score from scripts that change it, and find every place that adds points for the same message.
+        text: Here you will learn to tell scripts that read the score from scripts that change it, and to find every place that adds points for the same message.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: feature-0
-        text: There are so many score blocks. I'll label every one of them "suspect".
+        text: There are way too many score blocks. I can't be bothered, so I'll label every one of them "suspect".
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: feature-1
         text:
-          - "This time the score is too high, so first look for scripts that "
+          - "You do not have to suspect them all. This time the score is too high, so first let us look for scripts that "
           - span:
               text: change the score
               style: keyword
@@ -141,13 +141,13 @@ scenes:
         styles:
           - pura
         anchor: feature-2
-        text: From the search results, open the receiving scripts at the upper right and lower right of the lesson sprite. Scorers A and B both receive the same "star collected" message, and each adds 1 to the score.
+        text: From the search results, please open the receiving scripts at the upper right and lower right of the lesson sprite. Scorers A and B both receive the same "star collected" message, and each adds 1 to the score.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: I want to find where the score changes for myself. What do I use, and what should I check?
+        text: I want to find where the score changes, too. What do I touch, and what do I look at?
         waitFor: advance
     - goto: practice
   practice:
@@ -183,14 +183,14 @@ scenes:
           - pura
         anchor: prepare
         point: code.workspace
-        text: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. Here, one sprite holds two receiving scripts, Scorers A and B, which reproduce the bug. Click the D and T scripts in the code area to try them.
+        text: Please look at the practice blocks in the lesson sprite's code. If you want to try this in another project, please save that project first. Here, one sprite holds two receiving scripts, Scorers A and B, which reproduce the bug. Click the D and T scripts in the code area to try them.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-0
         point: project.search
-        text: Type "score" in the search box at the top of the editor, and find where the lesson sprite uses it.
+        text: Please type "score" in the search box at the top of the editor, and find where the lesson sprite uses it.
         waitFor: advance
     - Moko.say:
         styles:
@@ -208,7 +208,7 @@ scenes:
         styles:
           - pura
         anchor: practice-2
-        text: Compare the message names in the two hat blocks. Both start from the same "star collected" message, and each adds 1 point.
+        text: Let us compare the message names in the two hat blocks. Both start from the same "star collected" message, and each adds 1 point.
         figure:
           asset: blocks_find_hats
           alt: The scripts of Scorer A and Scorer B, one above the other. Both hat blocks have the same "star collected" message selected, and both are outlined in red.
@@ -218,7 +218,7 @@ scenes:
         styles:
           - moko
         anchor: practice-3
-        text: '"set score to 0" resets the score and "say score" only reads it, so they have different jobs. That narrows the suspects for the double points to the two change blocks.'
+        text: '"set score to 0" resets it, and "say score" only reads it. Those two are innocent! The only suspects for the double points are the two change blocks.'
         figure:
           asset: blocks_find_candidates
           alt: The D key script is at the top, with no outline on "set score to 0" or "say score". Only "change score by 1" in the two receiving scripts below is outlined in red.
@@ -262,25 +262,25 @@ scenes:
           Which would you try here?
           A: Check only the blocks that show the variable
           B: Look for the blocks that update the value
-          Decide on your answer, then click the stage to read the explanation.
+          Please decide on your answer, then click the stage to read the explanation.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: explanation
-        text: B. Telling reads from changes narrows down which scripts you need to look at.
+        text: The answer is B. Telling reads from changes narrows down which scripts you need to look at.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: caution-0
-        text: The number of search results doesn't tell you how many times something runs. Read the hat's condition and the blocks before and after.
+        text: By the way, the number of search results does not tell you how many times something runs. Please read the hat's condition and the blocks before and after as well.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: caution-1
-        text: In this lesson, Scorers A and B are two scripts in one sprite. You don't need to look in other sprites.
+        text: Here, Scorers A and B are two scripts in one sprite. I don't have to look in other sprites. Phew.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -288,8 +288,8 @@ scenes:
           - moko
         anchor: takeaway
         text: |-
-          I'll check for myself what I used and what happened.
-          Telling reads from changes narrows down which scripts to look at.
+          I'll run it and check for myself.
+          Sort the ones that only read from the ones that change. Then there are far fewer scripts to look at!
         waitFor: advance
 bubbleStyles:
   pura:

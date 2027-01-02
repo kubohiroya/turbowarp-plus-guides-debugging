@@ -35,17 +35,17 @@
 <div class="action" id="want"><a class="say" href="../../talk-lessons/index.html#debugging-repair--want">会話で読む</a><span class="ln" id="L35">35</span>    - Moko.say:
 <span class="ln" id="L36">36</span>        styles: [moko]
 <span class="ln" id="L37">37</span>        anchor: want
-<span class="ln" id="L38">38</span>        text: &quot;片方の加点を止めると1点になるか、小さな変更で確かめたい。いっぺんに全部直すと、何が効いたか分からなくなるもんね。&quot;
+<span class="ln" id="L38">38</span>        text: &quot;片方の加点を止めたら1点になるかな？ 調味料と同じで、いっぺんに全部変えると、何が効いたか分かんなくなるもんね。&quot;
 <span class="ln" id="L39">39</span>        waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../../talk-lessons/index.html#debugging-repair--clarify">会話で読む</a><span class="ln" id="L40">40</span>    - Pura.say:
 <span class="ln" id="L41">41</span>        styles: [pura]
 <span class="ln" id="L42">42</span>        anchor: clarify
-<span class="ln" id="L43">43</span>        text: 変えるのは採点係Bの加点だけで、初期化や採点係Aはそのままにするのかな？
+<span class="ln" id="L43">43</span>        text: &quot;よいたとえですね。変えるのは採点係Bの加点だけで、初期化や採点係Aはそのままにする、ということでよいですか？&quot;
 <span class="ln" id="L44">44</span>        waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../../talk-lessons/index.html#debugging-repair--answer">会話で読む</a><span class="ln" id="L45">45</span>    - Moko.say:
 <span class="ln" id="L46">46</span>        styles: [moko]
 <span class="ln" id="L47">47</span>        anchor: answer
-<span class="ln" id="L48">48</span>        text: うん。Bの1を0へ変えた前後を比べたい。
+<span class="ln" id="L48">48</span>        text: &quot;うん。Bの1を0にして、前と後を比べたい。&quot;
 <span class="ln" id="L49">49</span>        waitFor: advance
 </div><span class="ln" id="L50">50</span>    - goto: feature
 <span class="ln" id="L51">51</span><span id="scene-feature"></span>  feature:
@@ -58,20 +58,20 @@
 <div class="action" id="capability"><a class="say" href="../../talk-lessons/index.html#debugging-repair--capability">会話で読む</a><span class="ln" id="L58">58</span>    - Pura.say:
 <span class="ln" id="L59">59</span>        styles: [pura]
 <span class="ln" id="L60">60</span>        anchor: capability
-<span class="ln" id="L61">61</span>        text: 原因の候補を一か所だけ変え、同じ再現手順で結果が変わるか確かめられます。
+<span class="ln" id="L61">61</span>        text: &quot;分かりました。ここでは、原因の候補を一か所だけ変え、同じ再現手順で結果が変わるかを確かめます。&quot;
 <span class="ln" id="L62">62</span>        waitFor: advance
 </div><div class="action" id="feature-0"><a class="say" href="../../talk-lessons/index.html#debugging-repair--feature-0">会話で読む</a><span class="ln" id="L63">63</span>    - Moko.say:
 <span class="ln" id="L64">64</span>        styles: [moko]
 <span class="ln" id="L65">65</span>        anchor: feature-0
-<span class="ln" id="L66">66</span>        text: AもBも変えて、ついでに得点の色も変えたよ。
+<span class="ln" id="L66">66</span>        text: &quot;……って言いながら、AもBも変えて、ついでに得点の色も変えちゃった。&quot;
 <span class="ln" id="L67">67</span>        waitFor: advance
 </div><div class="action" id="feature-1"><a class="say" href="../../talk-lessons/index.html#debugging-repair--feature-1">会話で読む</a><span class="ln" id="L68">68</span>    - Pura.say:
 <span class="ln" id="L69">69</span>        styles: [pura]
 <span class="ln" id="L70">70</span>        anchor: feature-1
 <span class="ln" id="L71">71</span>        text:
-<span class="ln" id="L72">72</span>          - &quot;原因を確かめる間は、&quot;
-<span class="ln" id="L73">73</span>          - span: {text: &quot;片方の加点だけを取り除こう&quot;, style: keyword}
-<span class="ln" id="L74">74</span>          - &quot;。練習ではBの加点を0にすれば、差が一つになる。&quot;
+<span class="ln" id="L72">72</span>          - &quot;おやおや。原因を確かめる間は、&quot;
+<span class="ln" id="L73">73</span>          - span: {text: &quot;片方の加点だけを取り除きましょう&quot;, style: keyword}
+<span class="ln" id="L74">74</span>          - &quot;。練習ではBの加点を0にすれば、差が一つになります。&quot;
 <span class="ln" id="L75">75</span>        figure:
 <span class="ln" id="L76">76</span>          asset: figure_debugging_repair
 <span class="ln" id="L77">77</span>          alt: &quot;一か所だけ直す。変更する箇所を一つに：変更前＝+1 と +1、修正＝採点係 B の値を 1 → 0、同じ操作で確認＝D キーで +1&quot;
@@ -80,12 +80,12 @@
 </div><div class="action" id="feature-2"><a class="say" href="../../talk-lessons/index.html#debugging-repair--feature-2">会話で読む</a><span class="ln" id="L80">80</span>    - Pura.say:
 <span class="ln" id="L81">81</span>        styles: [pura]
 <span class="ln" id="L82">82</span>        anchor: feature-2
-<span class="ln" id="L83">83</span>        text: Dで同じ手順をもう一度行う。1点なら候補が正しかったと分かる。本番の作品なら、採点を受け持つスクリプトを一つに整理しておく。
+<span class="ln" id="L83">83</span>        text: &quot;Dで同じ手順をもう一度行ってください。1点なら候補が正しかったと分かります。本番の作品なら、採点を受け持つスクリプトを一つに整理しておきましょう。&quot;
 <span class="ln" id="L84">84</span>        waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../../talk-lessons/index.html#debugging-repair--how">会話で読む</a><span class="ln" id="L85">85</span>    - Moko.say:
 <span class="ln" id="L86">86</span>        styles: [moko]
 <span class="ln" id="L87">87</span>        anchor: how
-<span class="ln" id="L88">88</span>        text: 「一か所だけ直す」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+<span class="ln" id="L88">88</span>        text: &quot;「一か所だけ直す」、今度こそやる。どこを触って、何を見ればいいの？&quot;
 <span class="ln" id="L89">89</span>        waitFor: advance
 </div><span class="ln" id="L90">90</span>    - goto: practice
 <span class="ln" id="L91">91</span><span id="scene-practice"></span>  practice:
@@ -99,13 +99,13 @@
 <span class="ln" id="L99">99</span>        styles: [pura]
 <span class="ln" id="L100">100</span>        anchor: prepare
 <span class="ln" id="L101">101</span>        point: code.workspace
-<span class="ln" id="L102">102</span>        text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。
+<span class="ln" id="L102">102</span>        text: &quot;講座用スプライトのコード画面で、練習に使うブロックを確認しましょう。念のため、別の作品で試すときは、その作品を先に保存してください。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現します。DとTのかたまりをコード画面でクリックして試しましょう。&quot;
 <span class="ln" id="L103">103</span>        waitFor: advance
 </div><div class="action" id="practice-0"><a class="say" href="../../talk-lessons/index.html#debugging-repair--practice-0">会話で読む</a><span class="ln" id="L104">104</span>    - Pura.say:
 <span class="ln" id="L105">105</span>        styles: [pura]
 <span class="ln" id="L106">106</span>        anchor: practice-0
 <span class="ln" id="L107">107</span>        point: {block: addB, input: VALUE}
-<span class="ln" id="L108">108</span>        text: 右下の採点係Bにある「得点を1ずつ変える」の1だけを0へ変更しよう。
+<span class="ln" id="L108">108</span>        text: &quot;右下の採点係Bにある「得点を1ずつ変える」の1だけを、0へ変更してください。&quot;
 <span class="ln" id="L109">109</span>        figure:
 <span class="ln" id="L110">110</span>          asset: blocks_repair_b
 <span class="ln" id="L111">111</span>          alt: &quot;上は採点係A、下は採点係Bの受信スクリプトです。採点係Bの「得点を1ずつ変える」だけが赤い枠で囲まれ、採点係Aはそのままにします。&quot;
@@ -115,7 +115,7 @@
 <span class="ln" id="L115">115</span>        styles: [moko]
 <span class="ln" id="L116">116</span>        anchor: practice-1
 <span class="ln" id="L117">117</span>        point: {block: key}
-<span class="ln" id="L118">118</span>        text: 右上の採点係AとDの初期化は変えず、Dのかたまりをクリックするね。得点が1になるか確認する。
+<span class="ln" id="L118">118</span>        text: &quot;右上の採点係AとDの初期化は触らない、触らない……。で、Dのかたまりをクリック。得点は1になるかな？&quot;
 <span class="ln" id="L119">119</span>        figure:
 <span class="ln" id="L120">120</span>          asset: result_repair_practice_1
 <span class="ln" id="L121">121</span>          alt: &quot;採点係Bの「得点を0ずつ変える」が赤い枠。Dを実行した後の得点は1。&quot;
@@ -124,7 +124,7 @@
 </div><div class="action" id="practice-2"><a class="say" href="../../talk-lessons/index.html#debugging-repair--practice-2">会話で読む</a><span class="ln" id="L124">124</span>    - Pura.say:
 <span class="ln" id="L125">125</span>        styles: [pura]
 <span class="ln" id="L126">126</span>        anchor: practice-2
-<span class="ln" id="L127">127</span>        text: もう一度Dを実行し、毎回1になることを確かめよう。Tも実行すると「確認結果」は成功になる。
+<span class="ln" id="L127">127</span>        text: &quot;もう一度Dを実行し、毎回1になることを確かめましょう。念のためTも実行すると、「確認結果」は成功になります。&quot;
 <span class="ln" id="L128">128</span>        figure:
 <span class="ln" id="L129">129</span>          asset: blocks_repair_run
 <span class="ln" id="L130">130</span>          alt: &quot;上はDキーの台本、下はTキーの確認の台本です。クリックして実行する二つのかたまりの帽子が赤い枠で囲まれています。&quot;
@@ -133,7 +133,7 @@
 </div><div class="action" id="practice-3"><a class="say" href="../../talk-lessons/index.html#debugging-repair--practice-3">会話で読む</a><span class="ln" id="L133">133</span>    - Moko.say:
 <span class="ln" id="L134">134</span>        styles: [moko]
 <span class="ln" id="L135">135</span>        anchor: practice-3
-<span class="ln" id="L136">136</span>        text: 本番の作品へ直すときは、二つの処理に別の役割がないかを読んでから、加点の担当を一つに整理するね。
+<span class="ln" id="L136">136</span>        text: &quot;ほんとの作品を直すときは、二つの処理が別の仕事もしてないか読んでから、加点係を一つにするね。&quot;
 <span class="ln" id="L137">137</span>        waitFor: advance
 </div><span class="ln" id="L138">138</span>    - goto: more
 <span class="ln" id="L139">139</span><span id="scene-more"></span>  more:
@@ -147,33 +147,33 @@
 <span class="ln" id="L147">147</span>        styles: [pura]
 <span class="ln" id="L148">148</span>        anchor: question
 <span class="ln" id="L149">149</span>        text: |-
-<span class="ln" id="L150">150</span>          この場面で試すなら、どちら？
+<span class="ln" id="L150">150</span>          この場面で試すなら、どちらでしょうか？
 <span class="ln" id="L151">151</span>          A：両方の加点を一度に消す
 <span class="ln" id="L152">152</span>          B：片方の加点だけを調整する
-<span class="ln" id="L153">153</span>          自分の答えを考えてから、ステージをクリックして説明を読もう。
+<span class="ln" id="L153">153</span>          自分の答えを考えてから、ステージをクリックして説明を読んでくださいね。
 <span class="ln" id="L154">154</span>        waitFor: advance
 </div><div class="action" id="explanation"><a class="say" href="../../talk-lessons/index.html#debugging-repair--explanation">会話で読む</a><span class="ln" id="L155">155</span>    - Pura.say:
 <span class="ln" id="L156">156</span>        styles: [pura]
 <span class="ln" id="L157">157</span>        anchor: explanation
-<span class="ln" id="L158">158</span>        text: B。一か所だけ変えれば、結果の違いをその変更と結びつけられる。
+<span class="ln" id="L158">158</span>        text: &quot;答えはBです。一か所だけ変えれば、結果の違いをその変更と結びつけられます。科学の対照実験と同じ考え方で、語り出すと……長くなるので、次へ進みますね。&quot;
 <span class="ln" id="L159">159</span>        waitFor: advance
 </div><div class="action" id="caution-0"><a class="say" href="../../talk-lessons/index.html#debugging-repair--caution-0">会話で読む</a><span class="ln" id="L160">160</span>    - Pura.say:
 <span class="ln" id="L161">161</span>        styles: [pura]
 <span class="ln" id="L162">162</span>        anchor: caution-0
-<span class="ln" id="L163">163</span>        text: Bを0にするのは原因を絞る練習。関連する演出や通知まで無条件に削除しない。
+<span class="ln" id="L163">163</span>        text: &quot;Bを0にするのは、原因を絞るための練習です。関連する演出や通知まで、無条件に削除しないでくださいね。&quot;
 <span class="ln" id="L164">164</span>        waitFor: advance
 </div><div class="action" id="caution-1"><a class="say" href="../../talk-lessons/index.html#debugging-repair--caution-1">会話で読む</a><span class="ln" id="L165">165</span>    - Moko.say:
 <span class="ln" id="L166">166</span>        styles: [moko]
 <span class="ln" id="L167">167</span>        anchor: caution-1
-<span class="ln" id="L168">168</span>        text: この単元は故障入りの初期コードから始まる。前の単元の編集を引き継いだと決めつけず、最初の値を確認する。
+<span class="ln" id="L168">168</span>        text: &quot;この単元は、故障入りの初期コードから始まるんだよね。前の単元で直した分が残ってると思わないで、最初の値を見とく。&quot;
 <span class="ln" id="L169">169</span>        waitFor: advance
 </div><span class="ln" id="L170">170</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="takeaway"><a class="say" href="../../talk-lessons/index.html#debugging-repair--takeaway">会話で読む</a><span class="ln" id="L171">171</span>    - Moko.say:
 <span class="ln" id="L172">172</span>        styles: [moko]
 <span class="ln" id="L173">173</span>        anchor: takeaway
 <span class="ln" id="L174">174</span>        text: |-
-<span class="ln" id="L175">175</span>          操作した場所と結果を自分で確かめるね。
-<span class="ln" id="L176">176</span>          一か所だけ変えれば、結果の違いをその変更と結びつけられる。
+<span class="ln" id="L175">175</span>          ぼくも動かして確かめるね。
+<span class="ln" id="L176">176</span>          変えるのは一か所だけ。そしたら、何が効いたかすぐ分かる！
 <span class="ln" id="L177">177</span>        waitFor: advance
 </div><span class="ln" id="L178">178</span>bubbleStyles:
 <span class="ln" id="L179">179</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
