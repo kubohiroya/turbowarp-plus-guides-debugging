@@ -1,5 +1,6 @@
 const S=['得点','確認結果'];
 const fix=t=>[{block:t.set('addB','VALUE',0)}];
+export const settings={columns:1};
 export const results={
  'debugging-reproduce':{'practice-1':{expect:{"得点":2},caption:'何度実行しても2点（期待は1点）',alt:'Dを1回実行した後も、もう一度実行した後も、得点は2。',show:['得点'],do:[['key','d'],['wait',300],['snap','1回目のD'],['key','d'],['wait',300],['snap','もう一度D']]}},
  'debugging-pause':{'practice-3':{expect:{"得点":2},caption:'採点係Bの前で1秒待つと、1点ずつ増えるのが見える',alt:'採点係Bの帽子の下に「1秒待つ」が赤い枠で入っている。Dの直後の得点は1、1秒後は2。',show:['得点'],
