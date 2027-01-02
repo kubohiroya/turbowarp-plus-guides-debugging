@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-import {SpriteBuilder, equals, named, when} from '../../scripts/talk-sprite-builder.ts';
+import {SpriteBuilder, equals, named, when} from '@kubohiroya/turbowarp-plus-guides-template/src/talk-sprite-builder.mjs';
 export function createPractice(unit: string, title: string) {
     const b = new SpriteBuilder('debugging-' + unit, title);
     b.variable('得点'); b.variable('確認結果', '未実行');
