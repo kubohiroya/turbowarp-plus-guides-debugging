@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I collected just one star, but the score became 2. I want to be able to make it happen every time. I don't remember asking the star for a bonus.
+        text: I collected just one star, but the score became 2. Why? I don't remember ordering a large.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: So the score should be 1, and you want to find out whether it becomes 2 again when you do the same thing again?
+        text: The score should be 1. Would you like to find out whether it becomes 2 again when you do the same thing again?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: Yes. I want to start from the same score each time, and keep a record of what I did and what happened.
+        text: Yeah. I'll start from the same score each time, and note what I did and what happened.
         waitFor: advance
     - goto: feature
   feature:
@@ -110,20 +110,20 @@ scenes:
         styles:
           - pura
         anchor: capability
-        text: You can separate the expected result from the actual one, and reproduce a bug from the same starting state every time.
+        text: Here you will learn to separate the expected result from the actual one, and to reproduce a bug from the same starting state every time.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: feature-0
-        text: Two points for one star! What a generous bug.
+        text: Two points for one star! What a generous bug. Maybe we can keep it?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: feature-1
         text:
-          - "First, say "
+          - "It is a bargain, but let us fix it. First, put into words "
           - span:
               text: what you expected
               style: keyword
@@ -141,19 +141,19 @@ scenes:
         styles:
           - pura
         anchor: feature-2
-        text: If the same input gives 2 points every time, other people can reproduce it too. Don't start changing the project yet. Keep it in the state you want to investigate.
+        text: If the same input gives 2 points every time, other people can reproduce it too. Please do not start changing the project yet. Keep it in the state you want to investigate.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: feature-3
-        text: One press of D resets the score and collects one star. We expect 1 point, but it shows 2.
+        text: One press of D resets the score and collects one star for me? So easy! We expect 1 point, but it shows 2.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: I want to try "Reproduce it with the same steps" for myself. What do I use, and what should I check?
+        text: I'll try "Reproduce it with the same steps", too. What do I touch, and what do I look at?
         waitFor: advance
     - goto: practice
   practice:
@@ -189,7 +189,7 @@ scenes:
           - pura
         anchor: prepare
         point: code.workspace
-        text: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. Here, one sprite holds two receiving scripts, Scorers A and B, which reproduce the bug. Click the D and T scripts in the code area to try them.
+        text: Please look at the practice blocks in the lesson sprite's code. If you want to try this in another project, please save that project first. Here, one sprite holds two receiving scripts, Scorers A and B, which reproduce the bug. Click the D and T scripts in the code area to try them.
         waitFor: advance
     - Pura.say:
         styles:
@@ -197,7 +197,7 @@ scenes:
         anchor: practice-0
         point:
           block: key
-        text: Click the D script, then check the "score" variable. The script resets it to 0 and then sends "star collected", so the result is 2.
+        text: Please click the D script, then check the "score" variable. The script resets it to 0 and then sends "star collected", so the result is 2.
         figure:
           asset: blocks_reproduce_d
           alt: The D key script is at the top, with "set score to 0" and "broadcast star collected and wait" outlined in red. Below it are two "when I receive star collected" scripts, with "change score by 1" outlined in red in both.
@@ -209,7 +209,7 @@ scenes:
         anchor: practice-1
         point:
           block: key
-        text: I'll click the same D script again, and see whether it goes from 0 to 2 again instead of carrying on from the last 2.
+        text: I click the same D script again. Does it go from 0 to 2 again, instead of carrying on from the last 2?
         figure:
           asset: result_reproduce_practice_1
           alt: The score is 2 after running D once, and still 2 after running it again.
@@ -219,14 +219,14 @@ scenes:
         styles:
           - pura
         anchor: practice-2
-        text: 'Write one line each for the input, what you expected and what you saw: "Collect one star from score 0; expected 1; actual 2".'
+        text: 'Now let us record it. Please write one line each for the input, what you expected and what you saw: "Collect one star from score 0; expected 1; actual 2".'
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: practice-3
         point: project.search
-        text: In the next unit, I'll search the whole project for "score" and find out what is changing it.
+        text: In the next unit, we search the whole project for "score". I want to know who's changing it!
         waitFor: advance
     - goto: more
   more:
@@ -265,25 +265,25 @@ scenes:
           Which would you try here?
           A: Press D once: expected 1 point, got 2
           B: The score seems wrong somehow
-          Decide on your answer, then click the stage to read the explanation.
+          Please decide on your answer, then click the stage to read the explanation.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: explanation
-        text: A. Once you have the key, the starting value, the expected value and the actual value, you have a starting point for finding the cause.
+        text: The answer is A. Once you have the key, the starting value, the expected value and the actual value, you have a starting point for finding the cause.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: caution-0
-        text: Don't mix up the reset you use to reproduce the bug with the script you need to fix. Setting the score to 0 every time doesn't remove the cause of the double points.
+        text: To be safe, please do not mix up the reset you use to reproduce the bug with the script you need to fix. Setting the score to 0 every time does not remove the cause of the double points.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: caution-1
-        text: The display might just be late, or the variable itself might be 2. To tell which, I'll also check the variable in the selected sprite.
+        text: The display might just be late, or the variable might really be 2. I'll look at the variable in the selected sprite, too.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -291,8 +291,8 @@ scenes:
           - moko
         anchor: takeaway
         text: |-
-          I'll check for myself what I used and what happened.
-          Once I have the key, the starting value, the expected value and the actual value, I have a starting point for finding the cause.
+          I'll run it and check for myself.
+          The key, the starting value, the expected value and the actual value. Once I've noted those four, the investigation begins!
         waitFor: advance
 bubbleStyles:
   pura:

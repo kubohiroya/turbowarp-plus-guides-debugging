@@ -32,5 +32,5 @@ strings:
 # 全単元で同じセリフ
 lines:
   prepare:
-    ja: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。
-    en: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. Here, one sprite holds two receiving scripts, Scorers A and B, which reproduce the bug. Click the D and T scripts in the code area to try them.
+    ja: 講座用スプライトのコード画面で、練習に使うブロックを確認しましょう。念のため、別の作品で試すときは、その作品を先に保存してください。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現します。DとTのかたまりをコード画面でクリックして試しましょう。
+    en: Please look at the practice blocks in the lesson sprite's code. If you want to try this in another project, please save that project first. Here, one sprite holds two receiving scripts, Scorers A and B, which reproduce the bug. Click the D and T scripts in the code area to try them.

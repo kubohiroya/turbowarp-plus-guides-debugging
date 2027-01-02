@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I just told someone "it's fixed", and they didn't know what to check. On its own, "it's fixed" is about as convincing as me saying "I tidied up".
+        text: I told someone "it's fixed", and they said they didn't know what to check. On its own, "it's fixed" is about as convincing as me saying "I tidied up".
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: So you want a record that lets the other person do the same things and check the result again?
+        text: So you want a record that lets the other person do the same things and check the result again. Is that right?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: Yes. I want to tell them what I changed, what D and T gave, and what I haven't tried yet.
+        text: Yeah. What I changed, what D and T gave, and what I haven't tried yet. That's all they need.
         waitFor: advance
     - goto: feature
   feature:
@@ -110,20 +110,20 @@ scenes:
         styles:
           - pura
         anchor: capability
-        text: You can hand your work on with separate notes on what you fixed, what you checked, and what still needs checking.
+        text: That is plenty. Here I will show you how to hand your work on with separate notes on what you fixed, what you checked, and what still needs checking.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: feature-0
-        text: My note will say, "I've been working hard since this morning."
+        text: "Here's my note: \"I've been working hard since this morning.\" Done!"
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: feature-1
         text:
-          - 'Write something the reader can check. For example: "Two receiving scripts were adding points; now only one does. Check the results with D and T." '
+          - 'Well done for working hard. But please write something the reader can check. For example: "Two receiving scripts were adding points; now only one does. Check the results with D and T." '
           - span:
               text: Keep the change and the checks separate
               style: keyword
@@ -137,13 +137,13 @@ scenes:
         styles:
           - pura
         anchor: feature-2
-        text: If you need to, also try collecting a different star, or what happens after a reset. With the test feature of the extension, you can write the same promise as a test that runs on its own.
+        text: If you need to, please also try collecting a different star, or what happens after a reset. With the test feature of the extension, you can write the same promise as a test that runs on its own, and it is so handy that... excuse me, let us move on.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: I want to try "Write down why you fixed it" for myself. What do I use, and what should I check?
+        text: I want to try "Write down why you fixed it", too. What do I touch, and what do I look at?
         waitFor: advance
     - goto: practice
   practice:
@@ -179,7 +179,7 @@ scenes:
           - pura
         anchor: prepare
         point: code.workspace
-        text: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. Here, one sprite holds two receiving scripts, Scorers A and B, which reproduce the bug. Click the D and T scripts in the code area to try them.
+        text: Please look at the practice blocks in the lesson sprite's code. If you want to try this in another project, please save that project first. Here, one sprite holds two receiving scripts, Scorers A and B, which reproduce the bug. Click the D and T scripts in the code area to try them.
         waitFor: advance
     - Pura.say:
         styles:
@@ -188,7 +188,7 @@ scenes:
         point:
           block: addB
           input: VALUE
-        text: In this unit too, change the 1 in the buggy Scorer B to 0, and check that D gives 1 point and T passes.
+        text: In this unit too, please change the 1 in the buggy Scorer B to 0, and check that D gives 1 point and T passes.
         figure:
           asset: blocks_handoff_fix
           alt: Scorer B's receiving script is at the top, with "change score by 1" outlined in red. Below are the D key and T key scripts, with both hats outlined in red.
@@ -198,7 +198,7 @@ scenes:
         styles:
           - moko
         anchor: practice-1
-        text: "I'll write the reason for the change: \"Two scripts were each adding 1 point for the same message. I stopped B from adding points.\""
+        text: "Here's how I'll write the reason: \"Two scripts were each adding 1 point for the same message. I stopped B from adding points.\""
         figure:
           asset: result_handoff_practice_1
           alt: '"change score by 0" in Scorer B is outlined in red. After D the score is 1, and after T the check result is pass.'
@@ -208,13 +208,13 @@ scenes:
         styles:
           - pura
         anchor: practice-2
-        text: "Under what you checked, write: starting value 0, one star collected, expected 1, D gave 1, T passed."
+        text: "That is very clear. Under what you checked, please write: starting value 0, one star collected, expected 1, D gave 1, T passed."
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: practice-3
-        text: If I haven't tried collecting stars in a row or the other scoring rules, I'll list them as not checked yet. If we use Git, we'll review the diff together with this record.
+        text: I haven't tried collecting stars in a row or the other scoring rules. So I'll be honest and list them as not checked yet. If we use Git, we'll review the diff together with this record.
         waitFor: advance
     - goto: more
   more:
@@ -253,25 +253,25 @@ scenes:
           Which would you try here?
           A: Just write that it's fixed for now
           B: Write that D gives 1 point and T passes
-          Decide on your answer, then click the stage to read the explanation.
+          Please decide on your answer, then click the stage to read the explanation.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: explanation
-        text: B. When people know what you tried, the next person can repeat the same checks.
+        text: The answer is B. When people know what you tried, the next person can repeat the same checks.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: caution-0
-        text: Don't write that a check passed if you didn't run it. Reading this conversation to the end isn't the same as completing the task.
+        text: One more important thing. Please do not write that a check passed if you did not run it. Reading this conversation to the end is not the same as completing the task, either.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: caution-1
-        text: Even if I ask an AI for help with the fix, I'll check the files it affects, the expected value, the diff and the results of running it again for myself before I hand it on.
+        text: Even if I ask an AI for help with the fix, I look at the files it affects, the expected value, the diff and the results of running it again before I hand it on. No skipping that.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -279,8 +279,8 @@ scenes:
           - moko
         anchor: takeaway
         text: |-
-          I'll check for myself what I used and what happened.
-          When people know what I tried, the next person can repeat the same checks.
+          I'll run it and check for myself.
+          If I write down what I tried, the next person can do the same. Just like a recipe!
         waitFor: advance
 bubbleStyles:
   pura:

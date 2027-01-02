@@ -35,17 +35,17 @@
 <div class="action" id="want"><a class="say" href="../../talk-lessons/index.html#debugging-handoff--want">会話で読む</a><span class="ln" id="L35">35</span>    - Moko.say:
 <span class="ln" id="L36">36</span>        styles: [moko]
 <span class="ln" id="L37">37</span>        anchor: want
-<span class="ln" id="L38">38</span>        text: &quot;「直った」とだけ伝えると、相手がどこを確認すればよいか分からなかった。「直った」だけじゃ、ぼくの「片づけた」と同じくらい信用されないね。&quot;
+<span class="ln" id="L38">38</span>        text: &quot;「直った」って伝えたら、どこを確認すればいいか分からないって言われた。「直った」だけじゃ、ぼくの「片づけた」と同じくらい信用されないね。&quot;
 <span class="ln" id="L39">39</span>        waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../../talk-lessons/index.html#debugging-handoff--clarify">会話で読む</a><span class="ln" id="L40">40</span>    - Pura.say:
 <span class="ln" id="L41">41</span>        styles: [pura]
 <span class="ln" id="L42">42</span>        anchor: clarify
-<span class="ln" id="L43">43</span>        text: 相手が同じ操作で結果を再確認できる記録にしたいのかな？
+<span class="ln" id="L43">43</span>        text: &quot;相手が同じ操作で結果を再確認できる記録にしたい、ということですね？&quot;
 <span class="ln" id="L44">44</span>        waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../../talk-lessons/index.html#debugging-handoff--answer">会話で読む</a><span class="ln" id="L45">45</span>    - Moko.say:
 <span class="ln" id="L46">46</span>        styles: [moko]
 <span class="ln" id="L47">47</span>        anchor: answer
-<span class="ln" id="L48">48</span>        text: そう。変更箇所とD・Tの結果、まだ試していない条件を伝えたい。
+<span class="ln" id="L48">48</span>        text: &quot;そう。変えたところと、DとTの結果と、まだ試してない条件。それだけ伝わればいいや。&quot;
 <span class="ln" id="L49">49</span>        waitFor: advance
 </div><span class="ln" id="L50">50</span>    - goto: feature
 <span class="ln" id="L51">51</span><span id="scene-feature"></span>  feature:
@@ -58,20 +58,20 @@
 <div class="action" id="capability"><a class="say" href="../../talk-lessons/index.html#debugging-handoff--capability">会話で読む</a><span class="ln" id="L58">58</span>    - Pura.say:
 <span class="ln" id="L59">59</span>        styles: [pura]
 <span class="ln" id="L60">60</span>        anchor: capability
-<span class="ln" id="L61">61</span>        text: 修正した場所、確認した条件、残っている確認を分けて、次の人へ渡せます。
+<span class="ln" id="L61">61</span>        text: &quot;十分です。ここでは、修正した場所、確認した条件、残っている確認を分けて、次の人へ渡す方法をお伝えします。&quot;
 <span class="ln" id="L62">62</span>        waitFor: advance
 </div><div class="action" id="feature-0"><a class="say" href="../../talk-lessons/index.html#debugging-handoff--feature-0">会話で読む</a><span class="ln" id="L63">63</span>    - Moko.say:
 <span class="ln" id="L64">64</span>        styles: [moko]
 <span class="ln" id="L65">65</span>        anchor: feature-0
-<span class="ln" id="L66">66</span>        text: メモには「朝から頑張った」と書きます。
+<span class="ln" id="L66">66</span>        text: &quot;メモはこれ。「朝から頑張った」。おわり！&quot;
 <span class="ln" id="L67">67</span>        waitFor: advance
 </div><div class="action" id="feature-1"><a class="say" href="../../talk-lessons/index.html#debugging-handoff--feature-1">会話で読む</a><span class="ln" id="L68">68</span>    - Pura.say:
 <span class="ln" id="L69">69</span>        styles: [pura]
 <span class="ln" id="L70">70</span>        anchor: feature-1
 <span class="ln" id="L71">71</span>        text:
-<span class="ln" id="L72">72</span>          - &quot;読む人が確かめられる内容にしよう。「二つの受信処理による加点を一つにした。DとTで結果を確認する」のように、&quot;
+<span class="ln" id="L72">72</span>          - &quot;お疲れさまです。でも、読む人が確かめられる内容にしましょう。「二つの受信処理による加点を一つにした。DとTで結果を確認する」のように、&quot;
 <span class="ln" id="L73">73</span>          - span: {text: &quot;変更と確認を分けて&quot;, style: keyword}
-<span class="ln" id="L74">74</span>          - &quot;書くよ。&quot;
+<span class="ln" id="L74">74</span>          - &quot;書きます。&quot;
 <span class="ln" id="L75">75</span>        figure:
 <span class="ln" id="L76">76</span>          asset: figure_debugging_handoff
 <span class="ln" id="L77">77</span>          alt: &quot;直した理由を書き残す。調査記録の書き方：再現＝D キーで星 1 個の取得を再現、修正＝二重になった加点を整理、確認＝D で 1 点、T で成功を表示&quot;
@@ -80,12 +80,12 @@
 </div><div class="action" id="feature-2"><a class="say" href="../../talk-lessons/index.html#debugging-handoff--feature-2">会話で読む</a><span class="ln" id="L80">80</span>    - Pura.say:
 <span class="ln" id="L81">81</span>        styles: [pura]
 <span class="ln" id="L82">82</span>        anchor: feature-2
-<span class="ln" id="L83">83</span>        text: さらに、別の星を取る場面やリセット後の動きも必要に応じて試そう。拡張のテスト機能を使うなら、専用実行で同じ約束を書ける。
+<span class="ln" id="L83">83</span>        text: &quot;必要に応じて、別の星を取る場面やリセット後の動きも試しましょう。拡張のテスト機能なら、専用実行で同じ約束を書けて、これがまた便利で……失礼、先へ進みますね。&quot;
 <span class="ln" id="L84">84</span>        waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../../talk-lessons/index.html#debugging-handoff--how">会話で読む</a><span class="ln" id="L85">85</span>    - Moko.say:
 <span class="ln" id="L86">86</span>        styles: [moko]
 <span class="ln" id="L87">87</span>        anchor: how
-<span class="ln" id="L88">88</span>        text: 「直した理由を書き残す」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+<span class="ln" id="L88">88</span>        text: &quot;「直した理由を書き残す」、ぼくもやってみたい。どこを触って、何を見ればいいの？&quot;
 <span class="ln" id="L89">89</span>        waitFor: advance
 </div><span class="ln" id="L90">90</span>    - goto: practice
 <span class="ln" id="L91">91</span><span id="scene-practice"></span>  practice:
@@ -99,13 +99,13 @@
 <span class="ln" id="L99">99</span>        styles: [pura]
 <span class="ln" id="L100">100</span>        anchor: prepare
 <span class="ln" id="L101">101</span>        point: code.workspace
-<span class="ln" id="L102">102</span>        text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。
+<span class="ln" id="L102">102</span>        text: &quot;講座用スプライトのコード画面で、練習に使うブロックを確認しましょう。念のため、別の作品で試すときは、その作品を先に保存してください。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現します。DとTのかたまりをコード画面でクリックして試しましょう。&quot;
 <span class="ln" id="L103">103</span>        waitFor: advance
 </div><div class="action" id="practice-0"><a class="say" href="../../talk-lessons/index.html#debugging-handoff--practice-0">会話で読む</a><span class="ln" id="L104">104</span>    - Pura.say:
 <span class="ln" id="L105">105</span>        styles: [pura]
 <span class="ln" id="L106">106</span>        anchor: practice-0
 <span class="ln" id="L107">107</span>        point: {block: addB, input: VALUE}
-<span class="ln" id="L108">108</span>        text: 故障入りのBの1を0へ直し、Dで1点、Tで成功になることをこの単元でも確かめよう。
+<span class="ln" id="L108">108</span>        text: &quot;故障入りのBの1を0へ直し、Dで1点、Tで成功になることを、この単元でも確かめてください。&quot;
 <span class="ln" id="L109">109</span>        figure:
 <span class="ln" id="L110">110</span>          asset: blocks_handoff_fix
 <span class="ln" id="L111">111</span>          alt: &quot;上は採点係Bの受信スクリプトで「得点を1ずつ変える」が赤い枠です。その下にDキーとTキーの台本があり、二つの帽子が赤い枠で囲まれています。&quot;
@@ -114,7 +114,7 @@
 </div><div class="action" id="practice-1"><a class="say" href="../../talk-lessons/index.html#debugging-handoff--practice-1">会話で読む</a><span class="ln" id="L114">114</span>    - Moko.say:
 <span class="ln" id="L115">115</span>        styles: [moko]
 <span class="ln" id="L116">116</span>        anchor: practice-1
-<span class="ln" id="L117">117</span>        text: 「同じメッセージで二つの処理が各1点を足していた。Bの加点を止めた」と変更の理由を書くね。
+<span class="ln" id="L117">117</span>        text: &quot;理由はこう書くね。「同じメッセージで二つの処理が各1点を足していた。Bの加点を止めた」。&quot;
 <span class="ln" id="L118">118</span>        figure:
 <span class="ln" id="L119">119</span>          asset: result_handoff_practice_1
 <span class="ln" id="L120">120</span>          alt: &quot;採点係Bの「得点を0ずつ変える」が赤い枠。Dの後は得点1、Tの後は確認結果が成功。&quot;
@@ -123,12 +123,12 @@
 </div><div class="action" id="practice-2"><a class="say" href="../../talk-lessons/index.html#debugging-handoff--practice-2">会話で読む</a><span class="ln" id="L123">123</span>    - Pura.say:
 <span class="ln" id="L124">124</span>        styles: [pura]
 <span class="ln" id="L125">125</span>        anchor: practice-2
-<span class="ln" id="L126">126</span>        text: 確認欄には、初期値0・一回の取得・期待1・Dの結果1・Tの結果成功を記載しよう。
+<span class="ln" id="L126">126</span>        text: &quot;とても分かりやすいです。確認欄には、初期値0・一回の取得・期待1・Dの結果1・Tの結果成功を記載しましょう。&quot;
 <span class="ln" id="L127">127</span>        waitFor: advance
 </div><div class="action" id="practice-3"><a class="say" href="../../talk-lessons/index.html#debugging-handoff--practice-3">会話で読む</a><span class="ln" id="L128">128</span>    - Moko.say:
 <span class="ln" id="L129">129</span>        styles: [moko]
 <span class="ln" id="L130">130</span>        anchor: practice-3
-<span class="ln" id="L131">131</span>        text: 連続取得や他の得点ルールをまだ試していないなら、未確認として残すね。Gitを使う場合は差分とこの記録を一緒にレビューする。
+<span class="ln" id="L131">131</span>        text: &quot;連続で取るとか、他の得点ルールはまだ試してない。だから「未確認」って正直に書くね。Gitを使うなら、差分とこの記録を一緒に見てもらう。&quot;
 <span class="ln" id="L132">132</span>        waitFor: advance
 </div><span class="ln" id="L133">133</span>    - goto: more
 <span class="ln" id="L134">134</span><span id="scene-more"></span>  more:
@@ -142,33 +142,33 @@
 <span class="ln" id="L142">142</span>        styles: [pura]
 <span class="ln" id="L143">143</span>        anchor: question
 <span class="ln" id="L144">144</span>        text: |-
-<span class="ln" id="L145">145</span>          この場面で試すなら、どちら？
+<span class="ln" id="L145">145</span>          この場面で試すなら、どちらでしょうか？
 <span class="ln" id="L146">146</span>          A：とりあえず直ったと書く
 <span class="ln" id="L147">147</span>          B：Dで1点、Tで成功と書く
-<span class="ln" id="L148">148</span>          自分の答えを考えてから、ステージをクリックして説明を読もう。
+<span class="ln" id="L148">148</span>          自分の答えを考えてから、ステージをクリックして説明を読んでくださいね。
 <span class="ln" id="L149">149</span>        waitFor: advance
 </div><div class="action" id="explanation"><a class="say" href="../../talk-lessons/index.html#debugging-handoff--explanation">会話で読む</a><span class="ln" id="L150">150</span>    - Pura.say:
 <span class="ln" id="L151">151</span>        styles: [pura]
 <span class="ln" id="L152">152</span>        anchor: explanation
-<span class="ln" id="L153">153</span>        text: B。何を試したかが分かると、次の人も同じ確認を再現できる。
+<span class="ln" id="L153">153</span>        text: &quot;答えはBです。何を試したかが分かると、次の人も同じ確認を再現できます。&quot;
 <span class="ln" id="L154">154</span>        waitFor: advance
 </div><div class="action" id="caution-0"><a class="say" href="../../talk-lessons/index.html#debugging-handoff--caution-0">会話で読む</a><span class="ln" id="L155">155</span>    - Pura.say:
 <span class="ln" id="L156">156</span>        styles: [pura]
 <span class="ln" id="L157">157</span>        anchor: caution-0
-<span class="ln" id="L158">158</span>        text: 実行していない確認を成功したと書かない。教材の会話を読み終えたことと、課題の達成を区別する。
+<span class="ln" id="L158">158</span>        text: &quot;大事なことなので、もう一つ。実行していない確認を、成功したと書かないでください。この会話を読み終えたことと、課題の達成も別のことです。&quot;
 <span class="ln" id="L159">159</span>        waitFor: advance
 </div><div class="action" id="caution-1"><a class="say" href="../../talk-lessons/index.html#debugging-handoff--caution-1">会話で読む</a><span class="ln" id="L160">160</span>    - Moko.say:
 <span class="ln" id="L161">161</span>        styles: [moko]
 <span class="ln" id="L162">162</span>        anchor: caution-1
-<span class="ln" id="L163">163</span>        text: AIに修正を相談した場合も、対象ファイル・期待値・差分・再実行した結果を自分で確認してから引き継ぐ。
+<span class="ln" id="L163">163</span>        text: &quot;AIに直し方を相談したときも、対象ファイルと期待値と差分、もう一回動かした結果は、ぼくが見てから渡す。そこはサボらない。&quot;
 <span class="ln" id="L164">164</span>        waitFor: advance
 </div><span class="ln" id="L165">165</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="takeaway"><a class="say" href="../../talk-lessons/index.html#debugging-handoff--takeaway">会話で読む</a><span class="ln" id="L166">166</span>    - Moko.say:
 <span class="ln" id="L167">167</span>        styles: [moko]
 <span class="ln" id="L168">168</span>        anchor: takeaway
 <span class="ln" id="L169">169</span>        text: |-
-<span class="ln" id="L170">170</span>          操作した場所と結果を自分で確かめるね。
-<span class="ln" id="L171">171</span>          何を試したかが分かると、次の人も同じ確認を再現できる。
+<span class="ln" id="L170">170</span>          ぼくも動かして確かめるね。
+<span class="ln" id="L171">171</span>          何を試したか書いとけば、次の人も同じことができる。レシピと同じだ！
 <span class="ln" id="L172">172</span>        waitFor: advance
 </div><span class="ln" id="L173">173</span>bubbleStyles:
 <span class="ln" id="L174">174</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

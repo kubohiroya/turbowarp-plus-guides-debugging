@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: "「直った」とだけ伝えると、相手がどこを確認すればよいか分からなかった。「直った」だけじゃ、ぼくの「片づけた」と同じくらい信用されないね。"
+        text: "「直った」って伝えたら、どこを確認すればいいか分からないって言われた。「直った」だけじゃ、ぼくの「片づけた」と同じくらい信用されないね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 相手が同じ操作で結果を再確認できる記録にしたいのかな？
+        text: "相手が同じ操作で結果を再確認できる記録にしたい、ということですね？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: そう。変更箇所とD・Tの結果、まだ試していない条件を伝えたい。
+        text: "そう。変えたところと、DとTの結果と、まだ試してない条件。それだけ伝わればいいや。"
         waitFor: advance
     - goto: feature
   feature:
@@ -58,20 +58,20 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: capability
-        text: 修正した場所、確認した条件、残っている確認を分けて、次の人へ渡せます。
+        text: "十分です。ここでは、修正した場所、確認した条件、残っている確認を分けて、次の人へ渡す方法をお伝えします。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: feature-0
-        text: メモには「朝から頑張った」と書きます。
+        text: "メモはこれ。「朝から頑張った」。おわり！"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: feature-1
         text:
-          - "読む人が確かめられる内容にしよう。「二つの受信処理による加点を一つにした。DとTで結果を確認する」のように、"
+          - "お疲れさまです。でも、読む人が確かめられる内容にしましょう。「二つの受信処理による加点を一つにした。DとTで結果を確認する」のように、"
           - span: {text: "変更と確認を分けて", style: keyword}
-          - "書くよ。"
+          - "書きます。"
         figure:
           asset: figure_debugging_handoff
           alt: "直した理由を書き残す。調査記録の書き方：再現＝D キーで星 1 個の取得を再現、修正＝二重になった加点を整理、確認＝D で 1 点、T で成功を表示"
@@ -80,12 +80,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-2
-        text: さらに、別の星を取る場面やリセット後の動きも必要に応じて試そう。拡張のテスト機能を使うなら、専用実行で同じ約束を書ける。
+        text: "必要に応じて、別の星を取る場面やリセット後の動きも試しましょう。拡張のテスト機能なら、専用実行で同じ約束を書けて、これがまた便利で……失礼、先へ進みますね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 「直した理由を書き残す」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        text: "「直した理由を書き残す」、ぼくもやってみたい。どこを触って、何を見ればいいの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -99,13 +99,13 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: code.workspace
-        text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現する。DとTのかたまりをコード画面でクリックして試そう。
+        text: "講座用スプライトのコード画面で、練習に使うブロックを確認しましょう。念のため、別の作品で試すときは、その作品を先に保存してください。この練習では一つのスプライト内に採点係A・Bの二つの受信スクリプトがあり、故障を再現します。DとTのかたまりをコード画面でクリックして試しましょう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-0
         point: {block: addB, input: VALUE}
-        text: 故障入りのBの1を0へ直し、Dで1点、Tで成功になることをこの単元でも確かめよう。
+        text: "故障入りのBの1を0へ直し、Dで1点、Tで成功になることを、この単元でも確かめてください。"
         figure:
           asset: blocks_handoff_fix
           alt: "上は採点係Bの受信スクリプトで「得点を1ずつ変える」が赤い枠です。その下にDキーとTキーの台本があり、二つの帽子が赤い枠で囲まれています。"
@@ -114,7 +114,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: practice-1
-        text: 「同じメッセージで二つの処理が各1点を足していた。Bの加点を止めた」と変更の理由を書くね。
+        text: "理由はこう書くね。「同じメッセージで二つの処理が各1点を足していた。Bの加点を止めた」。"
         figure:
           asset: result_handoff_practice_1
           alt: "採点係Bの「得点を0ずつ変える」が赤い枠。Dの後は得点1、Tの後は確認結果が成功。"
@@ -123,12 +123,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-2
-        text: 確認欄には、初期値0・一回の取得・期待1・Dの結果1・Tの結果成功を記載しよう。
+        text: "とても分かりやすいです。確認欄には、初期値0・一回の取得・期待1・Dの結果1・Tの結果成功を記載しましょう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-3
-        text: 連続取得や他の得点ルールをまだ試していないなら、未確認として残すね。Gitを使う場合は差分とこの記録を一緒にレビューする。
+        text: "連続で取るとか、他の得点ルールはまだ試してない。だから「未確認」って正直に書くね。Gitを使うなら、差分とこの記録を一緒に見てもらう。"
         waitFor: advance
     - goto: more
   more:
@@ -142,33 +142,33 @@ scenes:
         styles: [pura]
         anchor: question
         text: |-
-          この場面で試すなら、どちら？
+          この場面で試すなら、どちらでしょうか？
           A：とりあえず直ったと書く
           B：Dで1点、Tで成功と書く
-          自分の答えを考えてから、ステージをクリックして説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読んでくださいね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: explanation
-        text: B。何を試したかが分かると、次の人も同じ確認を再現できる。
+        text: "答えはBです。何を試したかが分かると、次の人も同じ確認を再現できます。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: caution-0
-        text: 実行していない確認を成功したと書かない。教材の会話を読み終えたことと、課題の達成を区別する。
+        text: "大事なことなので、もう一つ。実行していない確認を、成功したと書かないでください。この会話を読み終えたことと、課題の達成も別のことです。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: caution-1
-        text: AIに修正を相談した場合も、対象ファイル・期待値・差分・再実行した結果を自分で確認してから引き継ぐ。
+        text: "AIに直し方を相談したときも、対象ファイルと期待値と差分、もう一回動かした結果は、ぼくが見てから渡す。そこはサボらない。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: takeaway
         text: |-
-          操作した場所と結果を自分で確かめるね。
-          何を試したかが分かると、次の人も同じ確認を再現できる。
+          ぼくも動かして確かめるね。
+          何を試したか書いとけば、次の人も同じことができる。レシピと同じだ！
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I want to make one small change to see whether stopping one of the two adds brings the score to 1. If I fixed everything at once, I couldn't tell which change worked.
+        text: If I stop one of the two adds, does the score come to 1? It's like seasoning. Change everything at once, and you can't tell which one worked.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: So you'll change only the points Scorer B adds, and leave the reset and Scorer A as they are?
+        text: That is a good example. So you will change only the points Scorer B adds, and leave the reset and Scorer A as they are. Is that right?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: Yes. I want to change B's 1 to 0 and compare before and after.
+        text: Yeah. I want to change B's 1 to 0 and compare before and after.
         waitFor: advance
     - goto: feature
   feature:
@@ -110,20 +110,20 @@ scenes:
         styles:
           - pura
         anchor: capability
-        text: You can change just one suspected cause, then follow the same steps to see whether the result changes.
+        text: Certainly. Here we change just one suspected cause, then follow the same steps to see whether the result changes.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: feature-0
-        text: I changed A and B, and the color of the score while I was at it.
+        text: ...And while I was saying that, I changed A and B, and the color of the score while I was at it.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: feature-1
         text:
-          - "While you're checking the cause, "
+          - "Oh dear. While you are checking the cause, please "
           - span:
               text: take away only one of the two adds
               style: keyword
@@ -137,13 +137,13 @@ scenes:
         styles:
           - pura
         anchor: feature-2
-        text: Follow the same steps again with D. If you get 1 point, your suspicion was right. In a real project, tidy up so that only one script is in charge of scoring.
+        text: Please follow the same steps again with D. If you get 1 point, your suspicion was right. In a real project, tidy up so that only one script is in charge of scoring.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: I want to try "Fix just one place" for myself. What do I use, and what should I check?
+        text: "\"Fix just one place\". I'll do it properly this time. What do I touch, and what do I look at?"
         waitFor: advance
     - goto: practice
   practice:
@@ -179,7 +179,7 @@ scenes:
           - pura
         anchor: prepare
         point: code.workspace
-        text: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. Here, one sprite holds two receiving scripts, Scorers A and B, which reproduce the bug. Click the D and T scripts in the code area to try them.
+        text: Please look at the practice blocks in the lesson sprite's code. If you want to try this in another project, please save that project first. Here, one sprite holds two receiving scripts, Scorers A and B, which reproduce the bug. Click the D and T scripts in the code area to try them.
         waitFor: advance
     - Pura.say:
         styles:
@@ -188,7 +188,7 @@ scenes:
         point:
           block: addB
           input: VALUE
-        text: In Scorer B at the lower right, change only the 1 in "change score by 1" to 0.
+        text: In Scorer B at the lower right, please change only the 1 in "change score by 1" to 0.
         figure:
           asset: blocks_repair_b
           alt: The receiving scripts of Scorer A (top) and Scorer B (bottom). Only "change score by 1" in Scorer B is outlined in red. Scorer A stays as it is.
@@ -200,7 +200,7 @@ scenes:
         anchor: practice-1
         point:
           block: key
-        text: I'll leave Scorer A at the upper right and the reset under D as they are, and click the D script. Then I'll check that the score is 1.
+        text: Hands off Scorer A at the upper right and the reset under D... hands off... Then click the D script. Is the score 1?
         figure:
           asset: result_repair_practice_1
           alt: '"change score by 0" in Scorer B is outlined in red. The score after running D is 1.'
@@ -210,7 +210,7 @@ scenes:
         styles:
           - pura
         anchor: practice-2
-        text: Run D again and make sure it gives 1 every time. When you run T too, "check result" becomes pass.
+        text: Please run D again and make sure it gives 1 every time. When you run T as well, just to be safe, "check result" becomes pass.
         figure:
           asset: blocks_repair_run
           alt: The D key script is at the top and the T key check script is below. The hats of these two scripts, which you click to run, are outlined in red.
@@ -220,7 +220,7 @@ scenes:
         styles:
           - moko
         anchor: practice-3
-        text: When I fix a real project, I'll first read both scripts to see whether they do any other jobs. Then I'll put just one of them in charge of adding points.
+        text: When I fix a real project, I'll first read both scripts to see whether they do any other jobs. Then just one of them adds points.
         waitFor: advance
     - goto: more
   more:
@@ -259,25 +259,25 @@ scenes:
           Which would you try here?
           A: Delete both adds at once
           B: Adjust just one of the adds
-          Decide on your answer, then click the stage to read the explanation.
+          Please decide on your answer, then click the stage to read the explanation.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: explanation
-        text: B. If you change just one place, you can link the difference in the result to that change.
+        text: The answer is B. If you change just one place, you can link the difference in the result to that change. Controlled experiments in science use the same idea, and... it is a long story, so let us go on.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: caution-0
-        text: Setting B to 0 is practice for narrowing down the cause. Don't automatically delete effects or notifications that go with it.
+        text: Setting B to 0 is practice for narrowing down the cause. Please do not automatically delete effects or notifications that go with it.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: caution-1
-        text: This unit starts from the original code with the bug. I won't assume that my edits from the last unit carried over. I'll check the starting values.
+        text: This unit starts from the original code with the bug, right? I won't assume that my fix from the last unit is still there. I'll look at the starting values.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -285,8 +285,8 @@ scenes:
           - moko
         anchor: takeaway
         text: |-
-          I'll check for myself what I used and what happened.
-          If I change just one place, I can link the difference in the result to that change.
+          I'll run it and check for myself.
+          Change just one place. Then I can see right away what worked!
         waitFor: advance
 bubbleStyles:
   pura:
